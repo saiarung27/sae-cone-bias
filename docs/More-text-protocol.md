@@ -71,25 +71,37 @@ The gap is harder to pass than before: controls with more tokens replicate more 
 
 ## Cost (2 CPU cores, no GPU)
 
-| Step | Time | Based on |
-| --- | ---: | --- |
-| Activations, planting, encoding | about 20 min | five times the measured 2 min 12 s, plus planting and encoding |
-| Validity checks | 35 to 50 min | measured cost per token and simulated cloud |
-| Controls and flags | 25 to 80 min | the top end is if everything replicates |
-| **Total** | **about 1.5 to 2.5 hours** | |
+Measured on December 22, 2026 at full size, on the old text repeated five times, with planted pairs only.
 
-- **Disk:** about 7 GB for the new activations.
-- **RAM:** about 10 GB expected if activations are read from disk. Loading them whole, as the current code does, would not fit in 16 GB, so the code has to change. Not measured yet.
-- **Before the run:** a small timed sample on planted features replaces these estimates.
+| Step | Time | Peak RAM |
+| --- | ---: | ---: |
+| Collect activations, add planted features | about 15 min (estimate, five times the old run) | not measured |
+| Encode, backgrounds, noise pool | 4 min | 3.2 GB |
+| Validity checks | 30 to 40 min | 4.1 GB |
+| Controls and flags | 20 to 65 min, most if everything replicates | 4.1 GB |
+| **Total** | **about 1.2 to 2.1 hours** | |
 
-## Optional first step: 10 to 15 minutes on the old text
+- **Disk:** 6.8 GB for the activations.
+- **Code:** `experiments/gate_stream.py` reads activations from disk. On the old text it gave the same verdict as the Gate A code on all 88 planted draws tried, with angles equal to 0.0002 degrees. The part that collects and plants the new text is still to be written.
 
-Cut the planted pairs down to the flags' **old** token counts and run the same tests on the old text. No flag is touched.
+## First step, done: could Gate A have passed?
 
-- If planted pairs still replicate at 300 to 3,500 tokens, scarcity alone is an unlikely reason for Gate A's failure, and the long run will probably fail too.
-- If they stop replicating, Gate A could not have passed at those counts, and more text is needed.
+Run once on December 22, 2026, on the old text, with the rule fixed beforehand (`20a9c2d`). Planted pairs were cut down to the flags' token counts. No flag was tested.
 
-It changes no mark above.
+| Tokens | Planted pairs that replicate | Flags in Gate A |
+| --- | ---: | ---: |
+| under 600 | 0 of 22 | 3 of 22 |
+| 600 to 1,199 | 3 of 27 | 11 of 27 |
+| 1,200 to 3,499 | 10 of 14 | 5 of 14 |
+| 3,500 or more | 11 of 11 | 7 of 11 |
+| **300 to 3,499** | **13 of 63 (21%)** | 19 of 63 |
+| **All** | **24 of 74** | 26 of 74 |
+
+The rule asked for 80% at 300 to 3,499 tokens. Planted pairs reached 21%, so too little text is enough to explain a failure, and this test stands.
+
+With all 44 pairs cut to one size, 0 replicate at 600 tokens, 7 at 1,200, 35 at 2,200 and 42 at 3,500. With five times more text, 45 flags should have 3,500 tokens or more, 17 should have 2,200 to 3,499, and 12 fewer than that. The power check should therefore pass, but not by much.
+
+**A warning about the likely result.** Where Gate A could see (1,200 tokens or more), 12 of 25 flags replicated against 21 of 25 planted pairs. If that rate holds, this test will fail too. The numbers are small and were looked at afterwards, so they change no mark.
 
 ## Alternative: a released SAE on a larger corpus
 
@@ -107,4 +119,4 @@ The closest match is EleutherAI's TopK SAE for the same model and layer (`sae-py
 
 **More text is the cleaner test of why Gate A failed,** because one thing changes and there is truth to check against. **The released SAE is the better test of whether the method matters in practice,** because our SAE is small and its own features may be poorly formed. It cannot come first: without known truth, a failure there could not be explained. It would also need about 10 million tokens to match Gate A's average per latent, and about 50 million to match this test's.
 
-**Recommended order:** the optional first step, then this test, then a separate protocol for the released SAE with fresh flags. If this test fails, the released SAE is still worth one try, but as a new claim and not a rescue.
+**Recommended order:** this test, then a separate protocol for the released SAE with fresh flags. If this test fails, the released SAE is still worth one try, but as a new claim and not a rescue.
