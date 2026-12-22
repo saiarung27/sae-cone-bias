@@ -1,4 +1,4 @@
-"""Can the Gate A test see true pairs as rare as the flags? (docs/More-text-protocol.md, optional first step.)
+"""Can the Gate A test see true pairs as rare as the flags? (docs/More-text-protocol.md, first step.)
 Planted pairs of seed 4, old text, cut at random to the flags' token counts. No flag is tested: only their counts are read.
 Rule fixed before the run: among draws at 300 to 3,500 tokens, at least 80% replicating means scarcity is not the main cause of Gate A's failure.
 Writes results/power_check.json."""

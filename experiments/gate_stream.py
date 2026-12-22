@@ -41,4 +41,4 @@ def setup(path, sae, first):
     """The dictionary that gate_a and power_check work from. `first` marks tokens of the first half of the documents."""
     x = Rows(path); idx, val = encode_all(x, sae); every = torch.ones(len(x), dtype=torch.bool); full = Background(x, every); sides = [Background(x, m) for m in (first, ~first)]
     kept = full.keep.nonzero()[:, 0]; g = torch.Generator().manual_seed(0); noise = (x[kept[torch.randperm(len(kept), generator=g)[:60000]]] - full.mean) @ full.whiten
-    return dict(x=x, idx=idx, val=val, full=full, noise=noise, half=[(None, s) for s in sides], use=[s.keep for s in sides], first=first)
+    return dict(x=x, idx=idx, val=val, full=full, noise=noise, half=[(slice(None), s) for s in sides], use=[s.keep for s in sides], first=first)

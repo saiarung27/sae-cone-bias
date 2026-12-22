@@ -1,12 +1,12 @@
 # The same 74 flags on five times more text: protocol
 
-**DRAFT. Nothing below has been run.** It takes effect when approved and committed without the word DRAFT.
+**Approved and frozen on December 22, 2026, before the new text was collected.** Run with `experiments/more_text.py`: `collect`, `items` (its list is committed before the next step), `run`.
 
 **Question.** Gate A failed: 26 of 74 flags gave the same two directions on two halves of the text, and 45 were needed. Were most flags wrong, or were the features too rare in 660,400 tokens to measure?
 
 **What stays the same.** The 74 flags, the seed 4 SAE, the correction, the scan rules, the replication test (A1), the two-group test (A2) and the pass marks. Only the text and the controls change.
 
-**What a pass cannot do.** Gate A stays failed and is reported as failed. This is the second and last test of these 74 flags.
+**What a pass cannot do.** Gate A stays failed and is reported as failed. This is the second and last test of these 74 flags. If it fails, work on the model's own features is parked.
 
 ## Text
 
@@ -82,7 +82,7 @@ Measured on December 22, 2026 at full size, on the old text repeated five times,
 | **Total** | **about 1.2 to 2.1 hours** | |
 
 - **Disk:** 6.8 GB for the activations.
-- **Code:** `experiments/gate_stream.py` reads activations from disk. On the old text it gave the same verdict as the Gate A code on all 88 planted draws tried, with angles equal to 0.0002 degrees. The part that collects and plants the new text is still to be written.
+- **Code:** `experiments/gate_stream.py` reads activations from disk. On the old text it gave the same verdict as the Gate A code on all 88 planted draws tried, with angles equal to 0.0002 degrees. The collection code (`experiments/more_text.py`) rebuilt the old seed 4 data to within 0.00003 on activations of typical size 14.5, with identical planted directions and firings. A rehearsal on old text with planted stand-ins gave Gate A's verdicts, and a stopped and resumed run gave identical rows.
 
 ## First step, done: could Gate A have passed?
 

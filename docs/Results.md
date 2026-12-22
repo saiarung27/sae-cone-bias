@@ -135,7 +135,7 @@ Protocol, code and item list were frozen in `7abde16`. Run once on December 22, 
 | 1,200 to 3,499 | 5 of 14 | 1 of 14 |
 | 3,500 or more | 7 of 11 | 3 of 11 |
 
-Planted pairs had several thousand tokens per latent, far more than most of these flags. So the 44 of 48 on planted pairs says nothing yet about the model's own, rarer features. Whether more text would make more of them stable is open. A [draft protocol](More-text-protocol.md) for that test is written and has not been run.
+Planted pairs had several thousand tokens per latent, far more than most of these flags. So the 44 of 48 on planted pairs says nothing yet about the model's own, rarer features. Whether more text would make more of them stable is open. The [frozen protocol](More-text-protocol.md) for that test is written and has not been run yet.
 
 Files: `results/gate_a_validity.json`, `results/gate_a.json`. Reproduce with `python experiments/gate_items.py`, then `python experiments/gate_a.py` (needs `gcc`).
 
