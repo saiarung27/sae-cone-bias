@@ -4,7 +4,7 @@ Sparse autoencoders (SAEs) report feature directions with the wrong angles: simi
 
 **Status: work in progress, private.** The correction is tested on *planted* features inside real activations of a small language model. It is not yet tested on a model's own features.
 
-**Blind scan (final test, run once):** scanning all 4,096 latents without being told where to look, it found 44 of 48 planted pairs with true similarity 0.5 to 0.9, and flagged none of 100 single features. It found none at 0.95 or above. 74 more flags fall on the model's own features, where the truth is unknown.
+**Blind scan (final test, run once):** scanning all 4,096 latents without being told where to look, it found 44 of 48 planted pairs with true similarity 0.5 to 0.9, and flagged none of 100 single features. It found none at 0.95 or above. 74 more flags fall on the model's own features, where the truth is unknown; the [draft protocol](docs/Real-flags-protocol.md) for checking them has not been run.
 
 **Guided result:** with the method frozen in advance, the reported similarity was within 0.1 of the truth for 123 of 128 pairs after correction, against 37 of 128 before (true similarity 0 to 0.9). It fails for near-twins at 0.99, and at 0.95 when they often fire together. Details and open problems: [docs/Results.md](docs/Results.md).
 
@@ -27,16 +27,48 @@ The geometry of nested cones is classical (Donoho and Stodden, 2003, on nonnegat
 
 For each learned feature, take only the tokens where it fires, and test whether they lie along one direction or several. Then pool the directions from the two features and keep the outermost pair. Code: [`ConeTightener`](experiments/conebias.py). It never sees the true directions.
 
-## Run it (CPU only)
+## Reproduce it (CPU only)
+
+You need Linux, Python 3.13, Git, 8 GB of free RAM (16 GB is comfortable) and about 8 GB of disk for Python and data. The Lean check needs about 8 GB more.
 
 ```sh
+git clone https://github.com/saiarung27/sae-cone-bias && cd sae-cone-bias
+python3 -m venv .venv && . .venv/bin/activate
 pip install -r experiments/requirements.txt
-python experiments/collect_activations.py      # Pythia-70m, layer 3, 660,400 tokens; about 3 minutes
-python experiments/run_planted.py --seed 2     # guided test: trains an SAE (about 8 minutes on 2 cores), then corrects it
-python experiments/run_scan.py --seed 4        # blind scan of every latent, about 14 minutes in total
-lake exe cache get && lake build               # checks the proofs
+python experiments/collect_activations.py      # rebuilds data/acts.npy (1.35 GB)
+python experiments/run_scan.py --seed 4        # the blind-scan result
+python experiments/run_tiny.py                 # the 800 two-latent autoencoders
+python experiments/run_pilot.py                # the first pilot
+python experiments/check_reproduction.py       # compares fresh results with the committed ones
 ```
 
-Results are in [docs/Results.md](docs/Results.md), with every known failure.
+Measured on 2 CPU cores, from a fresh clone, a new environment and an empty model cache, on December 22, 2026:
+
+| Step | Time | Peak RAM |
+| --- | ---: | ---: |
+| `pip install` (5.8 GB on disk) | 49 s | |
+| `collect_activations.py` | 2 min 12 s | 5.5 GB |
+| `run_scan.py --seed 4` (trains, then scans) | 11 min 9 s | 6.3 GB |
+| `run_tiny.py` | 32 s | 1.1 GB |
+| `run_pilot.py` | 10 min 11 s | 7.6 GB |
+
+**What came back**
+
+- Activations: bit-for-bit identical.
+- Blind scan, seed 4: 44 of 48 found, 0 of 100 false alarms, 123 flags. The only field that differed was the scan time.
+- Two-latent runs: identical.
+- Pilot: the first committed file did **not** match, because it came from an earlier version of the trainer that subtracted two terms in a different order. Rounding differences grow during training and moved single values by up to 51 degrees. Restoring the old order gives the old similarities back to 1e-16 (checked on real-activation seed 1). The file is now the one the script makes, and a second run of the script repeated it exactly. The picture is unchanged: 113 of 114 separate pairs reported too far apart, before 114 of 115.
+
+Expect the same sensitivity on other hardware, library versions or thread counts: single values can move, so compare the totals. This was checked on one machine only.
+
+The guided test and baselines were **not** rerun from the fresh clone:
+
+```sh
+python experiments/run_planted.py --seed 2     # also --seed 3
+python experiments/run_baselines.py --seed 2   # after run_planted.py; also --seed 3
+python experiments/summarize.py
+```
+
+**Proofs.** Install [elan](https://github.com/leanprover/elan), then run `lake exe cache get && lake build`. From the fresh clone this took under 2 minutes with the Lean toolchain and Mathlib's prebuilt files already downloaded; a first download takes longer and was not timed.
 
 This work was AI-assisted.

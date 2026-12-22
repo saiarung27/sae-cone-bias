@@ -109,5 +109,5 @@ The false-alarm rate was no better: 12 of 52 single-feature latents were wrongly
 
 ## Earlier runs
 
-- `results/pilot_pairs_800steps.csv`: first pilot, undertrained SAEs, no correction.
-- `results/tiny_sae_check.csv`: 800 two-latent SAEs in the theorem's exact setting. With no sparsity penalty, 0 of 151 good fits found the true angle and none reported too similar. With a small penalty, 87 of 145 found it.
+- `results/pilot_pairs_800steps.csv`: first pilot, undertrained SAEs, no correction (`experiments/run_pilot.py`). Of the planted pairs in real activations with similarity 0.5 or more that stayed separate, 113 of 114 were reported too far apart.
+- `results/tiny_sae_check.csv`: 800 two-latent SAEs in the theorem's exact setting (`experiments/run_tiny.py`). With no sparsity penalty, 0 of 151 good fits found the true angle and none reported too similar. With a small penalty, 87 of 145 found it.
