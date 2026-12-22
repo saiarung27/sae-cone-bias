@@ -59,6 +59,23 @@ Leaving out the six pairs the SAE merged, where the simpler methods have no answ
 
 The plain average makes most similar pairs look nearly identical (0.94 to 1.00), so at 0.9 it can land within 0.1 while both directions are wrong. At 0.95 with frequent co-firing, cone tightening is no better than the plain average.
 
+## Training longer does not fix it
+
+Seed 2, trained three times longer (4,800 steps; loss 0.148 to 0.120). One run only. Median reported similarity, 8 pairs per cell:
+
+| Fire together | True similarity | Raw, 1,600 steps | Raw, 4,800 steps | Corrected, 4,800 steps |
+| --- | ---: | ---: | ---: | ---: |
+| by chance | 0.50 | 0.28 | 0.50 | 0.53 |
+| by chance | 0.80 | 0.08 | 0.03 | 0.79 |
+| by chance | 0.90 | 0.19 | 0.01 | 0.89 |
+| half the time | 0.50 | 0.01 | 0.18 | 0.49 |
+| half the time | 0.80 | 0.00 | 0.04 | 0.74 |
+| half the time | 0.90 | 0.28 | 0.04 | 0.81 |
+
+Longer training fixes moderately similar pairs that fire together by chance (3 of 8 to 8 of 8). For pairs at 0.8 and 0.9 it settles on almost exactly perpendicular atoms, which is the wrong solution `relu_orthogonal_perfect` describes: 0 of 32 are within 0.1 of the truth, against 28 of 32 after correction. Over 0 to 0.9 the counts are 27 of 64 raw and 60 of 64 corrected.
+
+The false-alarm rate was no better: 12 of 52 single-feature latents were wrongly split.
+
 ## Known failures and open questions
 
 - **Finding the pair uses the truth.** The score looks up which two latents match each planted pair. The correction itself never sees the truth, but on a real model it must also find the pairs. Not solved yet.
