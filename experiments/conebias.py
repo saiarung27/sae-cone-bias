@@ -8,8 +8,9 @@ LAM_MIN, GAIN_MIN = 4.7, 0.03                # chosen on seed 1 only, then froze
 SHARE_MIN = 0.05                             # an outer ray must hold this share of a latent's tokens
 
 
-def plant(background, seed, scale, reps=8, rate=0.01, strength=0.5):
-    """Add pairs of unit directions with known cosine to real activations. Returns data, directions, strengths, labels."""
+def plant(background, seed, scale, reps=8, rate=0.01, strength=0.5, singles=0):
+    """Add pairs of unit directions with known cosine to real activations. Returns data, directions, strengths, labels.
+    `singles` more features with no partner are appended after the pairs (for measuring false alarms)."""
     n, d = background.shape
     g = torch.Generator().manual_seed(seed)
     rand, randn = (lambda: torch.rand(n, generator=g)), (lambda k: torch.randn(k, generator=g))
@@ -28,6 +29,10 @@ def plant(background, seed, scale, reps=8, rate=0.01, strength=0.5):
                 ia, ib = a.nonzero()[:, 0], b.nonzero()[:, 0]
                 x[ia] += ma[ia, None] * u; x[ib] += mb[ib, None] * v
                 dirs += [u, v]; coef += [ma, mb]; meta.append((c, q))
+    for _ in range(singles):
+        u = randn(d); u /= u.norm(); a = rand() < rate
+        ma = (1 + .25 * randn(n)).clamp(min=.2) * strength * scale * a
+        ia = a.nonzero()[:, 0]; x[ia] += ma[ia, None] * u; dirs.append(u); coef.append(ma)
     return x, torch.stack(dirs), torch.stack(coef), meta
 
 
