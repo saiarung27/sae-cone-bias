@@ -2,7 +2,7 @@
 
 Sparse autoencoders (SAEs) report feature directions with the wrong angles: similar features come out too far apart, or merged into one. This repo explains why, with Lean proofs, and tests a correction that needs no GPU and no retraining.
 
-**Status: work in progress, private.** The correction is tested on *planted* features inside real activations of a small language model. It is not yet tested on a model's own features.
+**Status: work in progress, private.** The correction works on *planted* features inside real activations of a small language model. Its first test on the model's own features failed.
 
 **Blind scan (final test, run once):** scanning all 4,096 latents without being told where to look, it found 44 of 48 planted pairs with true similarity 0.5 to 0.9, and flagged none of 100 single features. It found none at 0.95 or above. 74 more flags fall on the model's own features, where the truth is unknown; see the next paragraph.
 
