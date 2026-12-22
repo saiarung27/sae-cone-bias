@@ -1,5 +1,27 @@
 # Results
 
+## Blind scan: passed on seed 4
+
+The scan looks at every latent and finds pairs by itself. Protocol: [Scan-protocol.md](Scan-protocol.md), committed before any scan (`5ef7bba`). Rules were chosen on seeds 2 and 3, committed as `e4d16c3`, and seed 4 was then run once. Raw output: [`results/scan_seed4.json`](../results/scan_seed4.json).
+
+| | Pass mark | Seed 2 (design) | Seed 3 (design) | **Seed 4 (final)** |
+| --- | ---: | ---: | ---: | ---: |
+| Pairs found, true similarity 0.5 to 0.9 | at least 80% of 48 | 43 | 41 | **44 (92%)** |
+| Single features flagged, out of 100 | at most 5 | 0 | 0 | **0** |
+
+The 95% interval for 44 of 48 is 80% to 97%, and for 0 of 100 is 0% to 3.7%, so the true find rate could sit close to the mark.
+
+Reported outside the pass mark, seed 4:
+
+- **True 0.95: 0 of 16 found. True 0.99: 0 of 16.** The blind scan is weaker here than the guided method.
+- By cell: all 8 of 8 except co-firing pairs at 0.8 (7 of 8) and 0.9 (5 of 8).
+- **Flags:** 123, touching 171 of 4,096 latents (4.2%). 3,002 latents fired often enough to be scanned (at least 300 tokens).
+- **Precision against planted pairs: 37%** (45 of 123), a worst case. Of the other 78 flags, 4 touch planted features with a wrong answer and 74 are on the model's own features (about 2,737 scanned, 2.7%), where the truth is unknown.
+- **Unrelated features that often fire together** (true similarity 0): 1 of 8 such pairs was wrongly flagged, 2 of 24 over the three seeds.
+- **Time:** 6 minutes on 2 CPU cores, plus about 8 to train the SAE.
+
+All seeds share the same model, layer and text. Only the planted features and the SAE training differ.
+
 ## Seeds 2 and 3: fresh runs, method frozen beforehand
 
 The method was committed as `4b7b3e6` before these runs. Each run has new planted directions and a newly trained SAE. Medians over 16 pairs per row; error is the worse of the two directions, in degrees. Reproduce with `python experiments/summarize.py`.
@@ -78,8 +100,9 @@ The false-alarm rate was no better: 12 of 52 single-feature latents were wrongly
 
 ## Known failures and open questions
 
-- **Finding the pair uses the truth.** The score looks up which two latents match each planted pair. The correction itself never sees the truth, but on a real model it must also find the pairs. Not solved yet.
-- **False alarms** (13 of 89) are too many for a scan over thousands of latents.
+- **The model's own features are untested.** The 74 flags on them may be right or wrong.
+- One small model, one layer, one SAE type, one planted strength and firing rate.
+- The guided sections below look up the pair using the truth; the blind scan above does not. The guided rule wrongly split 13 of 89 single features, which the scan's stricter rules avoid.
 - At 0.99 the pair cannot be told apart. At 0.95 with frequent co-firing it is reported as one direction.
 - If a feature never fires without its partner, its direction cannot be recovered from activations.
 - The planted features are random directions with their own strengths, independent of the text. Real features are not like that.

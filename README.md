@@ -4,7 +4,9 @@ Sparse autoencoders (SAEs) report feature directions with the wrong angles: simi
 
 **Status: work in progress, private.** The correction is tested on *planted* features inside real activations of a small language model. It is not yet tested on a model's own features.
 
-**Fresh-run result:** with the method frozen in advance, the reported similarity was within 0.1 of the truth for 123 of 128 pairs after correction, against 37 of 128 before (true similarity 0 to 0.9). It fails for near-twins at 0.99, and at 0.95 when they often fire together. Details and open problems: [docs/Results.md](docs/Results.md).
+**Blind scan (final test, run once):** scanning all 4,096 latents without being told where to look, it found 44 of 48 planted pairs with true similarity 0.5 to 0.9, and flagged none of 100 single features. It found none at 0.95 or above. 74 more flags fall on the model's own features, where the truth is unknown.
+
+**Guided result:** with the method frozen in advance, the reported similarity was within 0.1 of the truth for 123 of 128 pairs after correction, against 37 of 128 before (true similarity 0 to 0.9). It fails for near-twins at 0.99, and at 0.95 when they often fire together. Details and open problems: [docs/Results.md](docs/Results.md).
 
 ## Why it happens (proved)
 
@@ -30,7 +32,8 @@ For each learned feature, take only the tokens where it fires, and test whether 
 ```sh
 pip install -r experiments/requirements.txt
 python experiments/collect_activations.py      # Pythia-70m, layer 3, 660,400 tokens; about 3 minutes
-python experiments/run_planted.py --seed 2     # trains an SAE (about 8 minutes on 2 cores), then corrects it
+python experiments/run_planted.py --seed 2     # guided test: trains an SAE (about 8 minutes on 2 cores), then corrects it
+python experiments/run_scan.py --seed 4        # blind scan of every latent, about 14 minutes in total
 lake exe cache get && lake build               # checks the proofs
 ```
 
