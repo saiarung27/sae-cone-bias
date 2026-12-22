@@ -26,7 +26,7 @@ def main():
         if pr: row.update(fixed_cos=float(pr[0] @ pr[1]), fixed_err=min(max(degrees(pr[0], u), degrees(pr[1], v)), max(degrees(pr[0], v), degrees(pr[1], u))))
         rows.append(row)
     single = [info[j]["split"] for j in info if info[j] and int((corr[j] > .3).sum()) == 1]
-    d = pd.DataFrame(rows); os.makedirs(OUT, exist_ok=True); d.to_csv(os.path.join(OUT, f"planted_seed{a.seed}.csv"), index=False)
+    d = pd.DataFrame(rows); os.makedirs(OUT, exist_ok=True); d.to_csv(os.path.join(OUT, f"planted_seed{a.seed}" + ("" if a.steps == 1600 else f"_steps{a.steps}") + ".csv"), index=False)
     g = d.groupby(["cofire", "true_cos"]); log("done")
     print(g.agg(n=("merged", "size"), merged=("merged", "sum"), raw_cos=("raw_cos", "median"), fixed_cos=("fixed_cos", "median"),
                 raw_err=("raw_err", "median"), fixed_err=("fixed_err", "median"), worst=("fixed_err", "max"), unresolved=("fixed_cos", lambda s: int(s.isna().sum()))).round(2).to_string())

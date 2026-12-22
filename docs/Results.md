@@ -44,11 +44,25 @@ Thresholds and rules were chosen while looking at this run, so it is **not** evi
 
 Six of 48 latents that carry a single planted feature were wrongly split.
 
+## Simpler methods do not match it
+
+Same runs, same latents, same scoring (`experiments/run_baselines.py`). Pairs with true similarity 0 to 0.9, out of 128:
+
+| Method | Similarity within 0.1 | Both directions within 10 degrees |
+| --- | ---: | ---: |
+| Raw SAE | 37 | 18 |
+| Average of each latent's tokens | 55 | 29 |
+| Same, only tokens where the partner is off | 48 | 47 |
+| Cone tightening | **123** | **116** |
+
+Leaving out the six pairs the SAE merged, where the simpler methods have no answer by design, the counts are 37, 55, 48 and 117 of 122.
+
+The plain average makes most similar pairs look nearly identical (0.94 to 1.00), so at 0.9 it can land within 0.1 while both directions are wrong. At 0.95 with frequent co-firing, cone tightening is no better than the plain average.
+
 ## Known failures and open questions
 
 - **Finding the pair uses the truth.** The score looks up which two latents match each planted pair. The correction itself never sees the truth, but on a real model it must also find the pairs. Not solved yet.
 - **False alarms** (13 of 89) are too many for a scan over thousands of latents.
-- **No simple baseline yet**, such as the plain average of each latent's tokens, or a longer trained SAE.
 - At 0.99 the pair cannot be told apart. At 0.95 with frequent co-firing it is reported as one direction.
 - If a feature never fires without its partner, its direction cannot be recovered from activations.
 - The planted features are random directions with their own strengths, independent of the text. Real features are not like that.
