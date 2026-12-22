@@ -111,3 +111,30 @@ The false-alarm rate was no better: 12 of 52 single-feature latents were wrongly
 
 - `results/pilot_pairs_800steps.csv`: first pilot, undertrained SAEs, no correction (`experiments/run_pilot.py`). Of the planted pairs in real activations with similarity 0.5 or more that stayed separate, 113 of 114 were reported too far apart.
 - `results/tiny_sae_check.csv`: 800 two-latent SAEs in the theorem's exact setting (`experiments/run_tiny.py`). With no sparsity penalty, 0 of 151 good fits found the true angle and none reported too similar. With a small penalty, 87 of 145 found it.
+
+## Gate A: the 74 flags on the model's own features (failed)
+
+Protocol, code and item list were frozen in `7abde16`. Run once on December 22, 2026 (33 minutes, 2 CPU cores).
+
+**Validity check on planted features: passed.** 44 of 44 planted pairs passed the two-group test, 42 of 44 also replicated, and 0 of 100 single features passed.
+
+| | Flags | Controls | Needed | Result |
+| --- | ---: | ---: | --- | --- |
+| Replicate across document halves | 26 of 74 (35%) | 4 of 74 (5%) | 45 of 74 | **fail** |
+| Replicate and pass the two-group test | 26 of 74 (35%) | 4 of 74 (5%) | 45 of 74 | **fail** |
+| Gap over controls | 30 points | | 20 points | pass |
+
+**Gate A fails.** Most of the 74 flags are not stable enough to be called real splits. The flags do replicate far more often than the controls, so some of them probably are, but this run does not tell us which claims to trust beyond the 26. Every item that replicated also passed the two-group test, so that test added nothing here.
+
+**How they failed (looked at afterwards, not a test).** Of the 48 failures, 7 had too few tokens in a half. The other 41 all had at least one direction that moved by more than 15 degrees: 16 by 15 to 25 degrees, 16 by 25 to 45, and 9 by more than 45. Flags with more tokens did better, but so did controls:
+
+| Tokens (smaller latent) | Flags | Controls |
+| --- | ---: | ---: |
+| under 600 | 3 of 22 | 0 of 22 |
+| 600 to 1,199 | 11 of 27 | 0 of 27 |
+| 1,200 to 3,499 | 5 of 14 | 1 of 14 |
+| 3,500 or more | 7 of 11 | 3 of 11 |
+
+Planted pairs had several thousand tokens per latent, far more than most of these flags. So the 44 of 48 on planted pairs does not carry over to the model's own, rarer features. Whether more text would make more of them stable is open.
+
+Files: `results/gate_a_validity.json`, `results/gate_a.json`. Reproduce with `python experiments/gate_items.py`, then `python experiments/gate_a.py` (needs `gcc`).

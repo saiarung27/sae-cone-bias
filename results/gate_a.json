@@ -1,0 +1,2309 @@
+{
+ "flags": 74,
+ "flags_replicate": 26,
+ "flags_both": 26,
+ "controls": 74,
+ "controls_replicate": 4,
+ "controls_both": 4,
+ "few_tokens_flags": 7,
+ "few_tokens_controls": 7,
+ "linked_flags": 17,
+ "linked_flags_both": 8,
+ "checks": {
+  "replicate_60": false,
+  "both_60": false,
+  "replicate_gap_20": true,
+  "both_gap_20": true
+ },
+ "passed": false,
+ "seconds": 1985,
+ "rows": [
+  {
+   "kind": "controls",
+   "latents": [
+    1684
+   ],
+   "replicates": false,
+   "few_tokens": true,
+   "both": false,
+   "seconds": 0.1
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    887
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 31.437015433121665,
+   "cos": [
+    0.6466554403305054,
+    0.7763570547103882
+   ],
+   "both": false,
+   "seconds": 0.4
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    1415
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 53.74705125747906,
+   "cos": [
+    -0.06008617579936981,
+    0.39295610785484314
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    537
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 70.63570692107807,
+   "cos": [
+    0.3319840729236603,
+    0.014309883117675781
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    3017
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 11.501634618020027,
+   "cos": [
+    0.57774817943573,
+    0.6345526576042175
+   ],
+   "two_groups": true,
+   "evidence": 0.01800776852797036,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "seconds": 57.5
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    4071
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 57.14258011715475,
+   "cos": [
+    0.3400382995605469,
+    0.5486685633659363
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    3645
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 72.27467822365016,
+   "cos": [
+    0.15602907538414001,
+    0.3568257689476013
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    702
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 66.44099836482648,
+   "cos": [
+    -0.04988566413521767,
+    0.12641707062721252
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    3621
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 39.583576519544245,
+   "cos": [
+    0.7527235746383667,
+    0.6866327524185181
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    740
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 44.613892903638764,
+   "cos": [
+    0.7061741352081299,
+    0.2734563946723938
+   ],
+   "both": false,
+   "seconds": 0.4
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    1994
+   ],
+   "replicates": false,
+   "few_tokens": true,
+   "both": false,
+   "seconds": 0.2
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    121
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 34.479392587448594,
+   "cos": [
+    0.7039310932159424,
+    0.5805279612541199
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    497
+   ],
+   "replicates": false,
+   "few_tokens": true,
+   "both": false,
+   "seconds": 0.1
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    1235
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 65.74870740823081,
+   "cos": [
+    0.18333300948143005,
+    0.44122618436813354
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    3941
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 67.1798927642029,
+   "cos": [
+    0.3506680130958557,
+    0.33922460675239563
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    1332
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 73.72460635573073,
+   "cos": [
+    -0.2283323109149933,
+    -0.10625000298023224
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    2072
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 41.77674794824246,
+   "cos": [
+    0.5989575386047363,
+    0.4734169840812683
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    2097
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 31.304873015407708,
+   "cos": [
+    0.34676945209503174,
+    0.2525460124015808
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    2365
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 27.642758920027642,
+   "cos": [
+    0.8980406522750854,
+    0.723913848400116
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    3738
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 21.613549064583008,
+   "cos": [
+    0.2765662670135498,
+    0.2864675521850586
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    2786
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 42.0795895119276,
+   "cos": [
+    0.21446947753429413,
+    0.2795065641403198
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    3327
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 88.74034184791537,
+   "cos": [
+    -0.08640672266483307,
+    -0.0295229684561491
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    2711
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 33.06256514293359,
+   "cos": [
+    0.6972987651824951,
+    0.5442686676979065
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    609
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 72.60058680536937,
+   "cos": [
+    0.025937847793102264,
+    0.29081112146377563
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    1608
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 18.683327369149836,
+   "cos": [
+    0.5503492951393127,
+    0.6072925329208374
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    373
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 77.21602608552463,
+   "cos": [
+    -0.05327479541301727,
+    0.3739945888519287
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    1847
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 51.03669754408924,
+   "cos": [
+    0.5187621116638184,
+    0.540190577507019
+   ],
+   "both": false,
+   "seconds": 0.4
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    663
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 56.94040084880961,
+   "cos": [
+    0.46981531381607056,
+    0.6556273102760315
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    302
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 69.7603889157049,
+   "cos": [
+    0.21967747807502747,
+    0.3419022560119629
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    7
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 41.08192733577377,
+   "cos": [
+    0.8290833234786987,
+    0.6508594751358032
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    1903
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 58.773250166588866,
+   "cos": [
+    0.420330673456192,
+    0.04339773207902908
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    144
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 63.88532747566216,
+   "cos": [
+    -0.05790150910615921,
+    0.34403061866760254
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    3744
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 28.291086130453042,
+   "cos": [
+    0.7633591294288635,
+    0.7338511943817139
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    451
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 75.57456807807597,
+   "cos": [
+    0.20210635662078857,
+    0.3819267153739929
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    2634
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 51.3487970816688,
+   "cos": [
+    0.17392756044864655,
+    0.5350589752197266
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    2885
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 57.35654065140007,
+   "cos": [
+    0.6365579962730408,
+    -0.08312870562076569
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    86
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 71.60392323142551,
+   "cos": [
+    0.30207735300064087,
+    0.20509743690490723
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    971
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 71.60569573605646,
+   "cos": [
+    0.19635109603405,
+    -0.14872264862060547
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    3980
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 80.93680153884716,
+   "cos": [
+    -0.22685466706752777,
+    0.4900500178337097
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    3168
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 66.0644955205056,
+   "cos": [
+    -0.051295891404151917,
+    0.19166913628578186
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    1597
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 18.036793822208995,
+   "cos": [
+    0.30444350838661194,
+    0.475684255361557
+   ],
+   "both": false,
+   "seconds": 0.4
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    1885
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 63.97971545320923,
+   "cos": [
+    0.5830113887786865,
+    0.24228566884994507
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    1208
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 58.53234647723518,
+   "cos": [
+    0.44874468445777893,
+    0.30367395281791687
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    3657
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 78.86640497432879,
+   "cos": [
+    -0.0036997683346271515,
+    0.5712072849273682
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    383
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 50.46019885833478,
+   "cos": [
+    0.4413689076900482,
+    0.08801517635583878
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    3133
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 35.64827792326252,
+   "cos": [
+    0.8371288180351257,
+    0.5501177906990051
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    1134
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 13.055720828710198,
+   "cos": [
+    0.9223436713218689,
+    0.7686574459075928
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    4075
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 27.987707396283422,
+   "cos": [
+    0.7746126055717468,
+    0.8122609257698059
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    1952
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 19.111685815460472,
+   "cos": [
+    0.6609234809875488,
+    0.5907185673713684
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    2376
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 10.746530449313674,
+   "cos": [
+    0.7526522874832153,
+    0.7758212089538574
+   ],
+   "two_groups": true,
+   "evidence": 0.004482404464074681,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "seconds": 21.6
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    1763
+   ],
+   "replicates": false,
+   "few_tokens": true,
+   "both": false,
+   "seconds": 0.2
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    750
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 66.81676912183283,
+   "cos": [
+    -0.09321153908967972,
+    0.5559771060943604
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    1564
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 33.988103979370145,
+   "cos": [
+    0.28034597635269165,
+    0.35200297832489014
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    1359
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 12.123658608872486,
+   "cos": [
+    0.46662965416908264,
+    0.45422476530075073
+   ],
+   "two_groups": true,
+   "evidence": 0.03862861831357225,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "seconds": 22.2
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    3540
+   ],
+   "replicates": false,
+   "few_tokens": true,
+   "both": false,
+   "seconds": 0.2
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    392
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 30.938796384977902,
+   "cos": [
+    0.6329412460327148,
+    0.26504069566726685
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    2329
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 36.55565577057189,
+   "cos": [
+    0.24703989923000336,
+    0.231695294380188
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    3024
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 28.229214567032173,
+   "cos": [
+    0.9328644275665283,
+    0.6881377696990967
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    3114
+   ],
+   "replicates": false,
+   "few_tokens": true,
+   "both": false,
+   "seconds": 0.2
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    1697
+   ],
+   "replicates": false,
+   "few_tokens": true,
+   "both": false,
+   "seconds": 0.1
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    1892
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 61.168435936905844,
+   "cos": [
+    0.08674566447734833,
+    0.40835022926330566
+   ],
+   "both": false,
+   "seconds": 0.2
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    3333
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 59.69406242463624,
+   "cos": [
+    0.036914557218551636,
+    0.1418173909187317
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    3438
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 54.330066563375055,
+   "cos": [
+    0.7876598238945007,
+    0.13314425945281982
+   ],
+   "both": false,
+   "seconds": 0.2
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    3635
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 72.41867965933787,
+   "cos": [
+    0.01664881780743599,
+    0.4336850643157959
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    3418
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 48.81364846926036,
+   "cos": [
+    0.5114197731018066,
+    0.42458242177963257
+   ],
+   "both": false,
+   "seconds": 0.2
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    1883
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 14.772820493892716,
+   "cos": [
+    0.6696636080741882,
+    0.7691609859466553
+   ],
+   "two_groups": true,
+   "evidence": 0.006816849102604357,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "seconds": 10.1
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    2700
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 40.265674309327416,
+   "cos": [
+    0.5803781151771545,
+    0.8370110988616943
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    3930
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 27.70053707681935,
+   "cos": [
+    0.28822654485702515,
+    0.22843535244464874
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    1746
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 70.48553956683064,
+   "cos": [
+    0.20164737105369568,
+    0.30502790212631226
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    1280
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 72.51594704943842,
+   "cos": [
+    0.272784948348999,
+    0.5502244234085083
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    1241
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 61.59793492611994,
+   "cos": [
+    0.01597360149025917,
+    0.18398906290531158
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    2825
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 28.29315406327061,
+   "cos": [
+    0.5819428563117981,
+    0.5448127388954163
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    4044
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 54.597780938065156,
+   "cos": [
+    0.4378843307495117,
+    0.3231896162033081
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "controls",
+   "latents": [
+    2861
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 48.34522218708483,
+   "cos": [
+    0.14018170535564423,
+    0.4580438435077667
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    35
+   ],
+   "replicates": false,
+   "few_tokens": true,
+   "both": false,
+   "seconds": 0.1
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    108
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 15.30366420227654,
+   "cos": [
+    0.5610785484313965,
+    0.6134583950042725
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    168
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 33.97836490085227,
+   "cos": [
+    0.6338582634925842,
+    0.47746172547340393
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    217
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 13.229080056251544,
+   "cos": [
+    0.5137174129486084,
+    0.5145729780197144
+   ],
+   "two_groups": true,
+   "evidence": 0.046557008184339575,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "seconds": 5.5
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    273
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 10.358962378241149,
+   "cos": [
+    0.43158823251724243,
+    0.43811023235321045
+   ],
+   "two_groups": true,
+   "evidence": 0.050750651120705245,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "seconds": 49.9
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    556
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 20.302512330620598,
+   "cos": [
+    0.2621568739414215,
+    0.3772721290588379
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    581
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 10.757770039227514,
+   "cos": [
+    0.7803080081939697,
+    0.781463086605072
+   ],
+   "two_groups": true,
+   "evidence": 0.3400228035007044,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "seconds": 4.9
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    603,
+    3651
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 5.916191389251226,
+   "cos": [
+    0.8380046486854553,
+    0.8555728197097778
+   ],
+   "two_groups": true,
+   "evidence": 0.08629153929441338,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "seconds": 12.2
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    703
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 13.511467158487088,
+   "cos": [
+    0.3822751045227051,
+    0.37692204117774963
+   ],
+   "two_groups": true,
+   "evidence": 0.28395107182462814,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "seconds": 6.7
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    778
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 14.078034514716913,
+   "cos": [
+    0.5051522254943848,
+    0.4875941574573517
+   ],
+   "two_groups": true,
+   "evidence": 0.649905397575142,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "seconds": 10.1
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    796
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 5.809945392894071,
+   "cos": [
+    0.8691022396087646,
+    0.864448606967926
+   ],
+   "two_groups": true,
+   "evidence": 0.9795118816938841,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "seconds": 6.4
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    868
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 24.76304982812276,
+   "cos": [
+    0.34182849526405334,
+    0.2483753263950348
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    927
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 23.28494934654922,
+   "cos": [
+    0.5666420459747314,
+    0.5445295572280884
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    939
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 31.245267245354093,
+   "cos": [
+    0.3556388318538666,
+    0.3683661222457886
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    993
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 77.40770472826395,
+   "cos": [
+    0.5536028146743774,
+    -0.0770692527294159
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    1044,
+    3931
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 5.972383396716029,
+   "cos": [
+    0.9664276838302612,
+    0.9680945873260498
+   ],
+   "two_groups": true,
+   "evidence": 0.1482893274142508,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "seconds": 9.2
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    1137,
+    2965
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 7.380812221094513,
+   "cos": [
+    0.6154668927192688,
+    0.6486684083938599
+   ],
+   "two_groups": true,
+   "evidence": 0.029610741327813203,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "seconds": 47.4
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    1151
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 6.060551208394543,
+   "cos": [
+    0.8689116835594177,
+    0.8678989410400391
+   ],
+   "two_groups": true,
+   "evidence": 1.0766496973579405,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "seconds": 6.1
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    1176
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 8.679101125760887,
+   "cos": [
+    0.4727727770805359,
+    0.4871472120285034
+   ],
+   "two_groups": true,
+   "evidence": 0.21736932699872122,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "seconds": 13.3
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    1182
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 29.893724013924356,
+   "cos": [
+    0.014690954238176346,
+    0.5057791471481323
+   ],
+   "both": false,
+   "seconds": 0.4
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    1185
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 15.067531197611542,
+   "cos": [
+    0.6909805536270142,
+    0.5558534264564514
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    1220
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 19.048668312036423,
+   "cos": [
+    0.5156874656677246,
+    0.40395933389663696
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    1227,
+    2774
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 5.0907752984939,
+   "cos": [
+    0.8723678588867188,
+    0.87269127368927
+   ],
+   "two_groups": true,
+   "evidence": 0.986796561183694,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "seconds": 13.6
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    1296,
+    2074
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 31.722673035082494,
+   "cos": [
+    0.60152667760849,
+    0.575081467628479
+   ],
+   "both": false,
+   "seconds": 0.6
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    1299
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 10.866636246246925,
+   "cos": [
+    0.5319747924804688,
+    0.4451572597026825
+   ],
+   "two_groups": true,
+   "evidence": 0.09623077398928813,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "seconds": 8.8
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    1328
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 26.221607287418966,
+   "cos": [
+    0.3030153512954712,
+    0.3014248013496399
+   ],
+   "both": false,
+   "seconds": 0.4
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    1411,
+    430
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 18.767398344553936,
+   "cos": [
+    0.4172605276107788,
+    0.24719753861427307
+   ],
+   "both": false,
+   "seconds": 0.8
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    1500,
+    2009
+   ],
+   "replicates": false,
+   "few_tokens": true,
+   "both": false,
+   "seconds": 0.5
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    1507,
+    3813
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 5.438154889111101,
+   "cos": [
+    0.8702506422996521,
+    0.8697326183319092
+   ],
+   "two_groups": true,
+   "evidence": 0.9114511072453577,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "seconds": 14.4
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    1603
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 69.21755332289304,
+   "cos": [
+    0.47958895564079285,
+    -0.34595513343811035
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    1658
+   ],
+   "replicates": false,
+   "few_tokens": true,
+   "both": false,
+   "seconds": 0.1
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    1707
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 60.61669285304944,
+   "cos": [
+    0.6001818180084229,
+    0.5130181908607483
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    1710,
+    2617
+   ],
+   "replicates": false,
+   "few_tokens": true,
+   "both": false,
+   "seconds": 0.4
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    1743
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 46.04463633307065,
+   "cos": [
+    0.47393494844436646,
+    0.2846603989601135
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    1752
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 40.83765066447012,
+   "cos": [
+    0.7507266402244568,
+    0.43389129638671875
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    1765
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 45.62129045526612,
+   "cos": [
+    0.6193809509277344,
+    0.6835203766822815
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    1774
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 21.845440803165022,
+   "cos": [
+    0.3524055480957031,
+    0.3206701874732971
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    1929
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 23.197781667470792,
+   "cos": [
+    0.49615421891212463,
+    0.3817286789417267
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    1938,
+    3341
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 15.197722636221199,
+   "cos": [
+    0.34256458282470703,
+    0.34690362215042114
+   ],
+   "both": false,
+   "seconds": 0.6
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    1947
+   ],
+   "replicates": false,
+   "few_tokens": true,
+   "both": false,
+   "seconds": 0.2
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    2004,
+    1520
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 9.873466011900398,
+   "cos": [
+    0.4000900685787201,
+    0.47221922874450684
+   ],
+   "two_groups": true,
+   "evidence": 0.11369472933491376,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "seconds": 95.7
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    2144
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 40.39833846573687,
+   "cos": [
+    0.3204987943172455,
+    0.2982257008552551
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    2183
+   ],
+   "replicates": false,
+   "few_tokens": true,
+   "both": false,
+   "seconds": 0.1
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    2224
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 12.023983812982078,
+   "cos": [
+    0.4825204014778137,
+    0.47964853048324585
+   ],
+   "two_groups": true,
+   "evidence": 0.304868799200091,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "seconds": 5.7
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    2241
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 62.89150160173208,
+   "cos": [
+    -0.03662603348493576,
+    0.4223839342594147
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    2267,
+    1533
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 5.4746087312015925,
+   "cos": [
+    0.8668488264083862,
+    0.8611692190170288
+   ],
+   "two_groups": true,
+   "evidence": 0.8751380666972326,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "seconds": 14.2
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    2322
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 11.63099815736256,
+   "cos": [
+    0.4530877470970154,
+    0.36182576417922974
+   ],
+   "two_groups": true,
+   "evidence": 0.1060917922361475,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "seconds": 12.3
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    2336
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 60.11013955688713,
+   "cos": [
+    0.42602723836898804,
+    0.4634040296077728
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    2340
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 8.238594006045217,
+   "cos": [
+    0.7005054950714111,
+    0.7192144393920898
+   ],
+   "two_groups": true,
+   "evidence": 0.08494494751528586,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "seconds": 14.4
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    2389,
+    2928
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 34.07019593175763,
+   "cos": [
+    0.4750320315361023,
+    0.5580480098724365
+   ],
+   "both": false,
+   "seconds": 0.8
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    2420
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 36.84580195067894,
+   "cos": [
+    0.21812540292739868,
+    0.3008327782154083
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    2479
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 12.272374361788904,
+   "cos": [
+    0.3397465646266937,
+    0.2749503552913666
+   ],
+   "two_groups": true,
+   "evidence": 0.34339191078285164,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "seconds": 7.3
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    2535
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 16.14556872211318,
+   "cos": [
+    0.5765306949615479,
+    0.5328137874603271
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    2536
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 8.25875564623852,
+   "cos": [
+    0.32483798265457153,
+    0.3219752907752991
+   ],
+   "two_groups": true,
+   "evidence": 0.1193078810445693,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "seconds": 22.7
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    2695,
+    2646
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 36.70477796113292,
+   "cos": [
+    0.8762367963790894,
+    0.6965115070343018
+   ],
+   "both": false,
+   "seconds": 0.6
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    2764
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 7.620248991915974,
+   "cos": [
+    0.6044490337371826,
+    0.603718638420105
+   ],
+   "two_groups": true,
+   "evidence": 0.29757469591258184,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "seconds": 9.9
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    2838
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 9.701479778510212,
+   "cos": [
+    0.6601361036300659,
+    0.6679234504699707
+   ],
+   "two_groups": true,
+   "evidence": 0.3746822221472324,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "seconds": 5.6
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    2844
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 12.906470688012591,
+   "cos": [
+    0.5877903699874878,
+    0.6359502077102661
+   ],
+   "two_groups": true,
+   "evidence": 0.14195766814977925,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "seconds": 8.7
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    2926
+   ],
+   "replicates": false,
+   "few_tokens": true,
+   "both": false,
+   "seconds": 0.1
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    3048
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 16.183106221028172,
+   "cos": [
+    0.6148321032524109,
+    0.5993719696998596
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    3053
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 44.6356534949655,
+   "cos": [
+    0.44938573241233826,
+    0.4082396328449249
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    3088
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 62.989170434939744,
+   "cos": [
+    0.07940074056386948,
+    0.5301016569137573
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    3150
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 29.97954587067716,
+   "cos": [
+    0.4100547730922699,
+    0.28902047872543335
+   ],
+   "both": false,
+   "seconds": 0.2
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    3201
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 25.129114345390644,
+   "cos": [
+    0.30802005529403687,
+    0.2981228530406952
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    3367
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 42.582519043136685,
+   "cos": [
+    0.22650445997714996,
+    0.574892520904541
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    3433,
+    3722
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 36.38051555685328,
+   "cos": [
+    0.297285258769989,
+    0.3581697344779968
+   ],
+   "both": false,
+   "seconds": 0.6
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    3512,
+    1387
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 18.460813412796732,
+   "cos": [
+    0.35653823614120483,
+    0.3156651556491852
+   ],
+   "both": false,
+   "seconds": 0.8
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    3536
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 20.44488736016326,
+   "cos": [
+    0.40979528427124023,
+    0.3017248809337616
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    3703
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 13.9197193952679,
+   "cos": [
+    0.5506805181503296,
+    0.518373966217041
+   ],
+   "two_groups": true,
+   "evidence": 0.2439305603365529,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "seconds": 6.4
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    3883
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 60.11321590522426,
+   "cos": [
+    0.6473292112350464,
+    0.14033836126327515
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    3885
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 29.54803635072024,
+   "cos": [
+    0.47673308849334717,
+    0.5677282810211182
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    3929,
+    3413
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 7.001882195234217,
+   "cos": [
+    0.5199289321899414,
+    0.5500901341438293
+   ],
+   "two_groups": true,
+   "evidence": 0.031048563898821494,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "seconds": 77.5
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    3949
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 15.467024277189322,
+   "cos": [
+    0.35462096333503723,
+    0.3344656527042389
+   ],
+   "both": false,
+   "seconds": 0.3
+  },
+  {
+   "kind": "flags",
+   "latents": [
+    4083
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 16.72572091308712,
+   "cos": [
+    0.5995504260063171,
+    0.6173095703125
+   ],
+   "both": false,
+   "seconds": 0.3
+  }
+ ]
+}
