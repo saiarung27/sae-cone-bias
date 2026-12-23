@@ -14,7 +14,7 @@ Second draft, December 23, 2026. The repository was made public the same day. Th
 | Changes after review | Proposition 1 no longer carries a claim about gradients; the released SAE is cited to its model card, whose statement on MLP outputs is now addressed with a measurement; the description of Ge et al. is more exact; five sentences on 2026 papers reworded. No result changed. |
 | Talk test | **Open.** The author explains the result to someone without AI help. |
 | Repository | Public, so the commits in Table 1 can be checked. No secrets or personal e-mail addresses found in tracked files; all commits use the GitHub no-reply address. |
-| License | Proposed: CC BY 4.0 for the paper, MIT for the code. Not decided. |
+| License | Code: MIT. Paper: CC BY 4.0 proposed, not decided. |
 | Destination | Proposed: Zenodo, preprint, version 1.0.0. |
 | Approval | **Open.** Needs the author's yes to this PDF. |
 
