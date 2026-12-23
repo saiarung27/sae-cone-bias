@@ -1,0 +1,28 @@
+{
+ "both_judges": {
+  "flag": 40,
+  "control": 34,
+  "halves": 0
+ },
+ "openai": {
+  "flag": 40,
+  "control": 36,
+  "halves": 0
+ },
+ "claude": {
+  "flag": 51,
+  "control": 48,
+  "halves": 0
+ },
+ "void": false,
+ "checks": {
+  "flags_50": true,
+  "gap_30": false
+ },
+ "kappa": 0.6000846381718156,
+ "passed": false,
+ "sai_agrees": {
+  "openai": 10,
+  "claude": 10
+ }
+}
