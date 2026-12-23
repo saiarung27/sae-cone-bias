@@ -22,3 +22,10 @@ The item files hold text from the Pile and stay out of the repo. Their SHA-256 s
 python experiments/gate_b.py build
 python experiments/gate_b.py score --muse muse.csv --claude claude.csv --sai sai.csv
 ```
+
+## Notes made before scoring
+
+Written December 23, 2026, after Muse's answers arrived and before they were matched to the key.
+
+- **Line breaks look like slashes.** The item files print a line break as ` / ` and do not say so. In 32 of 280 sides, spread over 19 of 140 items, at least half of the marked tokens are line breaks. Muse called 26 of those sides "slash". This is a fault in the item files. They stay as they are, so that both judges see the same thing, and the result will also be shown without these 19 items. The verdict uses all 140, as fixed.
+- **Memory counts as sight of the project.** The Claude judge needs a chat without memory of this project, such as an incognito chat.

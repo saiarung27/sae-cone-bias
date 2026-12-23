@@ -1,0 +1,141 @@
+item,side1,side2,coherent1,coherent2,different,related
+1,code assignment or access operators,small function words in questions,yes,no,yes,no
+2,plural scientific nouns,scientific analysis or measurement nouns,yes,yes,yes,yes
+3,how in embedded clauses,How starting direct questions,yes,yes,yes,yes
+4,was singular past be,were plural past be,yes,yes,yes,yes
+5,abstract noun in prepositional phrase,abstract noun in prepositional phrase,yes,yes,no,yes
+6,mostly definite article the,mixed determiners and function words,yes,no,yes,yes
+7,corrupted Chinese replacement characters,fragments of code identifiers,yes,no,yes,no
+8,letters after hyphen in names,letters after hyphen in names,yes,yes,no,yes
+9,I after so,it after so,yes,yes,yes,yes
+10,evidence or testimony in court,articles in legal text,yes,yes,yes,no
+11,common nouns for people,fragments of proper names,yes,yes,yes,yes
+12,separator after scientific title,separator between prose paragraphs,yes,yes,yes,yes
+13,parts of hyphenated compounds,letter sequences inside words,yes,yes,yes,yes
+14,capitalized Java class name parts,lowercase package name parts,yes,yes,yes,yes
+15,given in passive constructions,other passive participles,yes,yes,yes,yes
+16,reporting research findings,articles in scientific text,yes,yes,yes,no
+17,opening brace after function signature,opening brace after function signature,yes,yes,no,yes
+18,whitespace separator in C++ code,whitespace separator in C++ code,yes,yes,no,yes
+19,al inside words,Al at start of names,yes,yes,yes,yes
+20,adjectives describing nouns,adjectives describing nouns,yes,yes,no,yes
+21,modifiers before singular group,modifiers before plural groups,yes,yes,yes,yes
+22,period ending biographical sentence,period ending biographical sentence,yes,yes,no,yes
+23,is in math questions,miscellaneous code symbols,yes,no,yes,no
+24,space before code comment,space before code comment,yes,yes,no,yes
+25,major version digit,zero minor version digit,yes,yes,yes,yes
+26,nothing clear,nothing clear,no,no,no,no
+27,articles in technical patent text,material related terms,yes,yes,yes,no
+28,abstract biological process nouns,concrete medical nouns,yes,yes,yes,yes
+29,attack or invade verbs,enter verbs,yes,yes,yes,yes
+30,prepositions and articles,comma after subordinate clause,yes,yes,yes,no
+31,period ending sentence,period ending sentence,yes,yes,no,yes
+32,separator after programming question title,separator before programming answer,yes,yes,yes,yes
+33,small integer coefficients or constants,large integers in math problems,yes,yes,yes,yes
+34,citation opening marker,citation opening marker,yes,yes,no,yes
+35,assignment equals sign,assignment equals sign,yes,yes,no,yes
+36,dollar sign before amount,units after measured quantities,yes,yes,yes,yes
+37,capitalized title word beginnings,foreign proper name beginnings,yes,yes,yes,yes
+38,an before vowel sound,a before consonant sound,yes,yes,yes,yes
+39,possessive apostrophe s,contraction apostrophe,yes,yes,yes,yes
+40,colon after answer marker A,slash after answer marker A,yes,yes,yes,yes
+41,two digit numbers in equations,digit sequences inside larger numbers,yes,yes,yes,yes
+42,digit two in varied uses,digit two in varied uses,yes,yes,no,yes
+43,period ending news sentence,period after quoted said,yes,yes,yes,yes
+44,space before next code statement,slash separator after closing braces,yes,yes,yes,yes
+45,capital B starting word,lowercase b inside parentheses or words,yes,yes,yes,yes
+46,capitalized programming type names,technology names and acronyms,yes,yes,yes,yes
+47,Suppose starting math problem,Let introducing definition,yes,yes,yes,yes
+48,my possessive determiner,your possessive determiner,yes,yes,yes,yes
+49,comma before subordinate clause,comma after introductory phrase,yes,yes,yes,yes
+50,colon in CSS declarations,function words in scientific text,yes,no,yes,no
+51,preposition of,preposition for,yes,yes,yes,yes
+52,nothing clear,nothing clear,no,no,no,no
+53,opening parenthesis after function name,generic or map delimiters,yes,yes,yes,yes
+54,decimal point in numbers,decimal point in numbers,yes,yes,no,yes
+55,capital C starting scientific terms,capital letters starting scientific terms,yes,no,yes,yes
+56,preposition on,definite article the,yes,yes,yes,yes
+57,quantifiers and determiners,quantifiers and determiners,yes,yes,no,yes
+58,time nouns,abstract situation or level nouns,yes,yes,yes,yes
+59,capital Y starting word,capital X starting word,yes,yes,yes,yes
+60,slash separator in news text,slash before Q and A answer,yes,yes,yes,yes
+61,slash between Wikipedia categories,slash between Wikipedia categories,yes,yes,no,yes
+62,then after conditional clause,comma after conditional clause,yes,yes,yes,yes
+63,not or n't negation,no as negative determiner,yes,yes,yes,yes
+64,space separator in forum text,slash separator in forum text,yes,yes,yes,yes
+65,to marking infinitive verb,to marking infinitive verb,yes,yes,no,yes
+66,closing brace ending inner block,closing brace ending outer block,yes,yes,yes,yes
+67,space before assignment or arrow,space before assignment or arrow,yes,yes,no,yes
+68,subject pronouns he she they,time period expressions,yes,yes,yes,no
+69,varied legal nouns,judgment in summary judgment,yes,yes,yes,yes
+70,capital B inside identifiers,capital B starting words,yes,yes,yes,yes
+71,slash separator in varied text,nothing clear,yes,no,yes,yes
+72,mostly prepositions,mostly prepositions,no,yes,no,yes
+73,space indentation in code,space after sentence period,yes,yes,yes,yes
+74,which relative pronoun,that relative pronoun,yes,yes,yes,yes
+75,elements in a list,nothing clear,yes,no,yes,no
+76,closing parenthesis ending call,closing brace comma ending element,yes,yes,yes,yes
+77,word fragments in URL slugs,word fragments in URL slugs,yes,yes,no,yes
+78,preposition in,other prepositions,yes,yes,yes,yes
+79,opening quote after that,slash separator mid sentence,yes,yes,yes,no
+80,slash after math answer,slash before math answer,yes,yes,yes,yes
+81,nothing clear,nothing clear,no,no,no,no
+82,fragments inside identifiers,articles the or a,yes,yes,yes,no
+83,she subject pronoun,her possessive or object pronoun,yes,yes,yes,yes
+84,sentence initial adverbs,article the,yes,yes,yes,no
+85,court judgment claim legal nouns,function words in legal text,yes,no,yes,no
+86,nothing clear,nothing clear,no,no,no,no
+87,technical computing nouns,articles and quantifiers in errors,yes,yes,yes,no
+88,space before closing code brace,space indentation inside if block,yes,yes,yes,yes
+89,a before consonant sound,an before vowel sound,yes,yes,yes,yes
+90,hyphen in file or URL names,underscore in code identifiers,yes,yes,yes,yes
+91,digit pairs inside long identifiers,digit triples inside math numbers,yes,yes,yes,yes
+92,period ending sentence or code,period ending sentence or code,yes,yes,no,yes
+93,nothing clear,nothing clear,no,no,no,no
+94,letter sequences inside proper names,letter sequences inside words,yes,yes,no,yes
+95,Go identifiers and parameters,Go assignment or return operators,yes,yes,yes,yes
+96,variables being defined after Let,variables being solved or factored,yes,yes,yes,yes
+97,surname fragments,given name fragments,yes,yes,yes,yes
+98,semicolon ending Java import,semicolon ending code statement,yes,yes,yes,yes
+99,apostrophe in O surnames,letters after O in words,yes,yes,yes,yes
+100,most as determiner or adverb,most forming superlative adjective,yes,yes,yes,yes
+101,slash after opening code brace,slash after code statement,yes,yes,yes,yes
+102,their possessive determiner,possessive apostrophe s for person,yes,yes,yes,yes
+103,working after not,past participles after not,yes,yes,yes,yes
+104,slash after headline or title,slash after prose sentence,yes,yes,yes,yes
+105,Ch starting word,ch inside word,yes,yes,yes,yes
+106,nothing clear,nothing clear,no,no,no,no
+107,than after comparative,more than quantity,yes,yes,yes,yes
+108,slash before Q and A answer,closing parenthesis dot method call,yes,yes,yes,no
+109,slash separator in data or logs,slash separator in data or logs,yes,yes,no,yes
+110,athletes first names,initial letter of athletes surnames,yes,yes,yes,yes
+111,nothing clear,separator before next Ruby definition,no,yes,yes,yes
+112,dollar sign opening math formula,dollar sign before quantity,yes,yes,yes,yes
+113,index variable inside brackets,zero index inside brackets,yes,yes,yes,yes
+114,proper name fragments,nothing clear,yes,no,yes,yes
+115,slash separator between code statements,slash separator between markup elements,yes,yes,no,yes
+116,animal nouns,animal nouns,yes,yes,no,yes
+117,general action verbs,cause verb,yes,yes,yes,yes
+118,slash in file path or URL,slash in file path or URL,yes,yes,no,yes
+119,sports result nouns,mostly with in sports reports,yes,yes,yes,no
+120,plural technical or abstract nouns,patients plural noun,yes,yes,yes,yes
+121,spaced hyphen separator,spaced hyphen separator,yes,yes,no,yes
+122,month name after day number,month name before day number,yes,yes,yes,yes
+123,research study type terms,research study type terms,yes,yes,no,yes
+124,and joining varied things,and joining people names,yes,yes,yes,yes
+125,variable letters in equations,variable letters in equations,yes,yes,no,yes
+126,citation marker in citation list,citation marker after statement,yes,yes,yes,yes
+127,like similarity or example,including introducing list examples,yes,yes,yes,yes
+128,ampersand in varied uses,ampersand in varied uses,yes,yes,no,yes
+129,slash before heading underline,slash after heading underline,yes,yes,yes,yes
+130,into movement or transformation,into movement or transformation,yes,yes,no,yes
+131,p or r defined after Let,y q or z defined after Let,yes,yes,yes,yes
+132,the after have or has,the after get or receive,yes,yes,yes,yes
+133,opening parenthesis before numeric detail,opening parenthesis before acronym,yes,yes,yes,yes
+134,digit three in varied uses,digit three in varied uses,yes,yes,no,yes
+135,with accompaniment or attribute,with accompaniment or attribute,yes,yes,no,yes
+136,on or into after insights,on in varied uses,yes,yes,yes,yes
+137,slash before list or heading item,slash after heading word,yes,yes,yes,yes
+138,numbers and symbols in formulas,backslash space in LaTeX,no,yes,yes,yes
+139,not in error messages,n't contraction negation,yes,yes,yes,yes
+140,slash separator in code comments,slash separator in code comments,yes,yes,no,yes
