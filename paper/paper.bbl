@@ -1,0 +1,263 @@
+\begin{thebibliography}{33}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Aharon et~al.(2006)Aharon, Elad, and Bruckstein]{aharon2006}
+Michal Aharon, Michael Elad, and Alfred Bruckstein.
+\newblock {K-SVD}: An algorithm for designing overcomplete dictionaries for
+  sparse representation.
+\newblock \emph{IEEE Transactions on Signal Processing}, 54\penalty0
+  (11):\penalty0 4311--4322, 2006.
+\newblock \doi{10.1109/TSP.2006.881199}.
+
+\bibitem[Anders et~al.(2024)Anders, Neo, Hoelscher-Obermaier, and
+  Howard]{anders2024}
+Evan Anders, Clement Neo, Jason Hoelscher-Obermaier, and Jessica~N. Howard.
+\newblock Sparse autoencoders find composed features in small toy models, 2024.
+\newblock URL
+  \url{https://www.lesswrong.com/posts/a5wwqza2cY3W7L9cj/sparse-autoencoders-find-composed-features-in-small-toy}.
+\newblock LessWrong, 14 March 2024.
+
+\bibitem[Bal(2026)]{bal2026}
+Mohamed~Abdessalem Bal.
+\newblock From geometric recovery to causal validation: A reproducible audit of
+  sparse autoencoder features, from superposition geometry to causal inertness,
+  2026.
+\newblock URL \url{https://arxiv.org/abs/2607.12166}.
+\newblock arXiv:2607.12166.
+
+\bibitem[Barbarino et~al.(2025)Barbarino, Gillis, and Saha]{barbarino2025}
+Giovanni Barbarino, Nicolas Gillis, and Subhayan Saha.
+\newblock Robustness of minimum-volume nonnegative matrix factorization under
+  an expanded sufficiently scattered condition, 2025.
+\newblock URL \url{https://arxiv.org/abs/2511.04291}.
+\newblock arXiv:2511.04291.
+
+\bibitem[Biderman et~al.(2023)Biderman, Schoelkopf, Anthony, Bradley, O'Brien,
+  Hallahan, et~al.]{biderman2023}
+Stella Biderman, Hailey Schoelkopf, Quentin Anthony, Herbie Bradley, Kyle
+  O'Brien, Eric Hallahan, et~al.
+\newblock Pythia: A suite for analyzing large language models across training
+  and scaling, 2023.
+\newblock URL \url{https://arxiv.org/abs/2304.01373}.
+\newblock arXiv:2304.01373.
+
+\bibitem[Bussmann et~al.(2025)Bussmann, Nabeshima, Karvonen, and
+  Nanda]{bussmann2025}
+Bart Bussmann, Noa Nabeshima, Adam Karvonen, and Neel Nanda.
+\newblock Learning multi-level features with matryoshka sparse autoencoders,
+  2025.
+\newblock URL \url{https://arxiv.org/abs/2503.17547}.
+\newblock arXiv:2503.17547.
+
+\bibitem[Bykov et~al.(2026)Bykov, Bravo, Kopf, and Akata]{bykov2026}
+Kirill Bykov, Mar{\'i}a~A. Bravo, Laura Kopf, and Zeynep Akata.
+\newblock The {PFAD} not taken: Characterizing polysemanticity via feature
+  affine decomposition, 2026.
+\newblock URL \url{https://arxiv.org/abs/2612.12690}.
+\newblock arXiv:2612.12690.
+
+\bibitem[Chanin and Garriga-Alonso(2025)]{chanin2025sparse}
+David Chanin and Adri{\`a} Garriga-Alonso.
+\newblock Sparse but wrong: Incorrect {L0} leads to incorrect features in
+  sparse autoencoders, 2025.
+\newblock URL \url{https://arxiv.org/abs/2508.16560}.
+\newblock arXiv:2508.16560.
+
+\bibitem[Chanin et~al.(2024)Chanin, Wilken-Smith, Dulka, Bhatnagar, Golechha,
+  and Bloom]{chanin2024}
+David Chanin, James Wilken-Smith, Tom{\'a}{\v{s}} Dulka, Hardik Bhatnagar,
+  Satvik Golechha, and Joseph Bloom.
+\newblock A is for absorption: Studying feature splitting and absorption in
+  sparse autoencoders, 2024.
+\newblock URL \url{https://arxiv.org/abs/2409.14507}.
+\newblock arXiv:2409.14507.
+
+\bibitem[Chanin et~al.(2025)Chanin, Dulka, and
+  Garriga-Alonso]{chanin2025hedging}
+David Chanin, Tom{\'a}{\v{s}} Dulka, and Adri{\`a} Garriga-Alonso.
+\newblock Feature hedging: Correlated features break narrow sparse
+  autoencoders, 2025.
+\newblock URL \url{https://arxiv.org/abs/2505.11756}.
+\newblock arXiv:2505.11756.
+
+\bibitem[Choi and Breiding(2026)]{choi2026}
+Se~Eun Choi and Paul Breiding.
+\newblock Are feature discovery algorithms geometrically biased?, 2026.
+\newblock URL \url{https://arxiv.org/abs/2612.35140}.
+\newblock arXiv:2612.35140.
+
+\bibitem[Cunningham et~al.(2023)Cunningham, Ewart, Riggs, Huben, and
+  Sharkey]{cunningham2023}
+Hoagy Cunningham, Aidan Ewart, Logan Riggs, Robert Huben, and Lee Sharkey.
+\newblock Sparse autoencoders find highly interpretable features in language
+  models, 2023.
+\newblock URL \url{https://arxiv.org/abs/2309.08600}.
+\newblock arXiv:2309.08600.
+
+\bibitem[Donoho and Stodden(2003)]{donoho2003}
+David Donoho and Victoria Stodden.
+\newblock When does non-negative matrix factorization give a correct
+  decomposition into parts?
+\newblock In \emph{Advances in Neural Information Processing Systems 16}, pages
+  1141--1148, 2003.
+\newblock URL
+  \url{https://proceedings.neurips.cc/paper_files/paper/2003/hash/1843e35d41ccf6e63273495ba42df3c1-Abstract.html}.
+
+\bibitem[Dorrell(2026)]{dorrell2026}
+William Dorrell.
+\newblock How optimality structures sparse dictionaries: Theory for
+  interpreting {SAE} representations, 2026.
+\newblock URL \url{https://arxiv.org/abs/2606.02385}.
+\newblock arXiv:2606.02385.
+
+\bibitem[Dreyer et~al.(2024)Dreyer, Purelku, Vielhaben, Samek, and
+  Lapuschkin]{dreyer2024}
+Maximilian Dreyer, Erblina Purelku, Johanna Vielhaben, Wojciech Samek, and
+  Sebastian Lapuschkin.
+\newblock {PURE}: Turning polysemantic neurons into pure features by
+  identifying relevant circuits, 2024.
+\newblock URL \url{https://arxiv.org/abs/2404.06453}.
+\newblock arXiv:2404.06453.
+
+\bibitem[Engels et~al.(2024)Engels, Michaud, Liao, Gurnee, and
+  Tegmark]{engels2024}
+Joshua Engels, Eric~J. Michaud, Isaac Liao, Wes Gurnee, and Max Tegmark.
+\newblock Not all language model features are one-dimensionally linear, 2024.
+\newblock URL \url{https://arxiv.org/abs/2405.14860}.
+\newblock arXiv:2405.14860.
+
+\bibitem[Fel et~al.(2025)Fel, Lubana, Prince, Kowal, Boutin, Papadimitriou,
+  Wang, Wattenberg, Ba, and Konkle]{fel2025}
+Thomas Fel, Ekdeep~Singh Lubana, Jacob~S. Prince, Matthew Kowal, Victor Boutin,
+  Isabel Papadimitriou, Binxu Wang, Martin Wattenberg, Demba Ba, and Talia
+  Konkle.
+\newblock Archetypal {SAE}: Adaptive and stable dictionary learning for concept
+  extraction in large vision models, 2025.
+\newblock URL \url{https://arxiv.org/abs/2502.12892}.
+\newblock arXiv:2502.12892.
+
+\bibitem[Gao et~al.(2020)Gao, Biderman, Black, Golding, Hoppe, Foster,
+  et~al.]{pile2020}
+Leo Gao, Stella Biderman, Sid Black, Laurence Golding, Travis Hoppe, Charles
+  Foster, et~al.
+\newblock The {Pile}: An {800GB} dataset of diverse text for language modeling,
+  2020.
+\newblock URL \url{https://arxiv.org/abs/2101.00027}.
+\newblock arXiv:2101.00027.
+
+\bibitem[Gao et~al.(2024)Gao, Dupr{\'e}~la Tour, Tillman, Goh, Troll, Radford,
+  Sutskever, Leike, and Wu]{gao2024}
+Leo Gao, Tom Dupr{\'e}~la Tour, Henk Tillman, Gabriel Goh, Rajan Troll, Alec
+  Radford, Ilya Sutskever, Jan Leike, and Jeffrey Wu.
+\newblock Scaling and evaluating sparse autoencoders, 2024.
+\newblock URL \url{https://arxiv.org/abs/2406.04093}.
+\newblock arXiv:2406.04093.
+
+\bibitem[Ge et~al.(2024)Ge, Zhu, Shu, Wang, He, and Qiu]{ge2024}
+Xuyang Ge, Fukang Zhu, Wentao Shu, Junxuan Wang, Zhengfu He, and Xipeng Qiu.
+\newblock Automatically identifying local and global circuits with linear
+  computation graphs, 2024.
+\newblock URL \url{https://arxiv.org/abs/2405.13868}.
+\newblock arXiv:2405.13868.
+
+\bibitem[Jin et~al.(2026)Jin, Wang, Ren, Xie, and Lian]{jin2026}
+Haoran Jin, Xiting Wang, Shijie Ren, Hong Xie, and Defu Lian.
+\newblock {C$^2$R}: Cross-sample consistency regularization mitigates feature
+  splitting and absorption in sparse autoencoders, 2026.
+\newblock URL \url{https://arxiv.org/abs/2606.30609}.
+\newblock arXiv:2606.30609.
+
+\bibitem[Korznikov et~al.(2025)Korznikov, Galichin, Dontsov, Rogov, Tutubalina,
+  and Oseledets]{korznikov2025}
+Anton Korznikov, Andrey Galichin, Alexey Dontsov, Oleg Rogov, Elena Tutubalina,
+  and Ivan Oseledets.
+\newblock {OrtSAE}: Orthogonal sparse autoencoders uncover atomic features,
+  2025.
+\newblock URL \url{https://arxiv.org/abs/2509.22033}.
+\newblock arXiv:2509.22033.
+
+\bibitem[Korznikov et~al.(2026)Korznikov, Galichin, Dontsov, Rogov, Oseledets,
+  and Tutubalina]{korznikov2026}
+Anton Korznikov, Andrey Galichin, Alexey Dontsov, Oleg Rogov, Ivan Oseledets,
+  and Elena Tutubalina.
+\newblock Sanity checks for sparse autoencoders: Do {SAEs} beat random
+  baselines?, 2026.
+\newblock URL \url{https://arxiv.org/abs/2602.14111}.
+\newblock arXiv:2602.14111.
+
+\bibitem[Leask et~al.(2025)Leask, Bussmann, Pearce, Bloom, Tigges, Al~Moubayed,
+  Sharkey, and Nanda]{leask2025}
+Patrick Leask, Bart Bussmann, Michael Pearce, Joseph Bloom, Curt Tigges, Noura
+  Al~Moubayed, Lee Sharkey, and Neel Nanda.
+\newblock Sparse autoencoders do not find canonical units of analysis, 2025.
+\newblock URL \url{https://arxiv.org/abs/2502.04878}.
+\newblock arXiv:2502.04878.
+
+\bibitem[Li(2026)]{li2026}
+Karl Li.
+\newblock Sparse autoencoder attribution graphs are decided at the margin,
+  2026.
+\newblock URL \url{https://arxiv.org/abs/2611.00606}.
+\newblock arXiv:2611.00606.
+
+\bibitem[Nelson et~al.(2026)Nelson, Karaletsos, and Locatello]{nelson2026}
+Walter Nelson, Theofanis Karaletsos, and Francesco Locatello.
+\newblock Toward identifiable sparse autoencoders, 2026.
+\newblock URL \url{https://arxiv.org/abs/2605.31245}.
+\newblock arXiv:2605.31245.
+
+\bibitem[Nguyen and Pimentel-Alarc{\'o}n(2025)]{nguyen2025}
+Manh Nguyen and Daniel Pimentel-Alarc{\'o}n.
+\newblock Nonnegative matrix factorization through cone collapse, 2025.
+\newblock URL \url{https://arxiv.org/abs/2512.07879}.
+\newblock arXiv:2512.07879.
+
+\bibitem[Paulo and Belrose(2025)]{paulo2025}
+Gon{\c{c}}alo Paulo and Nora Belrose.
+\newblock Sparse autoencoders trained on the same data learn different
+  features, 2025.
+\newblock URL \url{https://arxiv.org/abs/2501.16615}.
+\newblock arXiv:2501.16615.
+
+\bibitem[Plascencia(2026)]{plascencia2026}
+Alexis~D. Plascencia.
+\newblock A dominant diffuse phase in the sparse autoencoder phase diagram,
+  2026.
+\newblock URL \url{https://arxiv.org/abs/2609.10299}.
+\newblock arXiv:2609.10299.
+
+\bibitem[Till(2024)]{till2024}
+Demian Till.
+\newblock Do sparse autoencoders find ``true features''?, 2024.
+\newblock URL
+  \url{https://www.lesswrong.com/posts/QoR8noAB3Mp2KBA4B/do-sparse-autoencoders-find-true-features}.
+\newblock LessWrong, 22 February 2024.
+
+\bibitem[Vafaii et~al.(2026)Vafaii, Rao, Chanin, Fel, Yates, Olshausen, Klindt,
+  George, and L{\'a}zaro-Gredilla]{vafaii2026}
+Hadi Vafaii, Tejas Rao, David Chanin, Thomas Fel, Jacob~L. Yates, Bruno
+  Olshausen, David Klindt, Dileep George, and Miguel L{\'a}zaro-Gredilla.
+\newblock Inference and learning in sparse autoencoders as natural gradient
+  flow, 2026.
+\newblock URL \url{https://arxiv.org/abs/2610.07389}.
+\newblock arXiv:2610.07389.
+
+\bibitem[Wright and Sharkey(2024)]{wright2024}
+Benjamin Wright and Lee Sharkey.
+\newblock Addressing feature suppression in {SAEs}, 2024.
+\newblock URL
+  \url{https://www.lesswrong.com/posts/3JuSjTZyMzaSeTxKk/addressing-feature-suppression-in-saes}.
+\newblock LessWrong, 16 February 2024.
+
+\bibitem[Zhang and Wang(2026)]{zhang2026}
+Riteng Zhang and Xiaoqian Wang.
+\newblock Rethinking {SAE} evaluation: An atomic interpretable unit framework
+  reveals hidden polysemanticity and redundancy, 2026.
+\newblock URL \url{https://arxiv.org/abs/2610.30474}.
+\newblock arXiv:2610.30474.
+
+\end{thebibliography}

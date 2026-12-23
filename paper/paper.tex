@@ -1,0 +1,636 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{microtype}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!50!black,
+  pdftitle={Correcting Feature Angles in Trained Sparse Autoencoders: A Negative Result},
+  pdfauthor={Sai Arun Gunuganti}}
+\captionsetup{font=small,labelfont=bf}
+\setlist{itemsep=2pt,topsep=4pt}
+\newtheorem{proposition}{Proposition}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\relu}{\mathrm{ReLU}}
+\newcommand{\pass}{pass}
+\newcommand{\fail}{\textbf{fail}}
+\newcommand{\commit}[1]{\texttt{#1}}
+\emergencystretch=1.5em
+
+\title{Correcting Feature Angles in Trained Sparse Autoencoders:\\ A Negative Result}
+\author{Sai Arun Gunuganti}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+The angles between the decoder directions of a sparse autoencoder (SAE) are often read as facts about the network it was trained on. We tried to correct these angles after training, using only the tokens on which each latent fires, and to use the same method to find latents that hold two merged features. We fixed the pass marks before each decisive run. Both goals failed.
+
+On pairs of known directions planted in real Pythia-70m activations, the angles of the trained SAE are mostly wrong: the similarity is within 0.1 of the truth for 44 of 128 pairs. Fine-tuning the decoder does not help (45). Our correction reaches 115, but standard two-group clustering of whitened tokens reaches 95. The lead of 15.6 points is below the 20 we had required. Clustering matches our method on every scored pair that fires together only by chance. Our method is clearly ahead only for pairs that often fire together and have true similarity 0 or 0.5. For pairs that often fire together at 0.8 and 0.9, neither method is reliable.
+
+A blind scan based on the correction found 44 of 48 planted pairs and flagged none of 100 single features. On a released SAE, the splits it flagged repeated on new text for 116 of 150 latents, against 72 of 150 latents that the scan had rejected. But two AI judges found two different meanings nearly as often in the rejected latents (34 of 60) as in the flagged ones (40 of 60). A stable split is therefore weak evidence that a latent merges two features.
+
+We report every test, including a first real-data test that had too little text to pass, the changes made to the protocols, and what we would do differently. The practical advice is short: run whitened clustering first, take controls from the model's own latents and not only from planted features, and check the power of a test at the token counts it will really see.
+\end{abstract}
+
+\section{Introduction}
+
+Sparse autoencoders write the activations of a network as sums of a few directions from a large dictionary~\cite{cunningham2023,gao2024}. Each learned unit, or \emph{latent}, has a decoder direction, and that direction is commonly treated as the direction of a feature. Once this is accepted, it is natural to read the angles between decoder directions as well: which features are close, which are unrelated, which form a family.
+
+There is a simple reason to distrust those angles. If two features fire with nonnegative strength, the activations they produce fill a cone between their two directions. Any wider cone contains the same data. An SAE whose two decoder directions span the wider cone rebuilds the data perfectly, so the training loss cannot tell it that the angle is wrong. This geometry is old. Donoho and Stodden described it for nonnegative matrix factorization in 2003~\cite{donoho2003}.
+
+This paper reports an attempt to do something about it. The idea was to \emph{tighten} the cone after training. For each latent, look at the tokens on which it fires, test whether they lie along one direction or two, and keep the outermost pair. This needs no retraining and no GPU. We hoped for two results:
+
+\begin{enumerate}
+\item a correction that recovers true angles clearly better than existing simple methods;
+\item a scan that finds latents of a real SAE that merge two features.
+\end{enumerate}
+
+Neither was established. We write it up because the idea is attractive, the first results looked very good, and the problems appeared only when we compared with a plain baseline and with ordinary latents. Someone else starting from the same idea would probably see the same good first results.
+
+\paragraph{What we found.}
+\begin{itemize}
+\item \textbf{The error is real on planted pairs, and it has one main direction.} Among separate pairs with true similarity 0.5 to 0.9, the trained SAE reported 79 of 83 as less similar than they are (Section~\ref{sec:raw}).
+\item \textbf{Decoder fine-tuning does not repair it.} It gained one pair of 128. The exact least-squares decoder did no better (Section~\ref{sec:final}).
+\item \textbf{The angle can be recovered from the tokens, and mostly by a standard method.} Whitened two-group clustering solves every scored pair that fires together only by chance. Our method adds something only when features often fire together, and there it is not reliable for very similar pairs (Section~\ref{sec:final}).
+\item \textbf{A scan that is excellent on planted features was not shown to find merged features in a real SAE.} Flagged splits repeat on new text more often than controls, but judges saw two meanings in both groups at similar rates (Section~\ref{sec:real}).
+\item \textbf{Planted single features are a poor null.} None of 48 passed the stability tests on the released SAE, while 72 of 150 ordinary rejected latents did.
+\end{itemize}
+
+\paragraph{What we do not claim.} We do not claim that the wide-cone problem is a new observation, that latents of real SAEs never merge features, or that no better correction exists. The experiments cover two versions of one small model, one layer, one type of SAE, and planted directions that are simpler than real features. Section~\ref{sec:limits} lists the limits.
+
+\section{Background}\label{sec:theory}
+
+Let $u,v$ be unit vectors with similarity $c=\ip{u}{v}\in[0,1)$. Data are $x=au+bv$ with $a,b\ge 0$ and no noise. The statements below explain why reconstruction cannot fix the angle and what a correction can aim for. They are largely known or elementary. We include them because we checked them in Lean~4 with Mathlib (Appendix~\ref{app:lean}), and because the experiments follow their predictions. They concern two features only.
+
+\begin{proposition}[Two perpendicular atoms fit perfectly]\label{prop:perp}
+Let $w=(u-cv)/\sqrt{1-c^2}$. Then $\ip{v}{w}=0$, $\norm{w}=1$, and for all $a,b\ge0$ and $x=au+bv$,
+\[\relu(\ip{v}{x})\,v+\relu(\ip{w}{x})\,w=x .\]
+\end{proposition}
+
+So a ReLU autoencoder with two perpendicular atoms has zero loss whatever $c$ is. Zero loss also means zero gradient, so fine-tuning the decoder on reconstruction gives no reason to move.
+
+\begin{proposition}[The error has one direction]\label{prop:below}
+If unit vectors $d_1,d_2$ rebuild both $u$ and $v$ with nonnegative coefficients, then $\ip{d_1}{d_2}\le\ip{u}{v}$.
+\end{proposition}
+
+\begin{proposition}[The price of merging]\label{prop:merge}
+For a single unit atom $d$ and any $s,t$, $\norm{u-sd}^2+\norm{v-td}^2\ge 1-c$, and the bound is attained at $d=(u+v)/\norm{u+v}$.
+\end{proposition}
+
+Very similar features are therefore cheap to merge into one latent.
+
+\begin{proposition}[What sparsity does]\label{prop:l1}
+Under the assumptions of Proposition~\ref{prop:below}, writing $au+bv$ with $d_1,d_2$ costs total activation at least $a+b$, the cost with the true pair. If $d_1\neq d_2$ and one feature needs both atoms, its cost is strictly larger. But one composite atom along $u+v$ costs $\norm{u+v}<2$ when both features fire with strength 1, which is less than the true pair.
+\end{proposition}
+
+An $L_1$ penalty thus helps to pick the right pair, but it also rewards composite atoms when there are spare latents. The second effect is the pressure behind feature absorption~\cite{chanin2024}.
+
+\begin{proposition}[A tight cone is the right one]\label{prop:tight}
+Let $u,v$ be linearly independent. If $d_1,d_2$ rebuild $u$ and $v$ with nonnegative coefficients, and each $d_i$ is itself a nonnegative combination of $u$ and $v$, then $\{d_1,d_2\}=\{u,v\}$.
+\end{proposition}
+
+This is what the correction aims for: directions as wide as the data and no wider. It also shows a hard limit. If one feature never fires without the other, the data do not reach the edge of the true cone, and the direction cannot be recovered from activations.
+
+\paragraph{A small check in the exact setting.} We trained 800 two-latent ReLU autoencoders on data of this form in 8 dimensions, with 100 runs for each of four similarities (0.5, 0.8, 0.9, 0.95), with and without a small $L_1$ penalty. Without the penalty, 151 runs rebuilt the data well, and none of them found the true similarity. None reported a similarity above the truth, as Proposition~\ref{prop:below} requires. With the penalty, 87 of 145 good runs came within 0.02 of the true similarity.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/problem.pdf}
+\caption{\textbf{A trained SAE reports similar features as too far apart.} \textbf{a},~Tokens (dots) lie in the cone between the true directions $u$ and $v$. The pair $d_1$ and $d_2=v$ spans a wider cone and rebuilds the same tokens exactly. \textbf{b,~c},~Reported against true similarity for planted pairs from the final comparison (seeds 5 and 6, 16 pairs for each true similarity). Black bars mark the true value. Numbers at the top count pairs with no answer: for the trained SAE, both features landed on one latent; for the correction, only one direction was found. At 0.95 and half-time co-firing (c), the correction reports almost one direction for both features.}
+\label{fig:problem}
+\end{figure}
+
+\section{Methods}\label{sec:methods}
+
+\subsection{Planted pairs in real activations}\label{sec:plant}
+
+The planted tests use the residual stream of Pythia-70m-deduped~\cite{biderman2023} after layer 3 (counting from 0; 512 dimensions) on 660{,}400 tokens from a 10{,}000-document sample of the Pile~\cite{pile2020}. Documents are cut to 6{,}000 characters and packed into blocks of 128 tokens, and the first position of each block is dropped.
+
+For each seed we plant 96 pairs of directions: 8 pairs for each combination of six true similarities (0, 0.5, 0.8, 0.9, 0.95, 0.99) and two co-firing settings. The first direction $u$ is random, and the second is $v=cu+\sqrt{1-c^2}\,w$ with $w$ random and perpendicular to $u$. Each feature fires on 1\% of tokens. In the \emph{chance} setting the two fire independently. In the \emph{half-time} setting $v$ also copies half of $u$'s firings. When a feature fires we add it to the activation with a strength of about half the median activation norm (with 25\% random variation). Many runs also plant 100 single features with no partner.
+
+Pairs with true similarity 0 to 0.9 are \emph{scored}. Pairs at 0.95 and 0.99 are reported but carry no mark, because a tolerance of 0.1 says little there. The planted directions are known, so nobody has to judge anything.
+
+\subsection{The SAE}
+
+On the planted data we train a TopK SAE~\cite{gao2024} with 4{,}096 latents, 32 active per token, unit-norm decoder directions and an auxiliary loss that revives dead latents. Training takes 1{,}600 steps of 2{,}048 tokens with Adam (learning rate $10^{-3}$) on the first 90\% of the tokens. A planted feature is matched to the latent whose activation correlates best with its strength. This matching uses the truth, in the same way for every method. If both features of a pair match the same latent, the pair is \emph{merged}.
+
+\subsection{The cone correction}\label{sec:cone}
+
+The correction sees the activations and the SAE's latents, and never the planted directions.
+
+\begin{enumerate}
+\item \textbf{Background.} Drop tokens more than three median distances from the median activation. Estimate the mean and covariance of the rest, and from them a whitening map.
+\item \textbf{Main direction.} For one latent, take the $n\ge300$ tokens on which it fires, subtract the mean, and let $m$ be the unit vector along their average. Let $p_i$ be the strength of token $i$ along $m$.
+\item \textbf{Main extra direction.} Remove the part along $m$, whiten the remainder, and take its top principal direction, mapped back to activation space as $e$. Its whitened variance $\lambda$ is 1 for pure background.
+\item \textbf{One ray or two.} In the plane of $m$ and $e$, a feature shows up as a line $q=tp$ plus noise, where $q$ is the coordinate along $e$. Fit one line, and then two outer lines plus a wider middle group for tokens on which both features fire. Compare the log-likelihood gain per token. The latent splits if $\lambda>4.7$ and the gain exceeds 0.03. These two thresholds were chosen on seed 1 and never changed.
+\item \textbf{Outermost pair.} Pool the rays of the pair's two latents and report the two that are farthest apart. If only one ray is found, report no answer.
+\end{enumerate}
+
+The method belongs to the family of cone-shrinking methods for nonnegative matrix factorization~\cite{nguyen2025,barbarino2025}. We found no published post-hoc correction of the angles of a finished SAE, but the search had gaps (Section~\ref{sec:related}).
+
+\subsection{The blind scan}
+
+The correction above is told which latents belong to a pair. The \emph{blind scan} is not. It computes the same evidence for every latent with enough tokens, links two latents whose rays share a plane and a direction, and flags strong single latents and linked pairs. Its rules (Appendix~\ref{app:rules}) are stricter than those of the correction. They were chosen on seeds 2 and 3 and then frozen.
+
+\subsection{Methods we compared with}\label{sec:rivals}
+
+\begin{description}[leftmargin=1.2em,style=unboxed]
+\item[Trained SAE.] The decoder directions as trained.
+\item[Fine-tuning, as published.] Freeze the encoder and train a scale per latent, the decoder and the decoder bias on reconstruction alone, following the ``Decoder'' variant of Wright and Sharkey~\cite{wright2024}. They designed it to undo shrunken strengths, not to fix angles.
+\item[Fine-tuning, exact.] The decoder and bias that minimize the same loss, by least squares. This is where fine-tuning would end with unlimited steps.
+\item[Token average.] The mean of a latent's tokens, minus the background mean.
+\item[Token average, partner off.] The same, using only tokens on which the other latent is off.
+\item[Two-group clustering.] Pool the tokens on which either latent fires, whiten them with the same background estimate as ours, and split them by direction into two groups (spherical $k$-means, 8 starts). The answer is the two group means.
+\end{description}
+
+The post does not state a learning rate or step count for fine-tuning, and it says nothing of clustering, so we picked settings for these rivals on seeds 2 and 3 \emph{with the truth in view}. Our method got no new tuning. Clustering is told that it is looking at a pair. It always splits, so it cannot say that a latent holds one feature.
+
+\subsection{Tests on the model's own latents}\label{sec:realmethods}
+
+No true directions are known for real latents. We asked two weaker questions.
+
+\paragraph{Is the split stable?} \emph{Replication} means that the correction, run from scratch on separate text, returns the same two directions: both within 15 degrees, and the two similarities within 0.1. The second condition is needed because at similarity 0.9 the directions are only 26 degrees apart. A \emph{two-group test} then asks whether the tokens look like two groups and not one stretched group: the evidence must beat at least 190 of 200 simulated one-group clouds with the same mean, strengths and covariance and with background noise drawn from real tokens. An item passes if it does both. Items with too few tokens fail and stay in the denominator.
+
+\paragraph{Do the sides mean different things?} Judges see ten snippets for each side of a split, without knowing how the item was made. They describe each side in at most eight words and answer four yes/no questions: is side 1 one coherent meaning, is side 2, are they different, are they related. An item counts if both judges answer yes to the first three.
+
+\paragraph{Controls.} Each flagged latent is paired with a real latent that the scan \emph{rejected}, split by force with the same code. In Tests 1 and 2 (below) controls are matched on token count. In Test 3 every latent is cut to exactly 3{,}000 tokens per side. A rejected latent is not known to hold one feature. It is only one that the scan did not flag.
+
+\subsection{Order of work and fixed marks}
+
+All tests were run on December 22 and 23, 2026. For each decisive test, the protocol, the code and the pass marks were committed to the project's Git repository before the run, and each ran once. Table~\ref{tab:tests} lists them all. This is self-imposed discipline, not registration with an outside party. Analyses made after seeing a result are labelled as such.
+
+\begin{table}[t]
+\centering\small
+\caption{\textbf{Every test with marks fixed in advance.} Commits are those that froze the rules and recorded the result.}
+\label{tab:tests}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4cm}lp{1.35cm}@{}}
+\toprule
+Test & Mark & Result & Verdict & Commits\\
+\midrule
+Blind scan, planted (seed 4) & at least 80\% of 48 pairs; at most 5 of 100 singles flagged & 44 of 48; 0 of 100 & \pass & \commit{e4d16c3} \commit{6aead08}\\\addlinespace[3pt]
+Test 1: 74 flags, small SAE & at least 45 of 74 pass; 20 points over controls & 26 of 74; 30 points & \fail & \commit{7abde16} \commit{8732c75}\\\addlinespace[3pt]
+Power check of Test 1 & at least 80\% of planted pairs with 300 to 3{,}499 tokens replicate & 13 of 63 & \fail & \commit{20a9c2d} \commit{28e99ef}\\\addlinespace[3pt]
+Test 2: same flags, five times the text & as Test 1 & 41 of 74; 28 points & \fail & \commit{5f3adb7} \commit{484c6fb}\\\addlinespace[3pt]
+Test 3: released SAE, stability & at least 60\% of flags pass; 20 points over controls & 116 of 150; 29 points & \pass & \commit{6f572fe} \commit{b90415d}\\\addlinespace[3pt]
+Test 4: released SAE, meaning & at least 50\% of flags; 30 points over controls & 40 of 60; 10 points & \fail & \commit{96a7fe9} \commit{1fe8c0b}\\\addlinespace[3pt]
+Final comparison, planted (seeds 5, 6) & nine marks, among them 20 points over the best other method & 7 of 9 met; lead 15.6 points on similarity & \fail & \commit{082f889} \commit{2851e51}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Results on planted pairs}\label{sec:planted}
+
+\subsection{The trained SAE gets the angles wrong}\label{sec:raw}
+
+In the final comparison (seeds 5 and 6), the similarity reported by the trained SAE was within 0.1 of the truth for 44 of 128 scored pairs (Figure~\ref{fig:problem}). Of those 44, 30 were unrelated pairs with true similarity 0. No pair at 0.8 or 0.9 was right. Thirteen of the 128 pairs were merged into one latent. Of the 83 separate pairs with true similarity 0.5 to 0.9, 79 were reported as less similar than they are. This agrees with Proposition~\ref{prop:below}, although the trained SAE meets its assumptions only approximately.
+
+An earlier pilot with undertrained SAEs (800 steps) gave the same picture: of 114 separate pairs with similarity 0.5 or more, 113 were reported as too far apart.
+
+\paragraph{Longer training does not fix it.} On seed 2 we trained three times longer (4{,}800 steps). Over all scored pairs the count rose from 15 to 27 of 64, but only through moderately similar and unrelated pairs. At 0.8 and 0.9 none of 32 pairs was right, and the median reported similarity was between 0.01 and 0.04. The SAE had settled close to the perpendicular solution of Proposition~\ref{prop:perp}. The correction, run on the same longer-trained SAE, got 28 of those 32. This was one run.
+
+\subsection{The first comparison looked very good}
+
+After the design run on seed 1 we froze the correction and ran seeds 2 and 3. It got the similarity right for 123 of 128 pairs, against 37 for the trained SAE, 55 for the token average and 48 for the average with the partner off. Both directions were within 10 degrees for 116, 18, 29 and 47 pairs. The guided method wrongly split 13 of 89 latents that carry one planted feature.
+
+At this point the result looked strong. The baselines were weak, and we had not yet tried clustering.
+
+\subsection{The blind scan passed on planted features}
+
+On seed 4 the scan examined the 3{,}002 of 4{,}096 latents that fired on at least 300 tokens. It found 44 of the 48 planted pairs with true similarity 0.5 to 0.9 (95\% interval 80 to 98\%) and flagged none of the 100 single features (0 to 4\%). The four misses were all half-time pairs, three at 0.9 and one at 0.8. It found none of the 32 pairs at 0.95 and 0.99.
+
+It also raised 74 flags on latents that track no planted feature. Whether those were right was the next question, and Section~\ref{sec:real} is about it.
+
+\subsection{Final comparison: ahead of clustering, but not by enough}\label{sec:final}
+
+We then set one last test on new seeds, with decoder fine-tuning and two-group clustering as rivals. Clustering was added before the freeze. On the design seeds it already came close. The lead was 21.1 points on similarity over all pairs and 19.8 points without merged pairs, against a mark of 20, so on those seeds the test would have failed. We kept the marks, which had been set before we knew this.
+
+\begin{table}[t]
+\centering\small
+\caption{\textbf{Final comparison on 128 new scored pairs} (seeds 5 and 6). ``Separate'' leaves out the 13 pairs that the SAE merged into one latent.}
+\label{tab:final}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Similarity within 0.1} & \multicolumn{2}{c}{Both directions within 10$^\circ$} & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Method & all 128 & separate 115 & all 128 & separate 115 & Seconds per seed\\
+\midrule
+Cone correction & \textbf{115} & \textbf{102} & \textbf{110} & \textbf{97} & 73, 83\\
+Two-group clustering & 95 & 83 & 67 & 55 & 157, 166\\
+Token average & 48 & 48 & 28 & 28 & 1, 1\\
+Token average, partner off & 46 & 46 & 42 & 42 & 1, 1\\
+Fine-tuning, as published & 45 & 45 & 23 & 23 & 50, 53\\
+Fine-tuning, exact & 45 & 45 & 23 & 23 & 36, 40\\
+Trained SAE & 44 & 44 & 23 & 23 & \\
+\midrule
+Lead over the best other (points) & 15.6 & 16.5 & 33.6 & 36.5 & \\
+Required & 20 & 20 & 20 & 20 & \\
+Verdict & \fail & \fail & \pass & \pass & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:final} gives the result. The correction met the two marks for its own accuracy (at least 103 of 128), the two direction leads, the lead of at least 10 points on each seed alone (18.8 and 12.5 on similarity, 34.4 and 32.8 on direction) and the limit on false splits (5 of 200 singles, at most 40 allowed). It missed both marks for a 20-point lead on similarity. Under the rule set beforehand, one missed mark closes the project.
+
+The rule was strict on purpose. Pair by pair, 33 were right only with ours and 13 only with clustering (exact McNemar $p=0.005$; 95\% interval of the lead 6 to 26 points). So the correction is probably better overall on this mix of pairs. It is not better by the clear margin we had asked for, and the average hides where the difference lies.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/methods.pdf}
+\caption{\textbf{When pairs fire together by chance, clustering does as well as our correction or better.} Correct pairs out of 16 in each cell, seeds 5 and 6. Pairs at 0.95 were not scored. The counts of 14 and 13 for the correction at 0.95 and half-time co-firing do not show success: it falls back to the plain average, which gives nearly the same direction twice, and that falls within both tolerances.}
+\label{fig:methods}
+\end{figure}
+
+\paragraph{Where the difference comes from (worked out afterwards).} Figure~\ref{fig:methods} splits the counts by cell.
+\begin{itemize}
+\item \textbf{Chance co-firing.} Both methods get all 64 scored pairs right on both scores. At 0.95 clustering gets 16 of 16 and ours 7. Ours found only one direction for 9 of them.
+\item \textbf{Half-time co-firing, similarity 0 and 0.5.} Ours gets all 32 pairs right on both scores and clustering none. Tokens with both features on form a third group between the two, which pulls the group means together: the median reported similarity was 0.45 for unrelated pairs and 0.73 for pairs at 0.5. These 32 pairs are 32 of the 33 that only ours got right.
+\item \textbf{Half-time co-firing, similarity 0.8 and 0.9.} Neither works. Clustering reports the similarity well (31 of 32), but both directions are right for only 3 of 32. Ours gets 19 of 32 similarities and 14 of 32 directions.
+\end{itemize}
+
+Clustering with three groups, which could in principle absorb the middle group, did worse on the design seeds (39 of 128 pairs, against 90 with two groups). Without whitening it was close to useless (17 to 19 of 128). Whitening was essential.
+
+\paragraph{Fine-tuning.} Fine-tuning gained one pair over the trained SAE, and the exact solution gave the same counts. The least-squares optimum has nearly the same angles, so more steps would not help. This is what Proposition~\ref{prop:perp} suggests: where wrong atoms already rebuild the data, the loss has nothing to say about the angle. The same argument applies to the dictionary step of K-SVD~\cite{aharon2006} in the noiseless case. If the dictionary rebuilds the data exactly, the residual without atom $k$, restricted to the tokens that use it, is exactly $d_kz_k^\top$, and its best rank-one fit is $d_k$ again. We did not run K-SVD.
+
+\paragraph{Better angles do not mean better reconstruction.} On held-out tokens with the SAE's strengths kept, the unexplained variance was 6.55\% and 6.61\% for the trained SAE on the two seeds, 6.46\% and 6.52\% after exact fine-tuning, 7.18\% and 7.26\% for our correction, and 7.40\% and 7.54\% for clustering. Refitting the strengths narrows the gaps but keeps the trained SAE ahead of the correction (Appendix~\ref{app:recon}). The two methods with the best angles were worse at reconstruction than the SAE that has the angles wrong. Reconstruction cannot be used to choose between dictionaries here.
+
+\section{Results on the model's own latents}\label{sec:real}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/real.pdf}
+\caption{\textbf{Flagged latents do better than controls, but the controls do far better than planted single features.} Share of items that pass each test, with 95\% Wilson intervals. In Tests 1 to 3, an item passes if its split repeats on separate text and passes the two-group test. In Test 4, both judges must call the two sides coherent and different. Planted pairs in Tests 1 and 2 are cut to the flags' token counts; for Test 1 this was done after the test. The dashed line is the mark for the flags. Each test also required a gap over the controls.}
+\label{fig:real}
+\end{figure}
+
+\subsection{Test 1: too little text}
+
+The 74 flags of seed 4 were tested by running the correction on two halves of the text, split by document. 26 of 74 replicated, where 45 were needed. Of the matched controls, 4 of 74 did. All items that replicated also passed the two-group test.
+
+A validity check had passed beforehand: 42 of 44 planted pairs and 0 of 100 single features passed both tests. But the planted pairs had thousands of tokens per latent, and the flags had a median of 874 (counting the smaller latent of a linked flag). When we cut the planted pairs to the flags' token counts, only 24 of 74 draws replicated. \textbf{Test 1 could not have passed even if every flag had been a true pair as clean as the planted ones.} We had checked the test under the wrong conditions. It remains recorded as a failure, but it says little about the flags. Figure~\ref{fig:text}a shows how much text a split needs here: of 44 planted pairs, 7 replicate with 1{,}200 tokens per latent, 35 with 2{,}200 and 42 with 3{,}500.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/text.pdf}
+\caption{\textbf{How much text a split needs.} \textbf{a},~Planted pairs of seed 4 that replicate when each latent is cut to a given number of tokens (44 pairs per point). The dashed line is the median of the flags in Test 1, counting the smaller latent of a linked flag. \textbf{b},~Test 2 by token count. With the most text, rejected latents pass almost as often as flagged ones. Bars are 95\% Wilson intervals.}
+\label{fig:text}
+\end{figure}
+
+\subsection{Test 2: five times the text}
+
+We repeated the test on 3{,}302{,}000 new tokens from 5{,}196 unused documents, with the same flags, SAE, rules and marks, and new controls. This time planted pairs cut to the flags' counts passed, narrowly (61 of 74, 60 needed), and 4 of 100 single features passed.
+
+41 of 74 flags passed both tests, four short of the mark. Among controls, 20 of 74 passed both and 22 replicated. The gap of 28 points (95\% interval 13 to 42) shows some signal. Of the 26 flags that had replicated in Test 1, 23 did so again.
+
+The breakdown by token count (Figure~\ref{fig:text}b) contains a warning that we did not weigh enough at the time. Among items with 17{,}500 tokens or more, 10 of 11 flags passed, but so did 8 of 11 controls. With enough text, most latents split stably. As fixed beforehand, we stopped work on these flags.
+
+\subsection{Test 3: a released SAE, and stable splits}
+
+The small SAE was trained on only 3.3 million tokens, and its own latents may be poor. So we made a separate claim about a released one: the scan, with its rules unchanged, on EleutherAI's TopK SAE for layer 3 of Pythia-70m (32{,}768 latents, 16 active per token, trained on 8.2 billion tokens according to~\cite{li2026}). The reasons for this choice, the text and the way features were planted are in Appendix~\ref{app:released}.
+
+The scan covered the 5{,}379 latents (16\%) with at least 3{,}000 tokens in 6.35 million. It raised 220 flags, 133 on one latent and 87 on two linked latents. We drew 150 at random, with 150 random rejected latents as controls, and committed both lists before collecting any test text. The test then asked whether the \emph{first reported} directions held on another 6.35 million tokens.
+
+All four marks were met: 116 of 150 flags (77\%) passed both tests, against 72 of 150 controls (48\%). The gap was 29 points (95\% interval 19 to 39). The directions of flags that replicated also moved less, with a median of 4.0 degrees against 8.1 for controls that did.
+
+Three details weaken the result.
+\begin{itemize}
+\item \textbf{Nearly half of the rejected latents pass.} None of the 48 planted single features did. The planted null suggested that a pass is rare without two features. The model's own latents show that it is common.
+\item \textbf{A dominant extra direction explains much of it.} We also tested 50 \emph{near misses}: latents with one clearly dominant extra direction that the scan did not flag. 34 of 50 passed. Flags beat them by only 9 points (interval $-4$ to 24).
+\item \textbf{The two-group test did almost no work.} It rejected none of the 116 flags that replicated and only 4 of the 76 controls. On planted single features it had looked useful, rejecting all 9 of 48 that replicated. On real latents, replication decided nearly everything.
+\end{itemize}
+
+\subsection{Test 4: the sides differ, but in controls too}
+
+For Test 4 we took 60 of the flags and their 60 controls at random, whether or not they had passed Test 3, and 20 near misses split into random halves. The judges were GPT~6.2 and Claude Opus~5.6, each at its high setting, in chats without memory or project context.
+
+\begin{table}[t]
+\centering\small
+\caption{\textbf{Test 4.} Items called coherent on both sides and different.}
+\label{tab:judges}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+& Flags & Controls & Random halves\\
+\midrule
+GPT 6.2 & 40 of 60 & 36 of 60 & 0 of 20\\
+Claude Opus 5.6 & 51 of 60 & 48 of 60 & 0 of 20\\
+\textbf{Both judges (the verdict)} & \textbf{40 of 60 (67\%)} & \textbf{34 of 60 (57\%)} & \textbf{0 of 20}\\
+\midrule
+Both, items that passed Test 3 & 33 of 47 & 22 of 31 & \\
+Both, items that failed Test 3 & 7 of 13 & 12 of 29 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The flags met the 50\% mark, but the gap over controls was 10 points where 30 were needed (Table~\ref{tab:judges}). Its 95\% interval, $-7$ to 27 points, lies wholly below the mark and includes no difference at all. The test failed, and under the protocol only ``stable splits'' may be claimed, not ``two meanings''.
+
+The judges were not simply saying yes. They never called random halves of one latent different. So the two directions do sort a latent's tokens in a way a reader can see. But this holds for ordinary latents nearly as often. In the descriptions that the judges wrote, many of the differences are in grammar, spelling or format. One flagged latent was described as splitting apostrophes into possessives and contractions, another as splitting question openers from embedded clauses beginning with ``how''. One control split ``so I'' from ``so it'', and another the leading digit of a version number from the zeros after it. These are real regularities. They are also what one would expect inside a latent that stands for \emph{one} feature with variants, so they are not evidence of a merge.
+
+\paragraph{A human check that settled nothing.} The author rated 20 of the items blind (10 flags and 10 controls). His verdicts matched each judge's on 10 of 20 ($\kappa=-0.05$ with GPT, 0.20 with Claude), about what chance gives. He called 5 of the 20 two different meanings, GPT 9 and Claude 15. The judges agreed with each other on 113 of 140 items ($\kappa=0.60$). Twenty items are few, and our questions did not say whether a grammatical or spelling pattern counts as a ``meaning''. So this check cannot show who was right. It shows that no person has confirmed the judges' meanings.
+
+\section{Related work}\label{sec:related}
+
+\paragraph{Wide cones and tight cones.} That a wider cone always fits is stated by Donoho and Stodden~\cite{donoho2003}, who also give conditions under which the factorization is unique. Cone Collapse~\cite{nguyen2025} tilts rays toward the data and returns the minimal cone for clean data. Minimum-volume factorization reaches the same goal with a volume penalty and is robust to noise under spread conditions~\cite{barbarino2025}. Our correction is a simple, two-ray member of this family.
+
+\paragraph{SAEs and geometry.} Choi and Breiding~\cite{choi2026} ask the question we started from, in work posted the day before our first commit. With known synthetic features, several discovery methods merge or split features whose arrangement is close to degenerate, and report better-conditioned arrangements than the true ones. They leave open how often this happens in trained networks. Dorrell~\cite{dorrell2026} derives conditions that tie the angles in an optimal nonnegative dictionary with an $L_1$ penalty to how features fire together. Others report good reconstruction with wrong directions on synthetic data~\cite{plascencia2026,korznikov2026}, and matched directions whose latents never fire for the feature~\cite{bal2026}. Early toy-model studies found composed rather than true features~\cite{anders2024} and proposed penalizing similar decoder directions~\cite{till2024}. Correlated features also cause errors when the SAE is too narrow~\cite{chanin2025hedging} or its sparsity is set wrongly~\cite{chanin2025sparse}. Vafaii et al.~\cite{vafaii2026} replace the encoder with iterative inference and report better recovery of overlapping features.
+
+\paragraph{Taking units apart after training.} Meta-SAEs decompose the decoder directions of a finished SAE into more basic ones~\cite{leask2025}. PURE splits polysemantic neurons of vision models by clustering their relevant circuits, and reports that this beats clustering activations~\cite{dreyer2024}. PFAD fits several affine models to one unit's responses~\cite{bykov2026}, and its authors note that a high score does not establish several unrelated concepts. That caution matches our Test 4. Engels et al.~\cite{engels2024} show that some features are irreducibly multi-dimensional. Such a feature could give a stable split inside one latent without any merge. Zhang and Wang~\cite{zhang2026} find that the latents used most are the least interpretable and the most redundant.
+
+\paragraph{Changing training.} OrtSAE~\cite{korznikov2025}, C$^2$R~\cite{jin2026} and Matryoshka SAEs~\cite{bussmann2025} change the objective and report less absorption. Penalizing similar decoder directions would push the reported angle further from the truth if two real features \emph{are} similar. That is an inference from our planted pairs, and we have not tested it. Archetypal SAEs~\cite{fel2025} keep directions inside the convex hull of the data, a constraint close in spirit to a tight cone, and other work changes training to make codes nearly identifiable~\cite{nelson2026}. Separate SAEs trained on the same data learn different latents~\cite{paulo2025}, which is another reason not to read much into one dictionary's angles.
+
+\paragraph{Changing the decoder afterwards.} Decoder fine-tuning was proposed against shrunken strengths~\cite{wright2024} and has been used in the same way since~\cite{ge2024}. Its authors report that directions hardly rotate (mean cosine 0.983). We found the same for angles between features.
+
+\paragraph{Coverage.} We searched on December 22 and 23, 2026, by keyword and by meaning, in arXiv-based indexes, the web and GitHub code. We did not search OpenReview or LessWrong systematically, nor patents or work in other languages. We read the classical dictionary-learning literature only in part. ``We found none'' should be read with that in mind.
+
+\section{Discussion}
+
+\subsection{Why the early results misled us}
+
+\textbf{The baselines were too weak.} We compared with averages first, and they fail for an obvious reason. The natural competitor, clustering whitened tokens, came last. Had it been run on the first day, the project would have been about co-firing pairs only, or it would not have started.
+
+\textbf{The planted null was too clean.} A planted single feature is one fixed direction with random strength. A real latent also varies with context, position, spelling and grammar, and that variation is stable. Planted singles therefore gave a false-alarm rate near zero for a test that about half of ordinary latents pass. The planted \emph{pairs} were too clean as well, so every power figure in this paper is a best case.
+
+\textbf{Stable is not the same as merged.} Replication shows that a latent's tokens spread along a repeatable direction. That is what a merge would produce. It is also what a single feature with variants would produce, or a multi-dimensional one~\cite{engels2024}. Our design separated flags from noise. It did not separate merges from structure.
+
+\subsection{Advice if you are about to try this}\label{sec:advice}
+
+\begin{enumerate}
+\item \textbf{Do not read angles off the decoder without a check.} In our setting, pairs with true similarity 0.8 or 0.9 were typically reported at 0.05 to 0.25. Planting pairs in your own activations is a cheap way to see how far to trust them.
+\item \textbf{Do not expect reconstruction to help.} Fine-tuning the decoder, solving for it exactly and training longer all left similar pairs wrong. A better reconstruction score is not evidence of better angles.
+\item \textbf{Run whitened two-group clustering first.} If your features rarely fire together, you may need nothing else. A new method should be judged mainly on pairs that often fire together, and should be reported by co-firing rate and similarity, not as one average.
+\item \textbf{Take controls from real latents, from the first day.} Match them on token count and pass them through the same code. Include latents with a dominant extra direction that your rule rejected. Planted singles are not a sufficient null.
+\item \textbf{Check power at the token counts you will actually have.} Cut planted pairs to the size of the real items before the test. In our setting a split needed roughly 2{,}000 to 3{,}500 tokens per latent.
+\item \textbf{Fix what would count as a merge before looking.} Decide whether grammar, spelling and formatting differences count, and try the question on people before using AI judges.
+\item \textbf{Look at your judge files as a judge would.} Ours showed line breaks as slashes, and one judge's session had loaded notes about the project (Appendix~\ref{app:deviations}).
+\end{enumerate}
+
+\subsection{What is still open}
+
+Pairs that often fire together and have true similarity 0.8 or more were solved by no method here. For them, methods that model the tokens on which both features fire are the natural next step. K-SVD, full minimum-volume factorization and mixture models with an explicit ``both on'' group were not tested. Whether real SAE latents often merge features also remains open. Our tests could not tell a merge from structure within one feature. A causal test could: if two directions inside a latent have different effects on the model's output, that says more than two descriptions of its tokens. We did not run one.
+
+\section{Limitations}\label{sec:limits}
+
+\begin{itemize}
+\item \textbf{Narrow setting.} Pythia-70m, in its deduplicated and original versions, layer 3, TopK SAEs, one planted strength and one firing rate. Nothing here shows that the numbers carry over to larger models, other layers or other kinds of SAE.
+\item \textbf{Small SAE.} The planted tests use an SAE of 4{,}096 latents trained on 3.3 million tokens. One longer run (9.8 million) showed the same error for similar pairs. Much longer training was not tried.
+\item \textbf{Simple planted features.} They are random directions, independent of the text, with their own strengths. Real features are not like that.
+\item \textbf{Same text for all planted seeds.} Seeds differ in planted directions and SAE training, not in the background activations. Intervals treat pairs as independent and so are probably too narrow.
+\item \textbf{Guided comparison.} In the final comparison every method is told which latents to look at. Clustering has no blind version here.
+\item \textbf{Coverage of the released SAE.} The scan abstains on the 84\% of latents with too little text.
+\item \textbf{No true angles for real latents.} We cannot say whether any corrected angle in the released SAE is right.
+\item \textbf{AI judges.} The meanings in Test 4 are not confirmed by a person. One judge, Claude Opus 5.6, is the same model that helped to build the method, used in a separate session without memory of it.
+\item \textbf{The author rated his own project.} His 20 ratings were blind but few.
+\item \textbf{Short project, no outside review.} The tests were frozen in the project's own repository within two days. Nobody outside the project has reviewed or repeated them. The planted scan and the pilot were reproduced from a fresh clone on the same machine. The other runs were not repeated.
+\end{itemize}
+
+\section{Conclusion}
+
+A trained SAE can rebuild activations well and still report the wrong angle between two features. On planted pairs the angle can be recovered from the tokens after training, but for features that fire independently a standard clustering method does this as well as ours. For features that often fire together and are very similar, neither works. A scan built on the same idea finds planted pairs almost perfectly and finds stable splits in a released SAE. Ordinary latents show such splits too, and two judges could hardly tell the two groups apart. We therefore do not recommend the cone correction as a general tool, nor stable splits as a detector of merged features. We hope the baselines, controls and power checks described here save others the detour.
+
+\section*{Data, code and proofs}
+
+Code, frozen protocols, all result files, the discarded judge run and the Lean proofs are in the repository \url{https://github.com/saiarung27/sae-cone-bias}. The figures are drawn from the result files by \texttt{paper/make\_figures.py}. No text from the Pile is redistributed. The judge files contain such text, so only their SHA-256 sums are included. The reported runs used 2 CPU cores and at most 7.6~GB of memory, without a GPU and at no cost (Appendix~\ref{app:cost}).
+
+\section*{Use of AI tools}
+
+This project made heavy use of AI tools. Claude (Anthropic) proposed much of the method, wrote the code and the Lean proofs, ran the experiments, searched and summarized the literature, and drafted this paper. The assistant Muse commented on several protocols. GPT~6.2 (OpenAI) and Claude Opus~5.6 were the judges in Test 4, where they are part of the method. The author chose the question, set the constraints, approved or amended the protocols for the tests on real latents and for the final comparison, decided when to stop, and rated the 20 items. He takes responsibility for the content. The Lean proofs are checked by the Lean kernel. AI tools are not authors.
+
+\renewcommand{\bibfont}{\small\raggedright}
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+
+\section{Lean statements}\label{app:lean}
+
+The file \texttt{ConeBias.lean} (Lean 4.38.0-rc2 with Mathlib) contains the eight theorems below, for vectors in any real inner product space. It has no \texttt{sorry}, and each theorem depends only on Lean's three standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
+
+\begin{center}\small
+\begin{tabular}{@{}lp{9.6cm}@{}}
+\toprule
+Theorem & Statement in words\\
+\midrule
+\texttt{relu\_orthogonal\_perfect} & Proposition~\ref{prop:perp}: perpendicular atoms rebuild all data exactly\\
+\texttt{reported\_le\_true} & Proposition~\ref{prop:below}: reported similarity is at most the true one\\
+\texttt{merge\_error\_ge} & Proposition~\ref{prop:merge}, lower bound\\
+\texttt{merge\_error\_attained} & Proposition~\ref{prop:merge}, attained\\
+\texttt{l1\_true\_le} & Proposition~\ref{prop:l1}: no rival pair has a smaller total activation\\
+\texttt{l1\_strict} & Proposition~\ref{prop:l1}: strictly larger if a feature needs both atoms\\
+\texttt{composite\_cheaper} & Proposition~\ref{prop:l1}: $\norm{u+v}<2$ for $u\ne v$\\
+\texttt{tight\_cone\_recovers} & Proposition~\ref{prop:tight}: a cone no wider than the data is the true pair\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The proofs cover two features and no noise. They say nothing about a trained SAE with thousands of latents.
+
+\paragraph{Proof ideas.} Proposition~\ref{prop:perp}: $\ip{v}{x}=ac+b\ge0$ and $\ip{w}{x}=a\sqrt{1-c^2}\ge0$, so ReLU changes nothing and the two terms add up to $x$. Proposition~\ref{prop:below}: write $t=\ip{d_1}{d_2}$, $u=a_1d_1+b_1d_2$, $v=a_2d_1+b_2d_2$. If $t\le0$ we are done, since $c\ge0$. Otherwise unit norm forces $a_i+b_i\ge1$, and $c=(a_1a_2+b_1b_2)+t(a_1b_2+b_1a_2)\ge t(a_1+b_1)(a_2+b_2)\ge t$. Proposition~\ref{prop:merge}: the left side is at least $2-\ip{u}{d}^2-\ip{v}{d}^2$, and the sum of the two squares is at most $1+c$, the largest eigenvalue of $uu^\top+vv^\top$. Proposition~\ref{prop:l1} is the triangle inequality. Proposition~\ref{prop:tight}: substitute one representation into the other and use independence; every cross term is a product of nonnegative numbers that must vanish.
+
+\section{All results for planted pairs}\label{app:planted}
+
+Table~\ref{tab:cells} gives the final comparison cell by cell, Table~\ref{tab:design} every setting tried for the rival methods, and Table~\ref{tab:guided} the earlier runs.
+
+\medskip\noindent\begin{minipage}{\linewidth}\centering\small
+\captionof{table}{\textbf{Final comparison, medians by cell} (seeds 5 and 6, 16 pairs per row). Error is the worse of the two directions, in degrees. Medians leave out pairs with no answer: merged pairs for the SAE, and pairs with only one ray found for the correction. Counts of both are on the right.}
+\label{tab:cells}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+& & \multicolumn{3}{c}{Median reported similarity} & \multicolumn{3}{c}{Median error} & & No\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Co-firing & True & SAE & Clustering & Ours & SAE & Clustering & Ours & Merged & answer\\
+\midrule
+chance & 0 & 0.00 & $-0.01$ & 0.00 & 19.7 & 5.0 & 5.0 & 0 & 0\\
+chance & 0.5 & 0.46 & 0.44 & 0.52 & 19.6 & 5.4 & 4.9 & 0 & 0\\
+chance & 0.8 & 0.05 & 0.76 & 0.79 & 51.3 & 6.0 & 4.5 & 0 & 0\\
+chance & 0.9 & 0.20 & 0.89 & 0.89 & 51.3 & 4.9 & 4.3 & 11 & 0\\
+chance & 0.95 & 0.34 & 0.94 & 0.94 & 50.4 & 5.3 & 9.0 & 11 & 9\\
+chance & 0.99 & 0.47 & 0.38 & 0.99 & 32.2 & 66.9 & 6.9 & 15 & 15\\
+half & 0 & 0.03 & 0.45 & $-0.01$ & 12.7 & 15.4 & 5.8 & 0 & 0\\
+half & 0.5 & 0.16 & 0.73 & 0.48 & 23.4 & 12.4 & 6.5 & 0 & 0\\
+half & 0.8 & 0.18 & 0.84 & 0.71 & 44.6 & 10.7 & 8.2 & 1 & 0\\
+half & 0.9 & 0.25 & 0.87 & 0.81 & 47.3 & 15.6 & 13.0 & 1 & 0\\
+half & 0.95 & 0.61 & 0.28 & 0.99 & 33.7 & 71.2 & 9.2 & 2 & 2\\
+half & 0.99 & 0.72 & 0.49 & 1.00 & 22.6 & 60.5 & 5.2 & 15 & 15\\
+\bottomrule
+\end{tabular}
+\end{minipage}\medskip
+
+\medskip\noindent\begin{minipage}{\linewidth}\centering\small
+\captionof{table}{\textbf{Design runs: every setting of the rival methods}, seeds 2 and 3, 128 scored pairs. The setting with the most correct similarities was frozen (marked $*$).}
+\label{tab:design}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Method and setting & Similarity within 0.1 & Both directions within 10$^\circ$\\
+\midrule
+Cone correction (no settings tried) & 117 & 117\\
+Clustering, two groups, whitened $*$ & 90 & 73\\
+Clustering, two groups, not whitened & 17 & 15\\
+Clustering, three groups, whitened & 39 & 40\\
+Clustering, three groups, not whitened & 19 & 0\\
+Fine-tuning, rate $10^{-3}$, all tokens $*$ & 43 & 23\\
+Fine-tuning, rate $10^{-3}$, outliers dropped & 42 & 23\\
+Fine-tuning, rate $3\cdot10^{-4}$, all tokens & 41 & 23\\
+Fine-tuning, rate $3\cdot10^{-4}$, outliers dropped & 40 & 23\\
+Fine-tuning, rate $10^{-4}$, all tokens or outliers dropped & 40 & 23\\
+Fine-tuning, exact, all tokens $*$ or outliers dropped & 43 & 23\\
+Token average & 49 & 29\\
+Token average, partner off & 44 & 46\\
+Trained SAE & 40 & 23\\
+\bottomrule
+\end{tabular}
+\end{minipage}\medskip
+
+\medskip\noindent\begin{minipage}{\linewidth}\centering\small
+\captionof{table}{\textbf{Earlier guided runs}, pairs with the right similarity / with both directions right, out of 64 per seed. Seed 1 was used to design the method and is not evidence. These SAEs were trained without the 100 single features, so the counts for seeds 2 and 3 differ from Table~\ref{tab:design}.}
+\label{tab:guided}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& Seed 1 (design) & Seed 2 & Seed 3 & Seed 2, trained 3 times longer\\
+\midrule
+Trained SAE & 22 / 10 & 15 / 5 & 22 / 13 & 27 / 23\\
+Cone correction & 58 / 57 & 62 / 57 & 61 / 59 & 60 / 56\\
+Singles wrongly split & 6 of 48 & \multicolumn{2}{c}{13 of 89 (seeds 2 and 3)} & 12 of 52\\
+\bottomrule
+\end{tabular}
+\end{minipage}\medskip
+
+\subsection{Reconstruction}\label{app:recon}
+
+Lower is better. Fine-tuning is best in Table~\ref{tab:recon} and gained only one pair on angles.
+
+\medskip\noindent\begin{minipage}{\linewidth}\centering\small
+\captionof{table}{\textbf{Unexplained variance on the 10\% of tokens held out} (\%), seeds 5 and 6. ``Refitted'' means nonnegative strengths fitted again on the same active latents, plus the second direction where a latent was split.}
+\label{tab:recon}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Strengths kept} & \multicolumn{2}{c}{Strengths refitted}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Method & seed 5 & seed 6 & seed 5 & seed 6\\
+\midrule
+Fine-tuning, exact & 6.46 & 6.52 & 5.86 & 5.92\\
+Fine-tuning, as published & 6.49 & 6.55 & 5.91 & 5.96\\
+Trained SAE & 6.55 & 6.61 & 6.02 & 6.08\\
+Cone correction & 7.18 & 7.26 & 6.06 & 6.14\\
+Token average & 7.37 & 7.39 & 6.31 & 6.34\\
+Two-group clustering & 7.40 & 7.54 & 6.10 & 6.16\\
+Token average, partner off & 9.03 & 9.52 & 7.36 & 7.50\\
+\bottomrule
+\end{tabular}
+\end{minipage}\medskip
+
+\section{Rules of the blind scan}\label{app:rules}
+
+The rules were chosen on seeds 2 and 3, where the scan found 43 and 41 of 48 pairs with no single flagged, and were frozen before seed 4. For each latent, $\lambda$ and $\lambda_2$ are the two largest whitened variances of its tokens around their mean direction.
+
+\begin{center}\small
+\begin{tabular}{@{}p{9.4cm}r@{}}
+\toprule
+Rule & Value\\
+\midrule
+Smallest number of tokens per latent (small SAE; released SAE) & 300; 3{,}000\\
+$\lambda$ above & 3.4\\
+Likelihood gain per token above & 0.03\\
+Similarity of the two rays & 0.30 to 0.97\\
+$\lambda/\lambda_2$, latent flagged alone & above 2.3\\
+$\lambda/\lambda_2$, latent flagged through a link & above 1.3\\
+Smallest share of tokens on a ray, alone; linked & 3\%; 1\%\\
+Link: a shared ray within & 20$^\circ$\\
+Link: third singular value of the four rays below & 0.35\\
+Linked latents that agree on both rays within 12$^\circ$ & rays averaged\\
+Linked latents that do not & outermost rays with a share of at least 8\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Controls are latents with $\lambda/\lambda_2<1.3$, and near misses have 1.3 or more but no flag. On seed 4 the scan raised 123 flags. 45 matched a planted pair, 4 touched a planted feature with a wrong answer, and 74 were on the model's own latents. One of 8 planted pairs with true similarity 0 and half-time co-firing was wrongly flagged on seed 4, and 2 of 24 over seeds 2 to 4.
+
+\section{Details of the tests on real latents}\label{app:real}
+
+Table~\ref{tab:real} shows how items failed as well as how many passed. The paragraphs after it give the counts reported without a mark.
+
+\medskip\noindent\begin{minipage}{\linewidth}\centering\small
+\captionof{table}{\textbf{Tests 1 to 3 in full.} ``Both'' means replicating and passing the two-group test. Failures are split by how far the worse direction moved. ``Similarity only'' means that both directions held but the similarity changed by more than 0.1.}
+\label{tab:real}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Test 1} & \multicolumn{2}{c}{Test 2} & \multicolumn{3}{c}{Test 3}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-8}
+& Flags & Contr. & Flags & Contr. & Flags & Contr. & Near misses\\
+\midrule
+Items & 74 & 74 & 74 & 74 & 150 & 150 & 50\\
+Replicate & 26 & 4 & 41 & 22 & 116 & 76 & 35\\
+Both & 26 & 4 & 41 & 20 & 116 & 72 & 34\\
+\midrule
+Too few tokens & 7 & 7 & 0 & 0 & 6 & 3 & 1\\
+Similarity only & 0 & 1 & 1 & 1 & 6 & 6 & 0\\
+Moved 15 to 25$^\circ$ & 16 & 4 & 16 & 14 & 9 & 34 & 3\\
+Moved 25 to 45$^\circ$ & 16 & 20 & 5 & 21 & 9 & 22 & 9\\
+Moved over 45$^\circ$ & 9 & 38 & 11 & 16 & 4 & 9 & 2\\
+\midrule
+Median move of those that replicate & 9.2$^\circ$ & 11.8$^\circ$ & 6.6$^\circ$ & 8.1$^\circ$ & 4.0$^\circ$ & 8.1$^\circ$ & 6.9$^\circ$\\
+\bottomrule
+\end{tabular}
+\end{minipage}\medskip
+
+\paragraph{Test 1 by token count.} Flags (controls; planted pairs cut to the same counts): under 600 tokens 3 of 22 (0; 0), 600 to 1{,}199 tokens 11 of 27 (0; 3), 1{,}200 to 3{,}499 tokens 5 of 14 (1; 10), 3{,}500 or more 7 of 11 (3; 11). Where there was enough text, with 1{,}200 tokens or more, 12 of 25 flags replicated against 21 of 25 planted pairs, so some flags were probably wrong and not just short of text.
+
+\paragraph{Test 2, further counts.} 31 of 57 flags on one latent and 10 of 17 linked flags passed. For 40 of 74 flags the directions in the full new text were within 15 degrees of those first reported. Of the 48 flags that had failed Test 1, 18 passed.
+
+\paragraph{Test 3, further counts.} Flags on one latent passed in 81 of 97 cases, linked flags in 35 of 53. By reported similarity: 74 of 96 under 0.7, 38 of 47 from 0.7 to 0.85, and 4 of 7 above. On the planted check, 63 of 72 pairs were flagged and 66 of 72 passed both tests (24, 21 and 21 of 24 at similarity 0.5, 0.8 and 0.9). None of 48 singles was flagged or passed both, though 9 of 48 replicated.
+
+\paragraph{Test 4, further counts.} The 95\% interval is 54 to 77\% for the flags and 44 to 68\% for the controls. Leaving out the 19 items affected by the line-break fault (Appendix~\ref{app:deviations}) gives 30 of 49 flags and 31 of 55 controls, a gap of 5 points. Of the items that both judges called different, both also called the sides related for 36 of 40 flags and 27 of 34 controls. ``Related'' carried no mark.
+
+\section{The released SAE}\label{app:released}
+
+\paragraph{Choice.} We compared six public SAE releases for small models by license, training size and fit. We measured four of them. The EleutherAI SAE for Pythia-70m (\texttt{sae-pythia-70m-32k}, \texttt{layers.3}) had the lowest unexplained variance on our sample (5.9\%), 2{,}068 latents that never fired in 304{,}800 tokens, and an MIT license. A SAE for the exact deduplicated model used in the planted tests left 17.6\% unexplained, and 22{,}322 of its 32{,}768 latents never fired. So Tests 3 and 4 use the original Pythia-70m and the planted tests the deduplicated one.
+
+\paragraph{Text.} The text is the test split of a version of the Pile without Books3, BookCorpus2, OpenSubtitles, YouTube subtitles and OpenWebText2 (\texttt{monology/pile-uncopyrighted}). Documents were read in order, and each part was used once: 1.27 million tokens for a pilot, 1.27 million for the planted check, 6.35 million for the scan and 6.35 million for the test.
+
+\paragraph{Planting.} The planted directions are not in this SAE's dictionary, so they need a host. We used rare live latents (10 to 100 firings per million tokens) that fire for the planted directions at least half the time. The two directions of a pair lie on either side of the host's decoder direction, and each firing uses one of them with equal chance. The two therefore \emph{never fire together}, which is the easier case. A first version used dead latents as hosts. They fired for only 5 to 11\% of planted tokens, and we dropped it. In the pilot, 68 of 70 pairs were flagged and 65 passed both tests, while 0 of 24 singles were flagged and 1 passed both.
+
+\section{Deviations, faults and discarded runs}\label{app:deviations}
+
+\begin{enumerate}
+\item \textbf{A judge was replaced.} The protocol for Test 4 named the assistant Muse as one of two judges. After Muse had answered, we learned that its session had loaded standing notes that mention this project and one of its stability tests. They held no key and no item answers. The protocol asked for a session without project context, so the run was discarded without being matched to the key, and an OpenAI model took Muse's place. The decision was recorded before any scoring. The discarded answers are in the repository.
+\item \textbf{Line breaks looked like slashes.} The judge files printed a line break as ``\,/\,'' without saying so. In 32 of 280 sides, spread over 19 of 140 items, at least half of the marked tokens were line breaks. We noticed this before scoring and left the files as they were. The author's own rating page explained the symbol, but the judges were not told.
+\item \textbf{The two-group test was replaced before use.} Its first version measured extra spread and not two groups. On a design seed it passed only 20 of 46 true pairs. The version used here passed 88 of 88 on seeds 2 and 3. With Gaussian background noise in the simulated clouds, 30 of 60 single features passed it, against 12 of 60 with noise drawn from real tokens. Even so, it added almost nothing to replication in the real tests.
+\item \textbf{Replication alone is easy to pass.} In design runs, simulated clouds with a single stretched group replicated 122 times out of 138. This is why the two-group test was added. It was also an early sign that stability is weak evidence.
+\item \textbf{Test 1 had no power.} The check of its validity used planted pairs with far more tokens than the flags (Section~\ref{sec:real}).
+\item \textbf{The wording prepared for a failed Test 2 was too strong.} The protocol said a failure would mean that most flags are not real splits. With 41 of 74 passing, that does not follow, and we do not claim it.
+\item \textbf{Marks known to be at risk.} When the final comparison was frozen, the design seeds had already shown that it could fail by a fraction of a point. The marks were not changed.
+\item \textbf{One result file did not reproduce at first.} The first committed pilot file came from an earlier version of the trainer that subtracted two terms in a different order. Rounding differences grew in training and moved single angles by up to 51 degrees. The file was regenerated with the published script, and the count changed from 114 of 115 pairs to 113 of 114. Single angles are sensitive to such details, so totals should be compared.
+\item \textbf{Steering was considered and left out.} A check that steering with a corrected direction behaves ``as expected'' has no agreed expected effect to score, and would have added a loose way to pass.
+\end{enumerate}
+
+\section{Cost and reproduction}\label{app:cost}
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Step (2 CPU cores) & Time & Peak memory\\
+\midrule
+Collect activations & 2 min & 5.5 GB\\
+Blind scan, seed 4, with training & 11 min & 6.3 GB\\
+Pilot with undertrained SAEs & 10 min & 7.6 GB\\
+Test 1 & 33 min & not measured\\
+Test 2, including text and item list & 105 min & 5.2 GB\\
+Test 3: planted check, scan, test & 28, 61 and 102 min & 3.4 GB\\
+Final comparison, each seed & 19 min & 5.4 GB\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent From a fresh clone on the same machine, the activations were identical bit for bit, the seed 4 scan gave the same result, and the pilot repeated exactly after the fix described in Appendix~\ref{app:deviations}. Other hardware or library versions may move single values. The Lean file builds with \texttt{lake build}.
+
+\end{document}

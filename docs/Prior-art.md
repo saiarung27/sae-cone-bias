@@ -67,3 +67,5 @@ Each item means "not found in this search", not "new":
 ## Coverage
 
 The papers cited here were read from their extracted full text: abstract, method and main results, plus a search of the whole text for post-training fixes and angle claims. Proofs and appendices were not checked line by line. Donoho and Stodden and the Wright and Sharkey post came through an automatic account of the full text, so check exact wording there before quoting. Not covered: non-English work, patents, a systematic search of OpenReview or LessWrong, and classical dictionary learning such as K-SVD, which re-estimates one direction at a time from the samples that use it and should be read before any paper.
+
+**Update, December 23, 2026.** For the paper, a second search was made and Fel et al., Ge et al. and the K-SVD update step were read through extracted text or an automatic account. The fuller comparison, with newer work, is in section 6 of the [paper](../paper/paper.pdf). No post-hoc correction of decoder angles was found in this search either.

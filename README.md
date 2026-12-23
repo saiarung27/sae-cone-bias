@@ -16,6 +16,8 @@ Sparse autoencoders (SAEs) report feature directions with the wrong angles: simi
 
 **Guided result:** with the method frozen in advance, the reported similarity was within 0.1 of the truth for 123 of 128 pairs after correction, against 37 of 128 before (true similarity 0 to 0.9). It fails for near-twins at 0.99, and at 0.95 when they often fire together. Details and open problems: [docs/Results.md](docs/Results.md).
 
+**Paper (draft):** [paper/paper.pdf](paper/paper.pdf) reports all of this in one place, with what we would do differently. Its figures come from `python paper/make_figures.py`. The state of the release is in [paper/RELEASE.md](paper/RELEASE.md).
+
 ## Why it happens (proved)
 
 Two features `u`, `v` are unit vectors with similarity `c = ⟪u,v⟫ ≥ 0` and fire with positive strength. No noise. All statements are in [ConeBias.lean](ConeBias.lean).

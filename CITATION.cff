@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper."
+title: "Correcting Feature Angles in Trained Sparse Autoencoders: A Negative Result"
+type: article
+authors:
+  - family-names: Gunuganti
+    given-names: Sai Arun
+version: 1.0.0
+date-released: 2026-12-23
+repository-code: "https://github.com/saiarung27/sae-cone-bias"
