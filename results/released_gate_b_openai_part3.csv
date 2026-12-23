@@ -1,0 +1,36 @@
+item,side1,side2,coherent1,coherent2,different,related
+71,Line breaks separating text or code sections,Mixed formatting and separation markers,yes,no,no,yes
+72,nothing clear,Mostly prepositions expressing varied relationships,no,no,no,no
+73,Indentation at beginnings of code lines,Whitespace separating consecutive sentences,yes,yes,yes,yes
+74,Which introducing nonrestrictive relative clauses,That introducing restrictive relative clauses,yes,yes,yes,yes
+75,Fragments of quoted strings in collections,nothing clear,yes,no,no,no
+76,Closing parentheses terminating argument lists or expressions,Closing delimiters followed by collection separators,yes,yes,yes,yes
+77,Word fragments within URL paths,Word fragments within URL paths,yes,yes,no,yes
+78,In expressing location or contextual inclusion,Mixed prepositions expressing various relationships,yes,no,no,yes
+79,Opening quotation marks following that,Line breaks within continuing sentences,yes,yes,yes,no
+80,Separators between answers and subsequent mathematical questions,Separators between mathematical questions and their answers,yes,yes,yes,yes
+81,nothing clear,Mostly punctuation adjacent to numerical values,no,no,no,no
+82,Mixed fragments of technical identifiers,Mostly definite articles introducing noun phrases,no,yes,no,no
+83,Feminine third-person singular subject pronouns,Feminine possessive or object pronouns,yes,yes,yes,yes
+84,Adverbs introducing statements or transitions,Definite articles mostly beginning sentences,yes,yes,yes,no
+85,Legal nouns associated with judicial review,Mostly indefinite articles in legal prose,yes,no,no,no
+86,nothing clear,nothing clear,no,no,no,no
+87,Nouns denoting technical computing entities,Mostly determiners specifying technical requirements,yes,yes,yes,no
+88,Indentation mostly before block closures,Indentation inside conditional code blocks,yes,yes,yes,yes
+89,Indefinite article before consonant sounds,Indefinite article before vowel sounds,yes,yes,no,yes
+90,Hyphens separating components of technical names,Underscores separating components of programming identifiers,yes,yes,yes,yes
+91,Digit fragments within technical identifiers,Digit fragments within mathematical integers,yes,yes,yes,yes
+92,Mostly sentence-ending periods,Mostly sentence-ending periods,yes,yes,no,yes
+93,nothing clear,nothing clear,no,no,no,no
+94,Internal fragments of predominantly proper names,Internal fragments of predominantly proper names,yes,yes,no,yes
+95,Programming identifier names or components,Mostly assignment and short declaration operators,yes,yes,yes,yes
+96,Variables or functions being mathematically defined,Variables or functions used in mathematical questions,yes,yes,yes,yes
+97,Ending fragments of personal surnames,Ending fragments of mostly personal given names,yes,yes,yes,yes
+98,Semicolons terminating import statements,Tokens terminating code statements or declarations,yes,yes,yes,yes
+99,Apostrophes following O in surnames,Fragments following O mostly in proper names,yes,yes,yes,yes
+100,Most predominantly expressing a majority,Most forming adjective superlatives,yes,yes,yes,yes
+101,Line breaks immediately after opening braces,Line breaks immediately after semicolons,yes,yes,yes,yes
+102,Third-person possessive determiner,Possessive suffix attached to singular nouns,yes,yes,yes,yes
+103,Working meaning functioning correctly,Mostly negated passive participles or adjectives,yes,yes,yes,yes
+104,Breaks between article headings and content,Paragraph breaks within article content,yes,yes,yes,yes
+105,Capitalized Ch beginning words,Lowercase ch within words or identifiers,yes,yes,yes,yes
