@@ -1,6 +1,6 @@
 # Cone correction against decoder fine-tuning: protocol
 
-**DRAFT, December 23, 2026. Nothing has been run. It takes effect when Sai approves it and it is committed without the word DRAFT.**
+**FROZEN December 23, 2026.** Approved by Sai the same day, with two-group clustering added as a rival. Seeds 5 and 6 had not been planted, trained or scored when this was committed. The marks are those of the approved draft. New since then: the clustering method, the settings picked on the design seeds, the measured cost, and the updated expectation in section 7.
 
 ## 1. Question
 
@@ -20,7 +20,7 @@ Same setting as the earlier planted tests: Pythia-70m activations in `data/acts.
 
 Half of the pairs fire together by chance and half fire together often.
 
-- **Design seeds: 2 and 3.** Used to write the code and to pick settings **for fine-tuning only**.
+- **Design seeds: 2 and 3.** Used to write the code and to pick settings **for the rival methods only**.
 - **Final seeds: 5 and 6.** New planted directions and newly trained SAEs, run once. That gives 128 scored pairs and 200 singles. The text is the same as before, as are the model and layer.
 - Every method gets the same SAE, the same tokens (the first 90%, which trained the SAE) and the same match between latents and planted features. That match uses the truth, for every method alike.
 
@@ -31,11 +31,20 @@ Half of the pairs fire together by chance and half fire together often.
 | **Ours** | `ConeTightener`, rules frozen since `4b7b3e6`. No change allowed. |
 | **Fine-tuning, as published** | Encoder frozen. Trains a scale per latent, the decoder and the decoder bias on reconstruction loss alone, after [Wright and Sharkey 2024](https://www.lesswrong.com/posts/3JuSjTZyMzaSeTxKk/addressing-feature-suppression-in-saes), "Decoder" variant. 1,600 steps with Adam. |
 | **Fine-tuning, exact** | The decoder and bias that minimise the same loss with the encoder frozen, solved directly by least squares. This is where fine-tuning would end up with unlimited steps. |
+| **Two-group clustering** | Pools the tokens where either latent of the pair fires, whitens them with the same background estimate as ours, and splits them by direction into two groups (spherical k-means, 8 starts). The two group means are the answer. |
 | **Raw SAE** | Decoder as trained |
 | **Plain average** | Mean of the tokens where the latent fires |
 | **Plain average, partner off** | The same, only on tokens where the partner is off |
 
-**Fine-tuning gets the benefit of the doubt.** The post does not state its learning rate or step count for fine-tuning, or link code. So on the design seeds, with the truth in view, we pick whichever of three learning rates (1e-4, 3e-4, 1e-3) recovers the most pairs, and whether dropping outlier tokens, as ours does, helps it. Ours gets no new tuning. In the final, ours must beat **the better** of the two fine-tuning versions.
+**The rivals get the benefit of the doubt.** The post does not state its learning rate or step count for fine-tuning, or link code. So settings were picked on the design seeds with the truth in view, by the number of pairs with the right similarity. Ours got no new tuning.
+
+| Method | Tried on seeds 2 and 3 | Frozen |
+| --- | --- | --- |
+| Fine-tuning, as published | learning rate 1e-4, 3e-4, 1e-3, each with and without outlier tokens dropped | 1e-3, all tokens |
+| Fine-tuning, exact | with and without outlier tokens dropped (a tie) | all tokens, as published |
+| Two-group clustering | two groups or three (outermost two), each with and without whitening | two groups, whitened |
+
+Clustering is also told that it is looking at a pair. It always splits, so it cannot say that a latent holds a single feature. The settings are in `experiments/compare_settings.json`, the counts in `results/compare_design_seed2.json` and `compare_design_seed3.json`.
 
 ## 4. Scores
 
@@ -43,7 +52,7 @@ Half of the pairs fire together by chance and half fire together often.
 | --- | --- |
 | **Similarity** | Reported similarity within 0.1 of the truth |
 | **Direction** | Both directions within 10 degrees of the truth |
-| **False splits** | Singles whose best latent is reported as two directions. Only ours can split, so the others score 0. |
+| **False splits** | Singles whose best latent is reported as two directions. Clustering would split every one, and the other rivals never split, so only ours is scored. |
 | **Reconstruction** | Unexplained variance on the 10% of tokens held out, before and after. Given twice: with the SAE's strengths kept, and with strengths refitted on the same active latents. For all tokens, and for tokens where a planted pair fires. |
 | **Cost** | Wall time, CPU time and peak RAM per method |
 
@@ -63,7 +72,7 @@ All are needed.
 | Both leads on each seed alone | at least 10 points |
 | False splits by ours | at most 40 of 200 (20%) |
 
-"Best other method" is picked separately for each score, from all five others.
+"Best other method" is picked separately for each score, from all six others.
 
 Reconstruction has no mark. Fine-tuning minimises exactly that error, so it should win there, and a win for ours must be reported next to that loss.
 
@@ -74,19 +83,31 @@ Reconstruction has no mark. Fine-tuning minimises exactly that error, so it shou
 | Any mark missed | **The project closes.** The result goes in the README. No new seeds, no new marks, no second try. |
 | All marks met | A small methods result on planted pairs, reported together with the Gate B failure. No claim about merged features in real models. Nothing is made public without a risk analysis and Sai's decision. |
 
-## 7. What we expect, written before any run
+## 7. What we expect, written before the final run
 
-- **Ours:** close to its earlier 123 of 128 on similarity and 116 of 128 on direction. False splits near 15% (it was 13 of 89).
-- **Fine-tuning:** little change for similar pairs. When two perpendicular atoms already rebuild the data, the loss is flat there (`relu_orthogonal_perfect`), so fine-tuning has no reason to move them. It may help more where the SAE rebuilds poorly.
+Design seeds 2 and 3, 128 pairs, with the frozen settings:
 
-So a win is likely. If it comes, it confirms the theory more than it surprises.
+| Method | Similarity | Direction |
+| --- | ---: | ---: |
+| Ours | 117 | 117 |
+| Two-group clustering | 90 | 73 |
+| Plain average | 49 | 29 |
+| Plain average, partner off | 44 | 46 |
+| Fine-tuning, as published | 43 | 23 |
+| Fine-tuning, exact | 43 | 23 |
+| Raw SAE | 40 | 23 |
+
+- **Fine-tuning hardly moves the angles.** When two perpendicular atoms already rebuild the data, the loss is flat there (`relu_orthogonal_perfect`).
+- **Clustering is the real opponent.** On similarity our lead is 21.1 points over all pairs and **19.8 points without merged pairs, just under the mark of 20**. On the design seeds this test would have failed.
+- The marks were approved before these numbers were known, and they stay. The final run could go either way.
+- False splits: 3 of 200 on the design seeds.
 
 ## 8. What a win would not show
 
 - **That fine-tuning is a poor method.** It was made to undo shrunken strengths, not to fix angles. Our SAE is TopK with no sparsity penalty, so it lacks the fault that fine-tuning was made for.
 - **That ours works on real features.** Planted directions are random and independent of the text. Gate B found no support for the scan's flags as merged features.
 - **That ours works blind.** Here every method is told which latents to look at.
-- **That ours beats every simple method.** Dictionary-learning updates such as K-SVD, or plain two-group clustering of a latent's tokens, are not in this test. A reviewer is likely to ask for them.
+- **That ours beats every simple method.** Dictionary-learning updates such as K-SVD are not in this test, and other clustering methods may do better than this one.
 - **That it holds elsewhere:** one small model, one layer, one SAE type, one text sample.
 
 ## 9. Order of work after approval
@@ -97,18 +118,19 @@ So a win is likely. If it comes, it confirms the theory more than it surprises.
 4. Run seeds 5 and 6 once. A crash may be resumed with the same settings.
 5. Commit the counts, pass or fail.
 
-## 10. Estimated cost
+## 10. Cost
 
-**Estimates, not measurements.** They come from timings of earlier runs on the same 2 CPU cores. The new code does not exist yet.
+Measured on 2 CPU cores, on a full dry run of the final code on design seed 2. It gave the same verdicts as the design run for all pairs and methods.
 
-| Step | Time |
-| --- | ---: |
-| Rebuild activations, if missing | 2 min (measured) |
-| Design seeds 2 and 3, SAEs already trained | 40 to 70 min |
-| RAM proof and timing | 10 min |
-| Final seeds 5 and 6: train each SAE (about 8 min), then all methods | 50 to 80 min |
-| **Total** | **about 1.5 to 3 hours** |
+| Step | Time | Peak RAM |
+| --- | ---: | ---: |
+| Plant pairs, train the SAE | about 8 min (earlier runs) | 5.1 GB (20 training steps) |
+| Ours | 96 s | 3.1 GB |
+| Fine-tuning, as published | 64 s | 3.0 GB |
+| Fine-tuning, exact | 44 s | 3.7 GB |
+| Two-group clustering | 206 s | 3.2 GB |
+| Whole run without training | 12 min | 5.1 GB |
 
-- **RAM:** 6 to 7 GB expected; the closest earlier run peaked at 6.3 GB. The limit is 7.8 GB, and arrays are processed in pieces if the proof goes over.
-- **Disk:** under 2 GB.
-- **Money:** $0. No GPU, no paid service.
+- **RAM:** highest seen is 5.7 GB (design seed 3), under the limit of 7.8 GB. A first version peaked at 8.2 GB on the design seed and was changed to work in smaller pieces.
+- **Expected for both final seeds:** about 40 minutes.
+- **Money:** $0.

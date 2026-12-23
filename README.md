@@ -10,7 +10,7 @@ Sparse autoencoders (SAEs) report feature directions with the wrong angles: simi
 
 **On a released, well-trained SAE: the splits are stable, but the claim that they are two merged meanings failed.** This is a separate claim under a [protocol](docs/Released-SAE-protocol.md) frozen beforehand, and it does not reopen the 74 flags. The scan flagged 220 splits in EleutherAI's Pythia-70m SAE, among the 5,379 of 32,768 latents with enough text. Of 150 tested on new text, 116 (77%) held up, against 72 of 150 controls (48%). So the flagged directions are more stable than those of matched controls, but many latents the scan rejected also split stably. [Gate B](docs/Gate-B.md) then asked two blind AI judges whether the two sides mean different things. They said so for 40 of 60 flags (67%) and for 34 of 60 controls (57%), a gap of 10 points where 30 were needed. So the scan was not shown to pick out merged features better than it picks ordinary latents. Under the protocol this lane is parked.
 
-**Next, draft only, not run:** a [final test](docs/Fine-tuning-protocol.md) of the correction against decoder fine-tuning on planted pairs. If the correction does not win clearly, the project closes.
+**Frozen, not yet run:** a [final test](docs/Fine-tuning-protocol.md) of the correction against decoder fine-tuning and two-group clustering on planted pairs. If the correction does not win clearly, the project closes.
 
 **Guided result:** with the method frozen in advance, the reported similarity was within 0.1 of the truth for 123 of 128 pairs after correction, against 37 of 128 before (true similarity 0 to 0.9). It fails for near-twins at 0.99, and at 0.95 when they often fire together. Details and open problems: [docs/Results.md](docs/Results.md).
 
