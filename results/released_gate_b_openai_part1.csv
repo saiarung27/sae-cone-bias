@@ -1,0 +1,36 @@
+item,side1,side2,coherent1,coherent2,different,related
+1,Assignment and member-access operators,Grammatical function words,no,no,no,no
+2,Scientific and technological resources,Scientific analysis and measurement techniques,yes,yes,yes,yes
+3,How introducing embedded questions,How introducing direct questions,yes,yes,yes,yes
+4,Singular past tense of be,Plural past tense passive auxiliary,yes,yes,yes,yes
+5,Relational nouns specifying scale or framework,Relational nouns specifying presence or circumstances,yes,yes,yes,yes
+6,Mostly definite determiners,Mixed determiners and conjunctions,yes,no,no,yes
+7,Mostly corrupted Chinese character representations,Ending fragments of technical terms,yes,yes,yes,no
+8,Fragments following hyphens or apostrophes,Fragments following hyphens,yes,yes,no,yes
+9,First-person subject pronoun following so,Third-person neuter subject pronoun following so,yes,yes,yes,yes
+10,Legal evidence and testimony,Mostly definite articles in legal prose,yes,yes,yes,no
+11,Common nouns referring to people,Fragments of individual proper names,yes,yes,yes,yes
+12,Separators between scientific titles and abstracts,Separators between prose paragraphs,yes,yes,yes,yes
+13,Components within compound words and expressions,Internal fragments of individual words,yes,yes,yes,yes
+14,Components of imported class names,Components of imported package names,yes,yes,yes,yes
+15,Passive receipt of something,Passive actions directed toward individuals,yes,yes,yes,yes
+16,Researchers reporting findings or proposing conclusions,Mostly determiners introducing noun phrases,yes,yes,yes,no
+17,Opening braces of function bodies,Opening braces of function bodies,yes,yes,no,yes
+18,Line breaks following code fragments,Whitespace preceding code declarations,yes,yes,yes,yes
+19,Lowercase al within or ending words,Capitalized Al beginning mostly personal names,yes,yes,yes,yes
+20,Descriptive adjectives or adjective components,Descriptive adjectives or adjective components,yes,yes,no,yes
+21,Mostly qualifiers identifying particular groups,Mostly determiners and quantifiers for groups,yes,yes,no,yes
+22,Sentence-ending periods,Sentence-ending periods,yes,yes,no,yes
+23,Mostly is in mathematical question prompts,nothing clear,yes,no,no,no
+24,Whitespace immediately following semicolons,Whitespace mostly preceding code comments,yes,yes,yes,yes
+25,Leading digits of software version numbers,Zero in subsequent version number components,yes,yes,yes,yes
+26,Mostly targets of harmful or forceful actions,nothing clear,yes,no,no,no
+27,Articles introducing technical noun phrases,Material names and material-property descriptors,yes,yes,yes,no
+28,Nouns denoting physical or biological processes,Mixed medical entities and interventions,yes,no,no,yes
+29,Mostly verbs of attack or hostile intrusion,Forms of enter indicating entry,yes,yes,yes,yes
+30,Mixed prepositions and articles,Commas separating clauses or introductory phrases,no,yes,no,no
+31,Sentence-ending periods in biographical prose,Sentence-ending periods in general prose,yes,yes,no,yes
+32,Separators between programming question titles and bodies,Separators after programming question bodies,yes,yes,yes,yes
+33,Small single-digit algebraic numbers,Larger multidigit algebraic numbers or fragments,yes,yes,yes,yes
+34,Opening markers of scholarly citations,Opening markers of escaped bracketed scholarly citations,yes,yes,no,yes
+35,Assignment or initialization equals signs,Assignment or initialization equals signs,yes,yes,no,yes
