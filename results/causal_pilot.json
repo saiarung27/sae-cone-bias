@@ -1,0 +1,9 @@
+{
+ "flags": 150,
+ "controls": 150,
+ "flag_cos_median": 0.656,
+ "control_cos_median": 0.635,
+ "auc_flag_more_separated": 0.468,
+ "seconds": 0.37,
+ "peak_mb": 54
+}
