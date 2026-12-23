@@ -1,6 +1,6 @@
 # SAE cone bias
 
-Sparse autoencoders (SAEs) report feature directions with the wrong angles: similar features come out too far apart, or merged into one. This repo explains why, with Lean proofs, and tests a correction that needs no GPU and no retraining.
+Sparse autoencoders (SAEs) report feature directions with the wrong angles: similar features come out too far apart, or merged into one. This repo checks the reason with Lean proofs of a two-feature case and tests a correction that needs no GPU and no retraining. Most of the theory is known; see [Prior art](docs/Prior-art.md). No published post-hoc correction of decoder angles was found.
 
 **Status: private.** The correction works on *planted* features inside real activations of a small language model. It has not been shown to work on the model's own features: both tests failed, and that question is parked.
 
