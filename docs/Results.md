@@ -224,7 +224,7 @@ Six flags, three controls and one near miss had too few tokens on the new text a
 
 **What it does not support.**
 
-- **That a flag is two merged features.** Nearly half of the controls pass the same tests, while no planted single feature did. So passing shows a stable direction of spread inside a latent, which many latents have. Planted single features are too simple a stand-in for real ones.
+- **That a flag is two merged features.** Gate B, below, tested this and failed. Nearly half of the controls pass the same tests, while no planted single feature did. So passing shows a stable direction of spread inside a latent, which many latents have. Planted single features are too simple a stand-in for real ones.
 - **That the flagging rule adds much beyond a dominant direction.** Flags beat near misses by 9 points, with a 95% interval of -5 to 24.
 - **That the two-group test helps.** It rejected none of the 116 flags that replicated and 4 of the 76 controls.
 - **That the corrected angles are right.** No true angle is known for real features.
@@ -240,4 +240,34 @@ These comparisons and intervals were worked out after the result; only the four 
 
 On 2 CPU cores, at no cost. Files: `results/released_validity.json`, `results/released_flags.json`, `results/released_gate_a.json`, from `experiments/released.py`.
 
-**Next:** [Gate B](Gate-B.md), blind judging of what the two sides mean.
+## A released SAE: Gate B failed, lane parked
+
+Scored once on December 23, 2026, with the [rules](Gate-B.md) fixed beforehand. Judges: GPT 6.2 (high) and Claude Opus 5.6 (high), each in a chat with no memory or project context. An OpenAI model replaced Muse, a change to the protocol made before scoring.
+
+Items that **both** judges called coherent on both sides and different:
+
+| | Result | Needed | |
+| --- | ---: | ---: | --- |
+| Flags | 40 of 60 (66.7%) | at least 50% | pass |
+| Controls | 34 of 60 (56.7%) | | |
+| Gap | 10.0 points | at least 30 points | **fail** |
+| Random halves | 0 of 20 | at most 4 for either judge | not void |
+
+**Verdict: fail.** Only "stable splits" may be claimed, not "two meanings". The lane is parked, with no second try on this SAE or another.
+
+| Judge | Flags | Controls | Random halves |
+| --- | ---: | ---: | ---: |
+| GPT 6.2 | 40 of 60 | 36 of 60 | 0 of 20 |
+| Claude Opus 5.6 | 51 of 60 | 48 of 60 | 0 of 20 |
+
+The judges agreed on 113 of 140 items (Cohen's kappa 0.60).
+
+**Sai's 20 blind items** matched each judge on 10 of 20, with kappa of -0.05 against GPT and 0.20 against Claude: about what chance gives. He called 5 of the 20 two different meanings; GPT called 9 and Claude 15. Twenty items is few, but it gives no human support for the judges' "meanings".
+
+**Worked out after the verdict, and not part of it:**
+
+- The gap's 95% interval is -7 to 27 points, so even the top of it is below the mark, and no difference at all is possible.
+- Without the 19 items where line breaks looked like slashes, it is 30 of 49 flags against 31 of 55 controls, a gap of 5 points. The display fault did not cause the failure.
+- Items that passed Gate A were called two meanings more often than items that failed it, for flags (33 of 47 against 7 of 13) and controls (22 of 31 against 12 of 29).
+
+**What this means.** The two directions found in a latent do sort its tokens: judges saw a difference in more than half of the flags and controls, and never in random halves. But that holds for ordinary latents nearly as often as for flagged ones. Many of the differences are in grammar, punctuation or code formatting. So the scan's flag is not evidence that a latent merges two features.
