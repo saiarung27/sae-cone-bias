@@ -1,0 +1,16 @@
+{
+ "items": 140,
+ "per_kind": {
+  "flag": 60,
+  "control": 60,
+  "halves": 20
+ },
+ "items_with_a_short_side": 0,
+ "sha256": {
+  "gate-b-judge-part-1-of-4.md": "4bac1896cbad67a15cc5054d162ec82dc7b5ebfdce8d04a288ed2cd8c58e724c",
+  "gate-b-judge-part-2-of-4.md": "9694e00a66b664aaf3b200ed97865856c1f0a6bda792d352de02c34121c1a2e4",
+  "gate-b-judge-part-3-of-4.md": "e7a855a3283456fd3899653bfdd17e50bdb50aae858fd02e7078ceb37f03d036",
+  "gate-b-judge-part-4-of-4.md": "cc70ff9cf62ff6c505406c396efa0a2b1f7d77919708c1d1de55c88bce86a989",
+  "gate-b-sai-20-items.md": "720665aa5cc931dad996a06d6ac0ecaf9c25bec4340db822b7f5d7028a74f7e4"
+ }
+}
