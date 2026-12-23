@@ -1,6 +1,6 @@
 # The blind scan on a released SAE: protocol
 
-**DRAFT. No real latent of this SAE has been scanned or split.** It takes effect when approved and committed without the word DRAFT.
+**FROZEN December 22, 2026, approved by Sai the same day.** The run code is `experiments/released.py`, committed with this file. No real latent of this SAE had been scanned or split at that point. Marks, rules, text and counts are unchanged from the approved draft; only section 10 (measured cost) and the last line of section 11 are new.
 
 **New claim, not a rescue.** The 74 flags from our own small SAE failed twice and stay parked. Nothing here reopens them.
 
@@ -128,21 +128,25 @@ Each step runs once. A crash may be resumed, since every item has its own seed; 
 
 ## 10. Cost ($0, CPU only)
 
-From the pilot's measured speeds on 2 cores:
+Measured on 2 cores, at the full size of the largest steps, on repeated pilot text and made-up groups, so no real latent was split:
 
-| Step | Time |
-| --- | ---: |
-| Validity | about 30 min |
-| Side A: collect, encode, scan | about 1 hour |
-| Side B: collect, encode, test | 50 to 90 min |
-| **Computing total** | **about 2.5 to 3 hours** |
-| Gate B | your time to start two fresh sessions, plus 20 items by hand |
+| Step | Time | Peak RAM |
+| --- | ---: | ---: |
+| Tokenizing one side (50,000 blocks) | 17 s | 0.6 GB |
+| Activations and encoding, one side | about 49 min (2,159 tokens/s) | **3.3 GB** |
+| Background on 6.35 million tokens | 3 min | 2.3 GB |
+| Token lists for all latents | 16 s | 1.6 GB |
+| Scan evidence for 5,511 groups | 7 min | 1.5 GB |
+| Validity, whole step (rehearsal) | 28 min | 3.3 GB |
 
-- **Disk:** about 7 GB at a time. Side A's activations are deleted before side B is collected, except the rows still needed.
-- **RAM:** target under 7 GB, to fit a 7.8 GB machine. The pilot (planting, splitting, testing) peaked at 3.0 GB. **The largest step, backgrounds on 6.35 million tokens, is not yet measured at full size.** That is done on repeated pilot text before the freeze, and the code is changed if it goes over.
+- **RAM:** the highest peak is 3.3 GB, under the 7.8 GB limit. Peaks count private memory; pages of files read from disk are left out, since the system can drop them.
+- **Expected total:** about 28 min for validity, 1 hour for side A, and 1 to 2 hours for side B and Gate A.
+- **Disk:** about 7 GB per side. Side A's activations are deleted before side B is collected.
+- **Rehearsal:** the whole pipeline was run once on pilot text with planted hosts only. Validity step: 66 of 72 pairs flagged, 66 passed both tests, 0 of 48 singles flagged or passed both. Gate step: 64 of 66 flags and 0 of 32 controls passed both. A run stopped partway and resumed gave identical rows (114 of 114). These numbers check the code; they are not evidence, because that text had already been used.
 
 ## 11. What a pass would not show
 
 - That the corrected angles are numerically right: no true angle is known for real features.
 - Anything about the 83% of latents with too few tokens, other layers, or other SAEs.
 - That planted features are as hard as real ones. They are cleaner, so the validity check is a best case.
+- That this beats other post-training fixes. Fine-tuning the decoder of a finished SAE is a known one ([Prior art](Prior-art.md)), and it has not been compared here.

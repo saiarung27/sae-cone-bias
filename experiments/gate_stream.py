@@ -9,10 +9,10 @@ CHUNK = 65536
 
 
 class Rows:
-    """Rows of a float32 file of width d, returned as tensors."""
-    def __init__(self, path, d=512): self.a = np.memmap(path, dtype=np.float32, mode="r").reshape(-1, d)
+    """Rows of a file of width d, returned as float32 tensors."""
+    def __init__(self, path, d=512, dtype=np.float32): self.a = np.memmap(path, dtype=dtype, mode="r").reshape(-1, d)
     def __len__(self): return len(self.a)
-    def __getitem__(self, t): return torch.from_numpy(np.array(self.a[t.numpy() if isinstance(t, torch.Tensor) else t]))
+    def __getitem__(self, t): return torch.from_numpy(np.array(self.a[t.numpy() if isinstance(t, torch.Tensor) else t], dtype=np.float32))
     def chunks(self):
         for i in range(0, len(self), CHUNK): yield i, self[slice(i, i + CHUNK)]
 
