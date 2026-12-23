@@ -1,5 +1,7 @@
 # SAE cone bias
 
+> **Status: closed, December 23, 2026.** The project set itself two final tests and failed both. The scan was not shown to find merged features in a real model, and the correction did not beat simple clustering clearly enough. What still stands is listed at the end of [Results](docs/Results.md).
+
 Sparse autoencoders (SAEs) report feature directions with the wrong angles: similar features come out too far apart, or merged into one. This repo checks the reason with Lean proofs of a two-feature case and tests a correction that needs no GPU and no retraining. Most of the theory is known; see [Prior art](docs/Prior-art.md). No published post-hoc correction of decoder angles was found.
 
 **Status: private.** The correction works on *planted* features inside real activations of a small language model. On the model's own features it failed twice in our own small SAE, which is parked. In a released SAE the splits it reports are stable, but they were not shown to be merged features.
@@ -10,7 +12,7 @@ Sparse autoencoders (SAEs) report feature directions with the wrong angles: simi
 
 **On a released, well-trained SAE: the splits are stable, but the claim that they are two merged meanings failed.** This is a separate claim under a [protocol](docs/Released-SAE-protocol.md) frozen beforehand, and it does not reopen the 74 flags. The scan flagged 220 splits in EleutherAI's Pythia-70m SAE, among the 5,379 of 32,768 latents with enough text. Of 150 tested on new text, 116 (77%) held up, against 72 of 150 controls (48%). So the flagged directions are more stable than those of matched controls, but many latents the scan rejected also split stably. [Gate B](docs/Gate-B.md) then asked two blind AI judges whether the two sides mean different things. They said so for 40 of 60 flags (67%) and for 34 of 60 controls (57%), a gap of 10 points where 30 were needed. So the scan was not shown to pick out merged features better than it picks ordinary latents. Under the protocol this lane is parked.
 
-**Frozen, not yet run:** a [final test](docs/Fine-tuning-protocol.md) of the correction against decoder fine-tuning and two-group clustering on planted pairs. If the correction does not win clearly, the project closes.
+**Final test, failed:** on 128 new planted pairs, against the [marks frozen beforehand](docs/Fine-tuning-protocol.md), the correction got the similarity right for 115, two-group clustering for 95 and decoder fine-tuning for 45. The lead over clustering was 15.6 points where 20 were needed. When features fire independently, clustering does just as well.
 
 **Guided result:** with the method frozen in advance, the reported similarity was within 0.1 of the truth for 123 of 128 pairs after correction, against 37 of 128 before (true similarity 0 to 0.9). It fails for near-twins at 0.99, and at 0.95 when they often fire together. Details and open problems: [docs/Results.md](docs/Results.md).
 

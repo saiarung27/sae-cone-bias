@@ -1,5 +1,7 @@
 # Cone correction against decoder fine-tuning: protocol
 
+**Outcome: failed, project closed.** See the end of [Results](Results.md). The text below is as frozen.
+
 **FROZEN December 23, 2026.** Approved by Sai the same day, with two-group clustering added as a rival. Seeds 5 and 6 had not been planted, trained or scored when this was committed. The marks are those of the approved draft. New since then: the clustering method, the settings picked on the design seeds, the measured cost, and the updated expectation in section 7.
 
 ## 1. Question

@@ -38,7 +38,7 @@ Other work seeks stable dictionaries. [Nelson, Karaletsos and Locatello 2026](ht
 
 [Wright and Sharkey 2024](https://www.lesswrong.com/posts/3JuSjTZyMzaSeTxKk/addressing-feature-suppression-in-saes) fine-tune a finished SAE without the sparsity penalty, to undo the shrinking of feature strengths. One variant freezes the encoder and lets decoder directions rotate; they stay close to where they were (mean cosine 0.983). The post does not discuss angles between features or whether the rotated directions are more correct. [Ge et al. 2024](https://doi.org/10.48550/arXiv.2405.13868) (not read in full) use a similar step, and options for it exist in public SAE training code.
 
-**This exposes a missing baseline.** We compared our correction with raw directions and two averages, not with decoder fine-tuning. Until that is run on the planted pairs, we cannot say that ours does better than the existing post-training fix.
+**This baseline has since been run.** On planted pairs, decoder fine-tuning hardly changed the angles (45 of 128 pairs right, 44 before), against 115 for ours. Two-group clustering of the whitened tokens reached 95, too close for ours to pass its final test. See the end of [Results](Results.md).
 
 ## Code search
 

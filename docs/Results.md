@@ -271,3 +271,77 @@ The judges agreed on 113 of 140 items (Cohen's kappa 0.60).
 - Items that passed Gate A were called two meanings more often than items that failed it, for flags (33 of 47 against 7 of 13) and controls (22 of 31 against 12 of 29).
 
 **What this means.** The two directions found in a latent do sort its tokens: judges saw a difference in more than half of the flags and controls, and never in random halves. But that holds for ordinary latents nearly as often as for flagged ones. Many of the differences are in grammar, punctuation or code formatting. So the scan's flag is not evidence that a latent merges two features.
+
+## Final test: cone correction against fine-tuning and clustering (failed, project closed)
+
+[Protocol](Fine-tuning-protocol.md) and code frozen in `082f889`. Seeds 5 and 6 were run once on December 23, 2026. 128 scored pairs with true similarity 0 to 0.9, and 200 single features.
+
+| Method | Similarity within 0.1 | Both directions within 10 degrees |
+| --- | ---: | ---: |
+| **Ours** | **115 of 128** | **110 of 128** |
+| Two-group clustering | 95 | 67 |
+| Plain average | 48 | 28 |
+| Plain average, partner off | 46 | 42 |
+| Fine-tuning, as published | 45 | 23 |
+| Fine-tuning, exact | 45 | 23 |
+| Raw SAE | 44 | 23 |
+
+| Mark | Needed | Similarity | Direction |
+| --- | --- | ---: | ---: |
+| Ours | 103 of 128 | 115, pass | 110, pass |
+| Lead over the best other method | 20 points | **15.6, fail** | 33.6, pass |
+| The same without merged pairs (115 pairs) | 20 points | **16.5, fail** | 36.5, pass |
+| Lead on each seed | 10 points | 18.8 and 12.5, pass | 34.4 and 32.8, pass |
+| False splits | at most 40 of 200 | 5, pass | |
+
+**Verdict: fail, 2 of 9 marks missed.** The best other method was two-group clustering on both scores. Under the kill rule the project closes, with no new seeds, marks or second try.
+
+**Against fine-tuning alone** ours led by 54.7 points on similarity and 68.0 on direction. Fine-tuning gained one pair over the raw SAE. That comparison is not the verdict: clustering was added to the test, with Sai's approval, before the freeze.
+
+### Where the difference comes from
+
+Worked out after the verdict. Pairs right on similarity / on both directions, 16 per row:
+
+| Fire together | True similarity | Ours | Two-group clustering |
+| --- | ---: | ---: | ---: |
+| by chance | 0 | 16 / 16 | 16 / 16 |
+| by chance | 0.5 | 16 / 16 | 16 / 16 |
+| by chance | 0.8 | 16 / 16 | 16 / 16 |
+| by chance | 0.9 | 16 / 16 | 16 / 16 |
+| by chance | 0.95 (not scored) | 7 / 4 | 16 / 16 |
+| half the time | 0 | 16 / 16 | 0 / 0 |
+| half the time | 0.5 | 16 / 16 | 0 / 0 |
+| half the time | 0.8 | 11 / 12 | 15 / 2 |
+| half the time | 0.9 | 8 / 2 | 16 / 1 |
+| half the time | 0.95 (not scored) | 14 / 13 | 0 / 0 |
+
+At 0.99 both methods fail.
+
+- **When two features fire independently, simple clustering does the whole job.** It matches ours on every scored pair and is better at 0.95.
+- **Ours helps when features often fire together and are not very similar.** There, tokens with both features on form a third group that breaks a two-way split.
+- **Co-firing pairs at 0.8 and 0.9 are unsolved by both.** Clustering often gets the similarity right there with the wrong directions (3 of 32 right on both directions); ours is right on 14 of 32.
+- The 15.6-point lead has a 95% interval of 6 to 26 points, so ours is probably better overall, but not by the clear margin that was required.
+
+### Reconstruction and cost
+
+Unexplained variance on held-out tokens, seeds 5 and 6:
+
+| Method | Strengths kept | Strengths refitted |
+| --- | ---: | ---: |
+| Raw SAE | 6.55%, 6.61% | 6.02%, 6.08% |
+| Fine-tuning, exact | 6.46%, 6.52% | 5.86%, 5.92% |
+| Fine-tuning, as published | 6.49%, 6.55% | 5.91%, 5.96% |
+| Ours | 7.18%, 7.26% | 6.06%, 6.14% |
+| Two-group clustering | 7.40%, 7.54% | 6.10%, 6.16% |
+
+As expected, fine-tuning rebuilds best and ours makes reconstruction slightly worse, even though its angles are closer to the truth. Better reconstruction and better angles are different goals.
+
+Per seed, ours took 73 and 83 seconds, clustering 157 and 166, fine-tuning 50 and 53. The highest peak RAM was 5.4 GB. Each seed took about 19 minutes including training, on 2 CPU cores, at no cost.
+
+## What stands at the end
+
+- **Shown on planted pairs:** an SAE can report a wrong angle, fine-tuning its decoder does not repair it, and the angle can be recovered from the tokens without retraining. A standard whitened clustering does that too, unless the features often fire together.
+- **Shown on a released SAE:** the scan's splits are stable on new text more often than controls.
+- **Not shown:** that the scan finds merged features in a real model (Gate B failed), or that the cone correction is clearly better than simple clustering (this test failed).
+- **Not tested:** other models, layers, SAE types, planted strengths and rates; K-SVD and other dictionary-learning updates.
+
