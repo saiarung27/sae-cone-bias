@@ -262,7 +262,7 @@ Items that **both** judges called coherent on both sides and different:
 
 The judges agreed on 113 of 140 items (Cohen's kappa 0.60).
 
-**Sai's 20 blind items** matched each judge on 10 of 20, with kappa of -0.05 against GPT and 0.20 against Claude: about what chance gives. He called 5 of the 20 two different meanings; GPT called 9 and Claude 15. Twenty items is few, but it gives no human support for the judges' "meanings".
+**Sai's 20 blind items** matched each judge on 10 of 20, with kappa of -0.05 against GPT and 0.20 against Claude: about what chance gives. He called 5 of the 20 two different meanings; GPT called 9 and Claude 15. This should be read with care. Twenty items is few, and the questions did not say whether a pattern of grammar, spelling or formatting counts as a "meaning". GPT said that it counted them; a person may well not. Sai said afterwards that he may have missed context. So the low agreement cannot show who was right. It shows only that the judges' "meanings" have not been confirmed by a person.
 
 **Worked out after the verdict, and not part of it:**
 
