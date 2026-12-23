@@ -1,0 +1,186 @@
+{
+ "counts": {
+  "ours": {
+   "of": 128,
+   "similarity": 115,
+   "direction": 110
+  },
+  "raw": {
+   "of": 128,
+   "similarity": 44,
+   "direction": 23
+  },
+  "average": {
+   "of": 128,
+   "similarity": 48,
+   "direction": 28
+  },
+  "average, partner off": {
+   "of": 128,
+   "similarity": 46,
+   "direction": 42
+  },
+  "fine-tuned": {
+   "of": 128,
+   "similarity": 45,
+   "direction": 23
+  },
+  "fine-tuned, exact": {
+   "of": 128,
+   "similarity": 45,
+   "direction": 23
+  },
+  "two-group clustering": {
+   "of": 128,
+   "similarity": 95,
+   "direction": 67
+  }
+ },
+ "without_merged": {
+  "ours": {
+   "of": 115,
+   "similarity": 102,
+   "direction": 97
+  },
+  "raw": {
+   "of": 115,
+   "similarity": 44,
+   "direction": 23
+  },
+  "average": {
+   "of": 115,
+   "similarity": 48,
+   "direction": 28
+  },
+  "average, partner off": {
+   "of": 115,
+   "similarity": 46,
+   "direction": 42
+  },
+  "fine-tuned": {
+   "of": 115,
+   "similarity": 45,
+   "direction": 23
+  },
+  "fine-tuned, exact": {
+   "of": 115,
+   "similarity": 45,
+   "direction": 23
+  },
+  "two-group clustering": {
+   "of": 115,
+   "similarity": 83,
+   "direction": 55
+  }
+ },
+ "each_seed": [
+  {
+   "ours": {
+    "of": 64,
+    "similarity": 59,
+    "direction": 56
+   },
+   "raw": {
+    "of": 64,
+    "similarity": 22,
+    "direction": 12
+   },
+   "average": {
+    "of": 64,
+    "similarity": 24,
+    "direction": 13
+   },
+   "average, partner off": {
+    "of": 64,
+    "similarity": 23,
+    "direction": 21
+   },
+   "fine-tuned": {
+    "of": 64,
+    "similarity": 22,
+    "direction": 12
+   },
+   "fine-tuned, exact": {
+    "of": 64,
+    "similarity": 22,
+    "direction": 12
+   },
+   "two-group clustering": {
+    "of": 64,
+    "similarity": 47,
+    "direction": 34
+   }
+  },
+  {
+   "ours": {
+    "of": 64,
+    "similarity": 56,
+    "direction": 54
+   },
+   "raw": {
+    "of": 64,
+    "similarity": 22,
+    "direction": 11
+   },
+   "average": {
+    "of": 64,
+    "similarity": 24,
+    "direction": 15
+   },
+   "average, partner off": {
+    "of": 64,
+    "similarity": 23,
+    "direction": 21
+   },
+   "fine-tuned": {
+    "of": 64,
+    "similarity": 23,
+    "direction": 11
+   },
+   "fine-tuned, exact": {
+    "of": 64,
+    "similarity": 23,
+    "direction": 11
+   },
+   "two-group clustering": {
+    "of": 64,
+    "similarity": 48,
+    "direction": 33
+   }
+  }
+ ],
+ "leads": {
+  "similarity": {
+   "all": 15.625,
+   "without_merged": 16.52173913043478,
+   "each_seed": [
+    18.75,
+    12.5
+   ]
+  },
+  "direction": {
+   "all": 33.59375,
+   "without_merged": 36.52173913043478,
+   "each_seed": [
+    34.375,
+    32.8125
+   ]
+  }
+ },
+ "false_splits": [
+  5,
+  200
+ ],
+ "marks": {
+  "ours, similarity, 103 of 128": true,
+  "lead, similarity, 20 points": false,
+  "lead without merged pairs, similarity, 20 points": false,
+  "lead on each seed, similarity, 10 points": true,
+  "ours, direction, 103 of 128": true,
+  "lead, direction, 20 points": true,
+  "lead without merged pairs, direction, 20 points": true,
+  "lead on each seed, direction, 10 points": true,
+  "false splits, at most 40 of 200": true
+ },
+ "passed": false
+}
