@@ -1,0 +1,36 @@
+item,side1,side2,coherent1,coherent2,different,related
+36,Dollar signs introducing monetary amounts,Mostly separators between quantities and measurement units,yes,yes,yes,yes
+37,Initial fragments of names and titles,Fragments of predominantly personal and place names,yes,yes,no,yes
+38,Indefinite article before vowel sounds,Indefinite article before consonant sounds,yes,yes,no,yes
+39,Apostrophes marking possession,Apostrophes marking contractions,yes,yes,yes,yes
+40,Colons completing answer labels,Line breaks following answer labels,yes,yes,yes,yes
+41,Mostly standalone two-digit algebraic numbers,Digit fragments within larger integers,yes,yes,yes,yes
+42,Digit two in varied numerical contexts,Digit two in varied numerical contexts,yes,yes,no,yes
+43,Sentence-ending periods,Sentence-ending periods following speech attribution,yes,yes,no,yes
+44,Mostly indentation following closing braces,Line breaks following completed code blocks,yes,yes,yes,yes
+45,Uppercase B beginning words or headings,Lowercase b beginning words or labels,yes,yes,yes,yes
+46,Programming classes and object types,Software frameworks and development technologies,yes,yes,yes,yes
+47,Introducing mathematical assumptions,Introducing mathematical definitions,yes,yes,yes,yes
+48,First-person singular possessive determiner,Second-person possessive determiner,yes,yes,yes,yes
+49,Commas introducing supplementary or contrasting clauses,Commas mostly following introductory phrases or clauses,yes,yes,yes,yes
+50,nothing clear,Mostly tokens introducing coordinated list elements,no,yes,no,no
+51,Of expressing association or belonging,For expressing purpose or intended application,yes,yes,yes,yes
+52,Mostly structural separators in formatted text,Mixed line-initial programming syntax markers,no,no,no,no
+53,Opening parentheses introducing function arguments,Opening delimiters in map-related code,yes,yes,yes,yes
+54,Decimal points immediately following one,Decimal points following various digits,yes,yes,no,yes
+55,Capital C beginning scientific identifiers,Capital letters beginning scientific identifiers,yes,yes,no,yes
+56,Mostly prepositions indicating position or contact,Definite articles following prepositions,yes,yes,yes,yes
+57,Mostly quantity or addition modifiers,Mixed determiners and descriptive modifiers,yes,no,no,yes
+58,Nouns expressing time or duration,Nouns expressing stages or circumstances,yes,yes,yes,yes
+59,Uppercase Y mostly beginning proper names,Uppercase X in names and technical identifiers,yes,yes,yes,yes
+60,Paragraph breaks in narrative prose,Breaks introducing answers or question updates,yes,yes,yes,yes
+61,Separators between category entries,Separators between category entries,yes,yes,no,yes
+62,Mostly then introducing conditional consequences,Commas mostly separating conditions from consequences,yes,yes,yes,yes
+63,Negation of verbs and auxiliary verbs,Negation expressing absence or lack,yes,yes,yes,yes
+64,Trailing whitespace following completed sentences,Line breaks following completed sentences or questions,yes,yes,yes,yes
+65,To introducing infinitive verbs,To introducing infinitive verbs,yes,yes,no,yes
+66,Closing braces within continuing code,Closing braces ending complete code examples,yes,yes,yes,yes
+67,Alignment whitespace before assigned values,Alignment whitespace mostly before assignment operators,yes,yes,no,yes
+68,Third-person personal subject pronouns,Temporal expressions and their components,yes,yes,yes,no
+69,Nouns denoting legal concepts and outcomes,Judgment specifically in summary judgment,yes,yes,yes,yes
+70,Uppercase B within technical or citation identifiers,Uppercase B mostly beginning words in prose,yes,yes,yes,yes
