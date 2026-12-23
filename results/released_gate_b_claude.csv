@@ -1,0 +1,141 @@
+item,side1,side2,coherent1,coherent2,different,related
+1,assignment or member-access operators in code,function words in programming help prose,yes,yes,yes,yes
+2,"technical materials, systems and technologies",measurement and analysis techniques,yes,yes,yes,yes
+3,"""how"" introducing embedded clauses","""how"" opening direct questions",yes,yes,yes,yes
+4,"""was"" with singular biomedical measure or finding","""were"" with plural samples in methods text",yes,yes,yes,yes
+5,"noun in ""in/at the X of"" phrases","noun in ""in/at the X of"" phrases",yes,yes,no,yes
+6,determiners in travel and hospitality text,determiners or conjunctions in travel text,yes,yes,no,yes
+7,garbled Chinese character fragments,word-ending pieces inside code identifiers,yes,yes,yes,no
+8,piece following hyphen in compound names,piece following hyphen in compound names,yes,yes,no,yes
+9,"""I"" after ""so""","""it"" after ""so""",yes,yes,yes,yes
+10,evidence or testimony in court opinions,articles in court opinions,yes,yes,yes,yes
+11,everyday nouns for people and relatives,surnames or final pieces of surnames,yes,yes,yes,yes
+12,line break between paper title and abstract,paragraph break in articles and blogs,yes,yes,yes,yes
+13,hyphens or inner parts of compound expressions,middle subword pieces of long words,yes,yes,yes,yes
+14,class-name components in import statements,package-path components in import statements,yes,yes,yes,yes
+15,"passive ""given""","passive verbs: forced, invited, promoted, etc.",yes,yes,yes,yes
+16,"words presenting authors' findings, results or proposals",determiners opening clauses in biomedical papers,yes,yes,yes,yes
+17,opening brace of function body,opening brace of function body,yes,yes,no,yes
+18,whitespace between lines of C++ template code,whitespace before declarations in C++ template code,yes,yes,no,yes
+19,"lowercase ""al"" inside or ending words","capitalized ""Al"" starting names",yes,yes,yes,no
+20,descriptive physical adjectives,descriptive physical adjectives,yes,yes,no,yes
+21,"words before ""group"", mostly study groups",nothing clear,yes,no,no,no
+22,sentence-ending period in historical narrative,sentence-ending period in biographical or historical text,yes,yes,no,yes
+23,"""is"" in ""What is"" math questions",nothing clear,yes,no,no,no
+24,whitespace after statement ending in parenthesis-semicolon,whitespace before trailing code comments,yes,yes,yes,yes
+25,major version digit in URLs and paths,zero after the dot in version numbers,yes,yes,yes,yes
+26,"targets of killing, attack or harm",opponents or victims acted upon,yes,yes,no,yes
+27,articles in thin-film and semiconductor text,material names or modifiers in materials science,yes,yes,yes,yes
+28,biological process nouns,"medical treatments, conditions and anatomy",yes,yes,yes,yes
+29,"attacking, invading or ravaging verbs","forms of the verb ""enter""",yes,yes,yes,yes
+30,nothing clear,comma after introductory clause in technical text,no,yes,no,no
+31,sentence-ending period in biographies,sentence-ending period in casual or promotional text,yes,yes,yes,yes
+32,line break after programming question title,line break after programming question body,yes,yes,yes,yes
+33,small single-digit numbers in polynomials,large multi-digit numbers in polynomials,yes,yes,yes,yes
+34,citation opener with plain bracket,"citation opener with escaped bracket, biomedical text",yes,yes,yes,yes
+35,"assignment operator in Java, C# or JavaScript",assignment operator in Python or Ruby,yes,yes,yes,yes
+36,dollar sign before money amounts,separators between or within numbers and units,yes,yes,yes,yes
+37,first piece of capitalized names or titles,pieces of mostly Asian personal or place names,yes,yes,yes,yes
+38,"""an"" after ""with""","""a"" after ""with""",yes,yes,yes,yes
+39,apostrophe in possessives,"apostrophe in ""I"" or ""we"" contractions",yes,yes,yes,yes
+40,"colon after ""A"" marking an answer","line break after ""A:"" answer marker",yes,yes,yes,yes
+41,two-digit coefficients or constants in algebra problems,digit chunks inside larger numbers,yes,yes,yes,yes
+42,digit 2 in varied contexts,digit 2 in varied contexts,yes,yes,no,yes
+43,sentence-ending period in news-style text,"period after quote attribution, mostly ""said""",yes,yes,yes,yes
+44,indentation or brace following a closing brace,line break after final closing brace,yes,yes,yes,yes
+45,capital B starting a word or paragraph,"lowercase b as label, word start or code",yes,yes,yes,yes
+46,class or object names in programming,"software frameworks, platforms and tools",yes,yes,yes,yes
+47,"""Suppose"" opening math problems","""Let"" introducing a definition in math problems",yes,yes,yes,yes
+48,"""my"" in programming questions","""your"" in technical answers and advice",yes,yes,yes,yes
+49,comma before trailing clause or phrase,comma after introductory phrase,yes,yes,yes,yes
+50,"colons, mostly in CSS declarations",function words linking items in lists,yes,yes,yes,no
+51,"""of"" in programming text","""for"" in programming text",yes,yes,yes,yes
+52,line-start symbols in text tables and diagrams,line-start symbols in diffs and code,yes,yes,yes,yes
+53,opening parenthesis of function call arguments,"opening bracket of generics, map types or destructuring",yes,yes,yes,yes
+54,"decimal point, following digit 1","decimal point, mostly following other digits",yes,yes,no,yes
+55,capital C beginning biomedical names,"capital H, E or N beginning biomedical names",yes,yes,yes,yes
+56,"""on"" marking physical position","""the"" in mostly location phrases",yes,yes,yes,yes
+57,quantity words or determiners before nouns,determiners or limiting modifiers before nouns,yes,yes,no,yes
+58,time nouns ending time expressions,"abstract level, situation or direction nouns",yes,yes,yes,yes
+59,capital Y starting names or words,"letter X in names, terms and abbreviations",yes,yes,yes,yes
+60,line break before new news paragraph,"line break before ""A:"" answer marker",yes,yes,yes,yes
+61,line break between Wikipedia category lines,line break between Wikipedia category lines,yes,yes,no,yes
+62,"word opening main clause after conditional, mostly ""then""","comma ending a clause, mostly conditional",yes,yes,yes,yes
+63,"""not"" or ""n't"" negating verbs","""no"" negating nouns or in ""no matter""",yes,yes,yes,yes
+64,trailing space at end of line,line break after sentence end,yes,yes,yes,yes
+65,"""to"" after wanting, needing or obligation words","""to"" after way, how or difficulty words",yes,yes,yes,yes
+66,closing brace with more code following,closing brace ending a code block or snippet,yes,yes,yes,yes
+67,alignment whitespace before assigned values in code,alignment whitespace before operators or separators in code,yes,yes,no,yes
+68,"subject pronouns he, she or they",words in time expressions,yes,yes,yes,no
+69,"legal nouns for rulings, rights and remedies","""judgment"" in ""summary judgment""",yes,yes,yes,yes
+70,"capital B inside codes, citations and identifiers",capital B starting ordinary words or names,yes,yes,yes,yes
+71,line break between text segments,nothing clear,yes,no,no,no
+72,"function words, mostly prepositions, after nouns","prepositions, mostly after participles or nouns",yes,yes,no,yes
+73,indentation whitespace before a line of code,space after sentence-ending period,yes,yes,yes,yes
+74,"""which"" opening relative clauses","""that"" opening relative clauses",yes,yes,yes,yes
+75,items inside quoted code string lists,nothing clear,yes,no,no,no
+76,closing parenthesis after multi-line arguments,closing brace or bracket with comma,yes,yes,yes,yes
+77,word pieces inside URL or file slugs,word pieces inside URL or file slugs,yes,yes,no,yes
+78,"""in"" following a noun","""for"", ""to"", ""with"" or ""of"" after nouns",yes,yes,yes,yes
+79,"opening quotation mark after ""that""",mid-sentence line break after introductory word,yes,yes,yes,no
+80,line break between answer and next problem,line break between math question and answer,yes,yes,yes,yes
+81,varied tokens immediately before digits,symbols immediately before numbers,yes,yes,no,yes
+82,pieces inside code identifiers,"""the"" in technical and general prose",yes,yes,yes,no
+83,"""she"" as sentence subject","""her"", mostly possessive",yes,yes,yes,yes
+84,sentence-opening adverbs in scientific text,"""the"" opening clauses in scientific text",yes,yes,yes,yes
+85,legal nouns: court or judgment,"function words in legal text, mostly ""a""",yes,yes,yes,yes
+86,nothing clear,nothing clear,no,no,no,no
+87,technical nouns for programming or web objects,determiners or modifiers in code messages,yes,yes,yes,yes
+88,indentation after a completed statement,indentation after opening brace of Go conditional,yes,yes,yes,yes
+89,"""a"" introducing a reported biomedical effect","""an"" introducing a reported biomedical effect",yes,yes,yes,yes
+90,hyphen in URLs and file names,underscore in code identifiers,yes,yes,yes,yes
+91,digit chunks inside long IDs or hashes,digit chunks inside numbers in math problems,yes,yes,yes,yes
+92,period in programming question text,period in programming question text,yes,yes,no,yes
+93,nothing clear,nothing clear,no,no,no,no
+94,inner pieces of proper names,inner pieces of mostly place names,yes,yes,no,yes
+95,identifiers and parameter names in Go code,assignment operators or return in Go code,yes,yes,yes,yes
+96,"variable name defined after ""Let""",variable or function being solved or evaluated,yes,yes,yes,yes
+97,endings of surnames,"endings of given names, mostly",yes,yes,yes,yes
+98,semicolon ending an import statement,punctuation ending other code statements,yes,yes,yes,yes
+99,"apostrophe in Irish ""O'"" surnames","pieces following initial ""O"" in names",yes,yes,yes,yes
+100,"""most"" meaning majority, opening a clause","""most"" in ""the most"" superlatives",yes,yes,yes,yes
+101,line break after opening brace,line break after a completed statement,yes,yes,yes,yes
+102,"possessive ""their"" referring to people","possessive ""'s"" on a generic person",yes,yes,yes,yes
+103,"""working"" after ""not"" in problem reports","participles or adjectives after ""not"", like ""required""",yes,yes,yes,yes
+104,line break after a headline or title,line break after a promotional sentence,yes,yes,yes,yes
+105,"""Ch"" starting capitalized words","""ch"" inside words or identifiers",yes,yes,yes,yes
+106,"initial pieces of proper names, mostly",nothing clear,yes,no,no,no
+107,"""than"" after a comparative plus noun or adverb","""than"" directly after ""more""",yes,yes,yes,yes
+108,"line break after ""A:"" marker, mostly",punctuation closing a jQuery-style element selector,yes,yes,yes,no
+109,line break between records or list entries,line break between records or list entries,yes,yes,no,yes
+110,first names of athletes and sports figures,initial letters of athletes' surnames,yes,yes,yes,yes
+111,"syntax punctuation, mostly in Ruby code",whitespace between blocks of Ruby-like code,yes,yes,yes,yes
+112,dollar sign opening inline math,"dollar sign opening inline math, mostly",yes,yes,no,yes
+113,index variable inside array brackets,zero index inside array brackets,yes,yes,yes,yes
+114,later pieces of personal names,nothing clear,yes,no,no,no
+115,line break after C-style code statement,line break after closing tag or brace,yes,yes,yes,yes
+116,animal names,"animal names, mostly",yes,yes,no,yes
+117,action verbs after modals or infinitives,"""cause"" after a modal verb",yes,yes,yes,yes
+118,slash in file paths and URLs,slash in file paths and URLs,yes,yes,no,yes
+119,sports scoring and game nouns,"linking words in sports recaps, mostly ""with""",yes,yes,yes,yes
+120,"plural nouns after ""of"", ""from"" or ""to""","""patients"" after ""in""",yes,yes,yes,yes
+121,hyphen or dash in varied contexts,hyphen or dash in varied contexts,yes,yes,no,yes
+122,"month name, mostly after day number","month name after ""On"", before day number",yes,yes,yes,yes
+123,clinical study design terms,words within clinical study design phrases,yes,yes,no,yes
+124,"""and"" joining two names","""and"" joining people, mostly by name",yes,yes,no,yes
+125,variable without a preceding numeric coefficient,variable multiplied by a coefficient,yes,yes,yes,yes
+126,citation opener with plain bracket inside parenthetical lists,citation opener with escaped bracket,yes,yes,yes,yes
+127,"""like"" marking comparison or similarity","""including"" introducing examples",yes,yes,yes,yes
+128,ampersand in code or names,ampersand in code or names,yes,yes,no,yes
+129,line break between heading and its underline,line break after heading underline,yes,yes,yes,yes
+130,"""into"" marking movement or change","""into"" marking movement or change",yes,yes,no,yes
+131,"variable name defined after ""Let""","variable name defined after ""Let""",yes,yes,no,yes
+132,"""the"" after forms of ""have""","""the"" after get, receive or gain",yes,yes,yes,yes
+133,"parenthesis opening data, numbers or details",parenthesis opening an acronym,yes,yes,yes,yes
+134,digit 3 in varied contexts,digit 3 in varied contexts,yes,yes,no,yes
+135,"""with"" attaching attributes to nouns","""with"" attaching attributes to nouns",yes,yes,no,yes
+136,"""on"" or ""into"" after insight or information words","""on"" after documents, statements or decisions",yes,yes,yes,yes
+137,line break between short headings and text,line break after short headings,yes,yes,no,yes
+138,"numeric factors in LaTeX formulas, mostly",backslash starting a LaTeX command,yes,yes,yes,yes
+139,"""not"" after ""is"" in error messages","""n't"" in ""doesn't"" or ""don't""",yes,yes,yes,yes
+140,line break in code comments or headers,line break in code comments or headers,yes,yes,no,yes
