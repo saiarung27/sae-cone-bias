@@ -1,6 +1,6 @@
 # Release record
 
-Draft of December 23, 2026. Nothing is public yet.
+Second draft, December 23, 2026. The repository was made public the same day. The paper has no DOI and is not on Zenodo.
 
 | Item | State |
 | --- | --- |
@@ -8,12 +8,13 @@ Draft of December 23, 2026. Nothing is public yet.
 | Excluded claims | That the wide-cone problem is new; that real SAE latents never merge features; that no better correction exists; anything beyond Pythia-70m, layer 3 and TopK SAEs. |
 | Numbers | Main tables recounted from `results/` on December 23. Three wordings in older notes were found too loose and are put right in the paper: the median token count of the flags (874, counting the smaller latent of a linked flag), the good-looking counts at 0.95 with frequent co-firing (the method falls back to the plain average), and the two-group test (useful on planted singles, not on real latents). |
 | Lean | `lake build` passes; eight theorems, three standard axioms. **Not reviewed line by line by a person.** |
-| References | 33 cited. The arXiv entries and the K-SVD paper match their records by title, authors and year, checked by machine; the three LessWrong posts and the NeurIPS 2003 paper were checked on their pages. **Checked by a person: 0 of 33.** |
+| References | 33 cited. The arXiv entries and the K-SVD paper match their records by title, authors and year, checked by machine; the three LessWrong posts and the NeurIPS 2003 paper were checked on their pages. **Checked by a person: 0 of 33.** The ten from 2026 were also checked claim by claim against their full text; see [REFERENCES-2026.md](REFERENCES-2026.md). |
 | Prior art | Searched December 22 and 23. Closest: Choi and Breiding, arXiv:2612.35140, posted December 21. Not covered: OpenReview, LessWrong (systematically), patents, other languages. |
 | Reproduction | Seed 4 scan and pilot repeated from a fresh clone on the same machine. Seeds 5 and 6 and all tests on real latents were run once. |
-| AI use | Disclosed in the paper; the same statement goes in the Zenodo description. |
+| AI use | The paper states the extent of AI use. The Zenodo description names the tools, their purpose and the parts affected, as [Zenodo asks](https://support.zenodo.org/help/en-gb/13/227). |
+| Changes after review | Proposition 1 no longer carries a claim about gradients; the released SAE is cited to its model card, whose statement on MLP outputs is now addressed with a measurement; the description of Ge et al. is more exact; five sentences on 2026 papers reworded. No result changed. |
 | Talk test | **Open.** The author explains the result to someone without AI help. |
-| Repository | No secrets or personal e-mail addresses found in tracked files; all commits use the GitHub no-reply address. Making it public also shows the protocols, the author's 20 ratings and the discarded judge run. |
+| Repository | Public, so the commits in Table 1 can be checked. No secrets or personal e-mail addresses found in tracked files; all commits use the GitHub no-reply address. |
 | License | Proposed: CC BY 4.0 for the paper, MIT for the code. Not decided. |
 | Destination | Proposed: Zenodo, preprint, version 1.0.0. |
 | Approval | **Open.** Needs the author's yes to this PDF. |

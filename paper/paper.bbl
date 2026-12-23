@@ -123,6 +123,12 @@ Maximilian Dreyer, Erblina Purelku, Johanna Vielhaben, Wojciech Samek, and
 \newblock URL \url{https://arxiv.org/abs/2404.06453}.
 \newblock arXiv:2404.06453.
 
+\bibitem[{EleutherAI}(2024)]{eleuther2024}
+{EleutherAI}.
+\newblock sae-pythia-70m-32k: Sparse autoencoders for {Pythia-70m}, 2024.
+\newblock URL \url{https://huggingface.co/EleutherAI/sae-pythia-70m-32k}.
+\newblock Hugging Face model card, seen December 2026.
+
 \bibitem[Engels et~al.(2024)Engels, Michaud, Liao, Gurnee, and
   Tegmark]{engels2024}
 Joshua Engels, Eric~J. Michaud, Isaac Liao, Wes Gurnee, and Max Tegmark.
@@ -196,13 +202,6 @@ Patrick Leask, Bart Bussmann, Michael Pearce, Joseph Bloom, Curt Tigges, Noura
 \newblock Sparse autoencoders do not find canonical units of analysis, 2025.
 \newblock URL \url{https://arxiv.org/abs/2502.04878}.
 \newblock arXiv:2502.04878.
-
-\bibitem[Li(2026)]{li2026}
-Karl Li.
-\newblock Sparse autoencoder attribution graphs are decided at the margin,
-  2026.
-\newblock URL \url{https://arxiv.org/abs/2611.00606}.
-\newblock arXiv:2611.00606.
 
 \bibitem[Nelson et~al.(2026)Nelson, Karaletsos, and Locatello]{nelson2026}
 Walter Nelson, Theofanis Karaletsos, and Francesco Locatello.

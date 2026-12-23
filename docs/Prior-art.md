@@ -1,6 +1,6 @@
 # Prior art
 
-Private draft, December 22, 2026. Claim wording is limited to the sentence in the next paragraph. No claim to be first is made.
+Written December 22, 2026. Claim wording is limited to the sentence in the next paragraph. No claim to be first is made.
 
 **No published post-hoc correction of decoder *angles* was found.** The shorter wording, "no published post-hoc correction", would be false: decoders of finished SAEs have been fine-tuned since 2024, for a different fault. Most of the theory in this repo is also known mathematics that we checked by machine in a special case.
 

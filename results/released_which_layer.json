@@ -1,0 +1,16 @@
+{
+ "blocks": 160,
+ "tokens": 20320,
+ "unexplained_percent": {
+  "MLP output, layer 0": 117.2,
+  "residual after layer 0": 102.5,
+  "MLP output, layer 1": 138.3,
+  "residual after layer 1": 78.4,
+  "MLP output, layer 2": 18.0,
+  "residual after layer 2": 19.9,
+  "MLP output, layer 3": 87.3,
+  "residual after layer 3": 5.1,
+  "MLP output, layer 4": 91.5,
+  "residual after layer 4": 58.3
+ }
+}
