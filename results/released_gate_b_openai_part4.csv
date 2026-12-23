@@ -1,0 +1,36 @@
+item,side1,side2,coherent1,coherent2,different,related
+106,Fragments of predominantly proper names,nothing clear,yes,no,no,no
+107,Than introducing comparative reference points,Than following more in comparisons,yes,yes,no,yes
+108,Mostly line breaks introducing programming answers,Mostly delimiters preceding chained method calls,yes,yes,yes,no
+109,Line breaks separating data or code entries,Line breaks separating data or code entries,yes,yes,no,yes
+110,Given names predominantly of sports figures,Initial letters of predominantly athletes' surnames,yes,yes,yes,yes
+111,Mixed programming syntax tokens,Whitespace preceding Ruby-style code statements,no,yes,no,no
+112,Dollar signs opening inline mathematical expressions,Mostly dollar signs opening inline mathematical expressions,yes,yes,no,yes
+113,Array indexing using variable indices,Array indexing using constant zero,yes,yes,yes,yes
+114,Ending fragments of personal or character names,Mixed fragments of names and references,yes,no,no,yes
+115,Line breaks mostly following executable statements,Line breaks following closing tags or braces,yes,yes,yes,yes
+116,Names of animals,Predominantly names or components of animal names,yes,yes,no,yes
+117,Verbs expressing potential actions or capabilities,Cause introducing potential consequences,yes,yes,yes,yes
+118,Mostly slash separators within paths,Mostly slash separators within paths,yes,yes,no,yes
+119,Sports scoring and gameplay terminology,Mostly prepositions connecting sporting actions,yes,no,no,no
+120,Plural nouns denoting objects or entities,Patients undergoing medical treatment or assessment,yes,yes,yes,no
+121,Hyphens serving mixed punctuation and programming functions,Hyphens serving mixed punctuation and programming functions,no,no,no,yes
+122,Calendar month names mostly following day numbers,Calendar month names preceding day numbers,yes,yes,no,yes
+123,Clinical and scientific research study designs,Mostly clinical research methods and study designs,yes,yes,no,yes
+124,Conjunction joining names or other expressions,Conjunction joining people as grammatical subjects,yes,yes,no,yes
+125,Algebraic variables following signs or equality operators,Algebraic variables following multiplication operators,yes,yes,no,yes
+126,Citation opening markers following punctuation,Escaped bracketed citation opening markers,yes,yes,no,yes
+127,Mostly like expressing resemblance or examples,Including introducing members of a larger group,yes,yes,yes,yes
+128,Ampersands with mixed linguistic and programming functions,Ampersands with mixed linguistic and programming functions,no,no,no,yes
+129,Line breaks mostly preceding heading underlines,Line breaks following heading underlines,yes,yes,yes,yes
+130,Into expressing movement or transformation,Into expressing movement or incorporation,yes,yes,no,yes
+131,Variable or function names following Let,Variable or function names following Let,yes,yes,no,yes
+132,Definite articles following forms of have,Definite articles following verbs of acquisition,yes,yes,no,yes
+133,Opening parentheses introducing supplementary details,Opening parentheses introducing abbreviations,yes,yes,yes,yes
+134,Digit three in varied numerical contexts,Digit three in varied numerical contexts,yes,yes,no,yes
+135,With introducing associated characteristics or features,With introducing associated characteristics or features,yes,yes,no,yes
+136,Prepositions introducing subjects of information or inquiry,On expressing topics or other relationships,yes,no,no,yes
+137,Breaks separating list entries or document sections,Breaks following headings or labels,yes,yes,no,yes
+138,Mostly numerical factors in mathematical expressions,Backslashes introducing LaTeX commands,yes,yes,yes,yes
+139,Negation following is in programming errors,Contracted negation following do or does,yes,yes,no,yes
+140,Line breaks predominantly within source code comments,Line breaks within source code and comments,yes,yes,no,yes
