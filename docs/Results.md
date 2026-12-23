@@ -135,7 +135,7 @@ Protocol, code and item list were frozen in `7abde16`. Run once on December 22, 
 | 1,200 to 3,499 | 5 of 14 | 1 of 14 |
 | 3,500 or more | 7 of 11 | 3 of 11 |
 
-Planted pairs had several thousand tokens per latent, far more than most of these flags. So the 44 of 48 on planted pairs says nothing yet about the model's own, rarer features. Whether more text would make more of them stable is open. The [frozen protocol](More-text-protocol.md) for that test is written and has not been run yet.
+Planted pairs had several thousand tokens per latent, far more than most of these flags. So the 44 of 48 on planted pairs says nothing yet about the model's own, rarer features. Whether more text would make more of them stable is open. That was tested next; see the last section.
 
 Files: `results/gate_a_validity.json`, `results/gate_a.json`. Reproduce with `python experiments/gate_items.py`, then `python experiments/gate_a.py` (needs `gcc`).
 
@@ -146,3 +146,39 @@ Gate A's validity check used planted pairs with thousands of tokens each, so it 
 Where there was enough text (1,200 tokens or more), 12 of 25 flags replicated against 21 of 25 planted pairs, so some flags are probably wrong as well.
 
 Files: `results/power_check.json`, from `python experiments/power_check.py`.
+
+## The same 74 flags on five times more text (failed; last test)
+
+Protocol and code were frozen in `5f3adb7` and the item list in `afaaea3`, before any split. Run once on December 22, 2026, on 5,196 unused documents (3,302,000 tokens).
+
+**Validity checks: passed, narrowly.** With planted pairs cut to the flags' token counts, 61 of 74 passed (60 needed). Of 100 single features, 4 passed (at most 10 allowed).
+
+| | Flags | Controls | Needed | Result |
+| --- | ---: | ---: | --- | --- |
+| Replicate across document halves | 41 of 74 (55%) | 22 of 74 (30%) | 45 of 74 | **fail** |
+| Replicate and pass the two-group test | 41 of 74 (55%) | 20 of 74 (27%) | 45 of 74 | **fail** |
+| Gap over controls, replication | 25.7 points | | 20 points | pass |
+| Gap over controls, both tests | 28.4 points | | 20 points | pass |
+
+Token groups, fixed before the run:
+
+| Tokens (smaller latent) | Flags | Controls | Planted pairs |
+| --- | ---: | ---: | ---: |
+| under 3,000 | 9 of 26 | 3 of 26 | 16 of 26 |
+| 3,000 to 5,999 | 14 of 22 | 6 of 22 | 20 of 22 |
+| 6,000 to 17,499 | 8 of 15 | 3 of 15 | 15 of 15 |
+| 17,500 or more | 10 of 11 | 8 of 11 | 10 of 11 |
+
+Counts are items that pass both tests.
+
+- **Before and after:** 23 of the 26 flags that replicated in Gate A did so again, and 18 of the other 48 now do.
+- **Match to the first report:** 40 of 74 flags have directions within 15 degrees of the ones first reported.
+- **Flag type:** 31 of 57 single-latent flags and 10 of 17 linked flags passed.
+
+**Decision, as fixed beforehand.** The claim that the blind scan works on a model's own features is dropped for this SAE, and work on that question is parked. These 74 flags will not be tested again.
+
+**What the numbers support.** The protocol's prepared wording for this outcome says that most flags are not real splits. That is stronger than the result: 41 of 74 did replicate. What holds is that the flags carry some signal, but too few are reliable, and more than a quarter of the latents the scan rejected pass the same tests. With 17,500 tokens or more, controls pass almost as often as flags, so there the test hardly separates them.
+
+**Cost:** 11 minutes to collect the text, 4 for the item list, 90 for the run, on 2 CPU cores. Peak RAM 5.2 GB, above the 4.1 GB measured in the sample.
+
+Files: `results/more_text_validity.json`, `results/more_text.json`, `results/more_text_items.json`, from `experiments/more_text.py`.

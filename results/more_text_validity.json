@@ -1,0 +1,3298 @@
+{
+ "power": 74,
+ "power_replicate": 61,
+ "power_both": 61,
+ "singles": 100,
+ "singles_replicate": 4,
+ "singles_both": 4,
+ "power_groups": [
+  {
+   "tokens": [
+    0,
+    3000
+   ],
+   "items": 26,
+   "replicate": 16,
+   "both": 16,
+   "few_tokens": 0
+  },
+  {
+   "tokens": [
+    3000,
+    6000
+   ],
+   "items": 22,
+   "replicate": 20,
+   "both": 20,
+   "few_tokens": 0
+  },
+  {
+   "tokens": [
+    6000,
+    17500
+   ],
+   "items": 15,
+   "replicate": 15,
+   "both": 15,
+   "few_tokens": 0
+  },
+  {
+   "tokens": [
+    17500,
+    1000000000
+   ],
+   "items": 11,
+   "replicate": 10,
+   "both": 10,
+   "few_tokens": 0
+  }
+ ],
+ "valid": true,
+ "seconds": 2758,
+ "peak_gb": 4.3,
+ "rows": [
+  {
+   "what": "matched",
+   "latents": [
+    2249
+   ],
+   "tokens": 1409,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 17.76146781754126,
+   "cos": [
+    0.7748411297798157,
+    0.8461490869522095
+   ],
+   "both": false,
+   "kind": "power",
+   "i": 0,
+   "seconds": 0.8
+  },
+  {
+   "what": "matched",
+   "latents": [
+    367,
+    1028
+   ],
+   "tokens": 16311,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 4.49440077860442,
+   "cos": [
+    0.504544734954834,
+    0.5192627906799316
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 1,
+   "seconds": 134.2
+  },
+  {
+   "what": "matched",
+   "latents": [
+    2289
+   ],
+   "tokens": 6880,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 7.072739836858708,
+   "cos": [
+    0.5021432638168335,
+    0.4922337532043457
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 2,
+   "seconds": 32.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    3747
+   ],
+   "tokens": 3602,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 9.10074961604077,
+   "cos": [
+    0.8882792592048645,
+    0.888602614402771
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 3,
+   "seconds": 20.5
+  },
+  {
+   "what": "matched",
+   "latents": [
+    4045,
+    1158
+   ],
+   "tokens": 74814,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 3.118096758963467,
+   "cos": [
+    0.702924907207489,
+    0.6921007633209229
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 4,
+   "seconds": 494.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    2445,
+    2945
+   ],
+   "tokens": 6863,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 6.699048974382192,
+   "cos": [
+    0.4651810824871063,
+    0.4641369581222534
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 5,
+   "seconds": 62.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    2327,
+    768
+   ],
+   "tokens": 2826,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 25.841497146852618,
+   "cos": [
+    0.9676671028137207,
+    0.705941915512085
+   ],
+   "both": false,
+   "kind": "power",
+   "i": 6,
+   "seconds": 1.2
+  },
+  {
+   "what": "matched",
+   "latents": [
+    2605
+   ],
+   "tokens": 2781,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 11.362346089518477,
+   "cos": [
+    0.48826175928115845,
+    0.497214674949646
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 7,
+   "seconds": 17.9
+  },
+  {
+   "what": "matched",
+   "latents": [
+    2168,
+    2683
+   ],
+   "tokens": 6212,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 7.755852617942337,
+   "cos": [
+    0.4938589930534363,
+    0.4971735179424286
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 8,
+   "seconds": 57.1
+  },
+  {
+   "what": "matched",
+   "latents": [
+    2301
+   ],
+   "tokens": 13192,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 5.087117731852149,
+   "cos": [
+    0.45998287200927734,
+    0.4528157114982605
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 9,
+   "seconds": 53.4
+  },
+  {
+   "what": "matched",
+   "latents": [
+    2190
+   ],
+   "tokens": 4451,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 10.334052832830563,
+   "cos": [
+    0.8742325901985168,
+    0.8666796684265137
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 10,
+   "seconds": 22.9
+  },
+  {
+   "what": "matched",
+   "latents": [
+    2904
+   ],
+   "tokens": 2951,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 10.94670273919368,
+   "cos": [
+    0.7825477123260498,
+    0.7899625897407532
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 11,
+   "seconds": 19.2
+  },
+  {
+   "what": "matched",
+   "latents": [
+    682
+   ],
+   "tokens": 2216,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 12.69813204294153,
+   "cos": [
+    0.8735895156860352,
+    0.8883697986602783
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 12,
+   "seconds": 16.2
+  },
+  {
+   "what": "matched",
+   "latents": [
+    372,
+    565
+   ],
+   "tokens": 2233,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 12.375257709669452,
+   "cos": [
+    0.7680035829544067,
+    0.779096245765686
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 13,
+   "seconds": 32.4
+  },
+  {
+   "what": "matched",
+   "latents": [
+    2856,
+    555
+   ],
+   "tokens": 3083,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 12.750631097624744,
+   "cos": [
+    0.7122679948806763,
+    0.7130650877952576
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 14,
+   "seconds": 40.9
+  },
+  {
+   "what": "matched",
+   "latents": [
+    946,
+    1906
+   ],
+   "tokens": 2039,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 13.475975400191556,
+   "cos": [
+    0.6851450204849243,
+    0.7177416682243347
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 15,
+   "seconds": 35.9
+  },
+  {
+   "what": "matched",
+   "latents": [
+    2147,
+    2735
+   ],
+   "tokens": 27252,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 3.9428778600443914,
+   "cos": [
+    0.46530401706695557,
+    0.4723120331764221
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 16,
+   "seconds": 241.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    4008
+   ],
+   "tokens": 4093,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 10.160066185652473,
+   "cos": [
+    0.4503714144229889,
+    0.43986988067626953
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 17,
+   "seconds": 24.7
+  },
+  {
+   "what": "matched",
+   "latents": [
+    1654,
+    3886
+   ],
+   "tokens": 18178,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 4.857727390041247,
+   "cos": [
+    0.786683201789856,
+    0.7918685674667358
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 18,
+   "seconds": 164.9
+  },
+  {
+   "what": "matched",
+   "latents": [
+    1895,
+    3344
+   ],
+   "tokens": 25541,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 3.9950789658187436,
+   "cos": [
+    0.7907422184944153,
+    0.7902411818504333
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 19,
+   "seconds": 225.4
+  },
+  {
+   "what": "matched",
+   "latents": [
+    1009,
+    1975
+   ],
+   "tokens": 4943,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 8.101666173423796,
+   "cos": [
+    0.4444369673728943,
+    0.4551983177661896
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 20,
+   "seconds": 58.7
+  },
+  {
+   "what": "matched",
+   "latents": [
+    4084
+   ],
+   "tokens": 2495,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 12.168715646904667,
+   "cos": [
+    0.8746464252471924,
+    0.846271276473999
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 21,
+   "seconds": 19.3
+  },
+  {
+   "what": "matched",
+   "latents": [
+    3171
+   ],
+   "tokens": 3903,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 9.273155322116468,
+   "cos": [
+    0.44834309816360474,
+    0.4644870162010193
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 22,
+   "seconds": 23.7
+  },
+  {
+   "what": "matched",
+   "latents": [
+    1628,
+    3565
+   ],
+   "tokens": 2063,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 16.522552244952173,
+   "cos": [
+    0.6949951648712158,
+    0.6027381420135498
+   ],
+   "both": false,
+   "kind": "power",
+   "i": 23,
+   "seconds": 1.5
+  },
+  {
+   "what": "matched",
+   "latents": [
+    3912,
+    1458
+   ],
+   "tokens": 8749,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 12.243565871674967,
+   "cos": [
+    0.8095631003379822,
+    0.7885075807571411
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 24,
+   "seconds": 78.2
+  },
+  {
+   "what": "matched",
+   "latents": [
+    3359
+   ],
+   "tokens": 9192,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 6.1623024735266645,
+   "cos": [
+    0.7929025888442993,
+    0.7919715642929077
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 25,
+   "seconds": 40.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    1778,
+    1962
+   ],
+   "tokens": 24093,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 4.2712261523393344,
+   "cos": [
+    0.9484677314758301,
+    0.9446881413459778
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 26,
+   "seconds": 201.8
+  },
+  {
+   "what": "matched",
+   "latents": [
+    2953,
+    618
+   ],
+   "tokens": 1575,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 18.243285334368355,
+   "cos": [
+    0.5598579049110413,
+    0.6784613132476807
+   ],
+   "both": false,
+   "kind": "power",
+   "i": 27,
+   "seconds": 1.2
+  },
+  {
+   "what": "matched",
+   "latents": [
+    1585,
+    2229
+   ],
+   "tokens": 4822,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 6.406401014789456,
+   "cos": [
+    0.4856529235839844,
+    0.5091172456741333
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 28,
+   "seconds": 50.4
+  },
+  {
+   "what": "matched",
+   "latents": [
+    3211,
+    166
+   ],
+   "tokens": 4861,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 5.999498646555828,
+   "cos": [
+    0.515346109867096,
+    0.5126081705093384
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 29,
+   "seconds": 52.2
+  },
+  {
+   "what": "matched",
+   "latents": [
+    962,
+    1039
+   ],
+   "tokens": 1376,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 17.90917398577587,
+   "cos": [
+    0.6616231799125671,
+    0.736086905002594
+   ],
+   "both": false,
+   "kind": "power",
+   "i": 30,
+   "seconds": 1.2
+  },
+  {
+   "what": "matched",
+   "latents": [
+    2871
+   ],
+   "tokens": 2753,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 13.383943198716013,
+   "cos": [
+    0.8981517553329468,
+    0.820958137512207
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 31,
+   "seconds": 17.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    307,
+    3719
+   ],
+   "tokens": 529,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 29.58682100451854,
+   "cos": [
+    0.8585713505744934,
+    0.96173095703125
+   ],
+   "both": false,
+   "kind": "power",
+   "i": 32,
+   "seconds": 1.2
+  },
+  {
+   "what": "matched",
+   "latents": [
+    2221,
+    3457
+   ],
+   "tokens": 3797,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 22.532100266775295,
+   "cos": [
+    0.9963244199752808,
+    0.9289312362670898
+   ],
+   "both": false,
+   "kind": "power",
+   "i": 33,
+   "seconds": 1.2
+  },
+  {
+   "what": "matched",
+   "latents": [
+    3786,
+    2142
+   ],
+   "tokens": 4947,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 7.557176558658167,
+   "cos": [
+    0.7879304885864258,
+    0.7903261184692383
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 34,
+   "seconds": 55.3
+  },
+  {
+   "what": "matched",
+   "latents": [
+    3450,
+    1198
+   ],
+   "tokens": 2626,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 8.263770603316448,
+   "cos": [
+    0.501376748085022,
+    0.5076844692230225
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 35,
+   "seconds": 36.5
+  },
+  {
+   "what": "matched",
+   "latents": [
+    174,
+    2364
+   ],
+   "tokens": 4441,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 12.064915105055043,
+   "cos": [
+    0.7034485936164856,
+    0.722575306892395
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 36,
+   "seconds": 47.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    3275,
+    3264
+   ],
+   "tokens": 2116,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 10.445287538713004,
+   "cos": [
+    0.5211365818977356,
+    0.49478763341903687
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 37,
+   "seconds": 32.4
+  },
+  {
+   "what": "matched",
+   "latents": [
+    262
+   ],
+   "tokens": 3128,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 11.59023954102479,
+   "cos": [
+    0.8606206178665161,
+    0.8777565956115723
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 38,
+   "seconds": 20.1
+  },
+  {
+   "what": "matched",
+   "latents": [
+    2801
+   ],
+   "tokens": 6665,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 7.264093748735559,
+   "cos": [
+    0.7912315726280212,
+    0.7858821153640747
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 39,
+   "seconds": 31.5
+  },
+  {
+   "what": "matched",
+   "latents": [
+    1502,
+    3926
+   ],
+   "tokens": 56238,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 2.6418988392297873,
+   "cos": [
+    0.743259608745575,
+    0.7439298629760742
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 40,
+   "seconds": 471.9
+  },
+  {
+   "what": "matched",
+   "latents": [
+    934,
+    3075
+   ],
+   "tokens": 2464,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 15.803989508588122,
+   "cos": [
+    0.8351271152496338,
+    0.7439085245132446
+   ],
+   "both": false,
+   "kind": "power",
+   "i": 41,
+   "seconds": 1.2
+  },
+  {
+   "what": "matched",
+   "latents": [
+    932,
+    1482
+   ],
+   "tokens": 864,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 19.283951351213272,
+   "cos": [
+    0.34425145387649536,
+    0.41245314478874207
+   ],
+   "both": false,
+   "kind": "power",
+   "i": 42,
+   "seconds": 1.1
+  },
+  {
+   "what": "matched",
+   "latents": [
+    3400
+   ],
+   "tokens": 3081,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 9.674143547746105,
+   "cos": [
+    0.4822295904159546,
+    0.4942290782928467
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 43,
+   "seconds": 19.5
+  },
+  {
+   "what": "matched",
+   "latents": [
+    2249
+   ],
+   "tokens": 1937,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 12.471044852038206,
+   "cos": [
+    0.8874027729034424,
+    0.854434609413147
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 44,
+   "seconds": 15.9
+  },
+  {
+   "what": "matched",
+   "latents": [
+    367,
+    1028
+   ],
+   "tokens": 5049,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 6.362668419262177,
+   "cos": [
+    0.4996904730796814,
+    0.5201222896575928
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 45,
+   "seconds": 50.7
+  },
+  {
+   "what": "matched",
+   "latents": [
+    2289
+   ],
+   "tokens": 16275,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 4.954521807748132,
+   "cos": [
+    0.5005349516868591,
+    0.4994833767414093
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 46,
+   "seconds": 66.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    3747
+   ],
+   "tokens": 4103,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 9.067048718438794,
+   "cos": [
+    0.8794500827789307,
+    0.8790054321289062
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 47,
+   "seconds": 22.4
+  },
+  {
+   "what": "matched",
+   "latents": [
+    4045,
+    1158
+   ],
+   "tokens": 18838,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 4.835901053539319,
+   "cos": [
+    0.7097687721252441,
+    0.7014564275741577
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 48,
+   "seconds": 148.5
+  },
+  {
+   "what": "matched",
+   "latents": [
+    2445,
+    2945
+   ],
+   "tokens": 28733,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 3.8731780389486192,
+   "cos": [
+    0.46511074900627136,
+    0.46622234582901
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 49,
+   "seconds": 245.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    2327,
+    768
+   ],
+   "tokens": 2456,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 11.603252836438417,
+   "cos": [
+    0.9669139385223389,
+    0.9890667200088501
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 50,
+   "seconds": 36.3
+  },
+  {
+   "what": "matched",
+   "latents": [
+    2605
+   ],
+   "tokens": 5508,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 8.672807312461249,
+   "cos": [
+    0.4955959618091583,
+    0.5028421878814697
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 51,
+   "seconds": 28.8
+  },
+  {
+   "what": "matched",
+   "latents": [
+    2168,
+    2683
+   ],
+   "tokens": 5634,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 7.342538672131819,
+   "cos": [
+    0.49897950887680054,
+    0.49121707677841187
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 52,
+   "seconds": 54.4
+  },
+  {
+   "what": "matched",
+   "latents": [
+    2301
+   ],
+   "tokens": 33194,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 3.547292545297172,
+   "cos": [
+    0.4618798792362213,
+    0.4703558087348938
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 53,
+   "seconds": 133.8
+  },
+  {
+   "what": "matched",
+   "latents": [
+    2190
+   ],
+   "tokens": 3113,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 10.701878421180963,
+   "cos": [
+    0.8667652606964111,
+    0.8828589916229248
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 54,
+   "seconds": 19.0
+  },
+  {
+   "what": "matched",
+   "latents": [
+    2904
+   ],
+   "tokens": 12712,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 4.9902583690256055,
+   "cos": [
+    0.7924686670303345,
+    0.791269063949585
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 55,
+   "seconds": 50.7
+  },
+  {
+   "what": "matched",
+   "latents": [
+    682
+   ],
+   "tokens": 3352,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 11.1632377835369,
+   "cos": [
+    0.8857525587081909,
+    0.8697996139526367
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 56,
+   "seconds": 20.3
+  },
+  {
+   "what": "matched",
+   "latents": [
+    372,
+    565
+   ],
+   "tokens": 8897,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 5.788584899687956,
+   "cos": [
+    0.7863286733627319,
+    0.7949222326278687
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 57,
+   "seconds": 80.3
+  },
+  {
+   "what": "matched",
+   "latents": [
+    2856,
+    555
+   ],
+   "tokens": 995,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 28.10622012516841,
+   "cos": [
+    0.606745183467865,
+    0.5907299518585205
+   ],
+   "both": false,
+   "kind": "power",
+   "i": 58,
+   "seconds": 1.1
+  },
+  {
+   "what": "matched",
+   "latents": [
+    946,
+    1906
+   ],
+   "tokens": 1692,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 15.682920183095339,
+   "cos": [
+    0.6974941492080688,
+    0.686030924320221
+   ],
+   "both": false,
+   "kind": "power",
+   "i": 59,
+   "seconds": 1.2
+  },
+  {
+   "what": "matched",
+   "latents": [
+    2147,
+    2735
+   ],
+   "tokens": 2466,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 12.394731179426927,
+   "cos": [
+    0.45091870427131653,
+    0.4412449896335602
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 60,
+   "seconds": 36.8
+  },
+  {
+   "what": "matched",
+   "latents": [
+    4008
+   ],
+   "tokens": 2155,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 11.775402547388108,
+   "cos": [
+    0.4472913146018982,
+    0.43662095069885254
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 61,
+   "seconds": 16.8
+  },
+  {
+   "what": "matched",
+   "latents": [
+    1654,
+    3886
+   ],
+   "tokens": 2541,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 13.061600361869472,
+   "cos": [
+    0.7585838437080383,
+    0.780631422996521
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 62,
+   "seconds": 34.4
+  },
+  {
+   "what": "matched",
+   "latents": [
+    1895,
+    3344
+   ],
+   "tokens": 2119,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 12.220241829280207,
+   "cos": [
+    0.7592312097549438,
+    0.7711561322212219
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 63,
+   "seconds": 30.9
+  },
+  {
+   "what": "matched",
+   "latents": [
+    1009,
+    1975
+   ],
+   "tokens": 2604,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 11.49867123469405,
+   "cos": [
+    0.46890780329704285,
+    0.4503805935382843
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 64,
+   "seconds": 34.8
+  },
+  {
+   "what": "matched",
+   "latents": [
+    4084
+   ],
+   "tokens": 7665,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 6.800109891478533,
+   "cos": [
+    0.8903598189353943,
+    0.8854596018791199
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 65,
+   "seconds": 34.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    3171
+   ],
+   "tokens": 19465,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 5.1858379615900345,
+   "cos": [
+    0.44117456674575806,
+    0.45587295293807983
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 66,
+   "seconds": 76.1
+  },
+  {
+   "what": "matched",
+   "latents": [
+    1628,
+    3565
+   ],
+   "tokens": 5196,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 11.530167883518196,
+   "cos": [
+    0.7391990423202515,
+    0.7174006104469299
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 67,
+   "seconds": 50.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    3912,
+    1458
+   ],
+   "tokens": 4897,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 16.59308719959015,
+   "cos": [
+    0.9531211853027344,
+    1.0000001192092896
+   ],
+   "both": false,
+   "kind": "power",
+   "i": 68,
+   "seconds": 1.2
+  },
+  {
+   "what": "matched",
+   "latents": [
+    3359
+   ],
+   "tokens": 4082,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 8.843756949165583,
+   "cos": [
+    0.7878318428993225,
+    0.7900309562683105
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 69,
+   "seconds": 21.4
+  },
+  {
+   "what": "matched",
+   "latents": [
+    1778,
+    1962
+   ],
+   "tokens": 8529,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 8.45723652542742,
+   "cos": [
+    0.9484166502952576,
+    0.9161582589149475
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 70,
+   "seconds": 72.3
+  },
+  {
+   "what": "matched",
+   "latents": [
+    2953,
+    618
+   ],
+   "tokens": 18887,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 21.975261053382404,
+   "cos": [
+    0.5973422527313232,
+    0.7080512046813965
+   ],
+   "both": false,
+   "kind": "power",
+   "i": 71,
+   "seconds": 1.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    1585,
+    2229
+   ],
+   "tokens": 11717,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 4.289391545642595,
+   "cos": [
+    0.5504835247993469,
+    0.534105122089386
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 72,
+   "seconds": 105.0
+  },
+  {
+   "what": "matched",
+   "latents": [
+    3211,
+    166
+   ],
+   "tokens": 9165,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 4.295460034244177,
+   "cos": [
+    0.5029109716415405,
+    0.5041159987449646
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "power",
+   "i": 73,
+   "seconds": 79.0
+  },
+  {
+   "what": "matched",
+   "latents": [
+    94
+   ],
+   "tokens": 9192,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 43.28322490854358,
+   "cos": [
+    0.18608853220939636,
+    0.1506645679473877
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 0,
+   "seconds": 0.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    142
+   ],
+   "tokens": 1575,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 48.970870546702315,
+   "cos": [
+    0.227558895945549,
+    0.23874220252037048
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 1,
+   "seconds": 0.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    196
+   ],
+   "tokens": 9192,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 19.52324023035738,
+   "cos": [
+    0.151932030916214,
+    0.15380825102329254
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 2,
+   "seconds": 0.7
+  },
+  {
+   "what": "matched",
+   "latents": [
+    199
+   ],
+   "tokens": 18838,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 76.27440069333481,
+   "cos": [
+    0.771831750869751,
+    0.19389155507087708
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 3,
+   "seconds": 0.8
+  },
+  {
+   "what": "matched",
+   "latents": [
+    244
+   ],
+   "tokens": 2466,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 80.8219910132384,
+   "cos": [
+    0.16038735210895538,
+    0.18707460165023804
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 4,
+   "seconds": 0.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    294
+   ],
+   "tokens": 5508,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 68.17308601334202,
+   "cos": [
+    0.12254498898983002,
+    0.116166852414608
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 5,
+   "seconds": 0.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    394
+   ],
+   "tokens": 5508,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 59.61082760800502,
+   "cos": [
+    0.3325158953666687,
+    0.19651100039482117
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 6,
+   "seconds": 0.7
+  },
+  {
+   "what": "matched",
+   "latents": [
+    401
+   ],
+   "tokens": 2951,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 75.43651583445128,
+   "cos": [
+    0.22446870803833008,
+    0.36172980070114136
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 7,
+   "seconds": 0.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    406
+   ],
+   "tokens": 2951,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 70.60436666935271,
+   "cos": [
+    0.8058031797409058,
+    0.07895262539386749
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 8,
+   "seconds": 0.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    421
+   ],
+   "tokens": 6863,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 29.722852252910574,
+   "cos": [
+    0.16766217350959778,
+    0.13605588674545288
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 9,
+   "seconds": 0.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    431
+   ],
+   "tokens": 864,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 83.927978426867,
+   "cos": [
+    0.10912735015153885,
+    0.11517371237277985
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 10,
+   "seconds": 0.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    470
+   ],
+   "tokens": 25541,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 81.84767153147259,
+   "cos": [
+    0.18511971831321716,
+    0.10704931616783142
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 11,
+   "seconds": 0.9
+  },
+  {
+   "what": "matched",
+   "latents": [
+    487
+   ],
+   "tokens": 4093,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 41.115950414284576,
+   "cos": [
+    0.21234646439552307,
+    0.1903592348098755
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 12,
+   "seconds": 0.9
+  },
+  {
+   "what": "matched",
+   "latents": [
+    488
+   ],
+   "tokens": 18178,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 14.287249764758181,
+   "cos": [
+    0.053387776017189026,
+    0.039009883999824524
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "singles",
+   "i": 13,
+   "seconds": 72.4
+  },
+  {
+   "what": "matched",
+   "latents": [
+    553
+   ],
+   "tokens": 2063,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 44.212999796171175,
+   "cos": [
+    0.08898243308067322,
+    0.11220450699329376
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 14,
+   "seconds": 0.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    563
+   ],
+   "tokens": 2495,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 80.35164569498183,
+   "cos": [
+    0.23229332268238068,
+    0.16428013145923615
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 15,
+   "seconds": 0.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    569
+   ],
+   "tokens": 2233,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 65.1512576670432,
+   "cos": [
+    0.1255795657634735,
+    0.1463363766670227
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 16,
+   "seconds": 0.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    580
+   ],
+   "tokens": 2464,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 70.34055818177268,
+   "cos": [
+    0.2199362814426422,
+    0.7402371168136597
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 17,
+   "seconds": 0.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    583
+   ],
+   "tokens": 4082,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 40.33294334755951,
+   "cos": [
+    0.26812446117401123,
+    0.32774245738983154
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 18,
+   "seconds": 0.7
+  },
+  {
+   "what": "matched",
+   "latents": [
+    586
+   ],
+   "tokens": 1692,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 83.01645436089271,
+   "cos": [
+    0.7240714430809021,
+    0.1716390997171402
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 19,
+   "seconds": 0.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    601
+   ],
+   "tokens": 13192,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 22.15431833956998,
+   "cos": [
+    0.16437466442584991,
+    0.14016848802566528
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 20,
+   "seconds": 0.8
+  },
+  {
+   "what": "matched",
+   "latents": [
+    614
+   ],
+   "tokens": 27252,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 30.466289234175903,
+   "cos": [
+    0.15688727796077728,
+    0.13933144509792328
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 21,
+   "seconds": 0.9
+  },
+  {
+   "what": "matched",
+   "latents": [
+    762
+   ],
+   "tokens": 9165,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 84.28548525486188,
+   "cos": [
+    0.054944057017564774,
+    0.24006448686122894
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 22,
+   "seconds": 0.7
+  },
+  {
+   "what": "matched",
+   "latents": [
+    819
+   ],
+   "tokens": 8529,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 72.09758064197001,
+   "cos": [
+    0.19882486760616302,
+    0.20362284779548645
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 23,
+   "seconds": 0.7
+  },
+  {
+   "what": "matched",
+   "latents": [
+    851
+   ],
+   "tokens": 2039,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 81.3421310530205,
+   "cos": [
+    0.13779647648334503,
+    0.08460545539855957
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 24,
+   "seconds": 0.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    858
+   ],
+   "tokens": 1376,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 78.42297453415108,
+   "cos": [
+    0.7649246454238892,
+    0.16658103466033936
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 25,
+   "seconds": 0.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    883
+   ],
+   "tokens": 3128,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 77.00124749856649,
+   "cos": [
+    0.07816094905138016,
+    0.1570848971605301
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 26,
+   "seconds": 0.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    888
+   ],
+   "tokens": 56238,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 61.1141239155276,
+   "cos": [
+    0.9999699592590332,
+    0.41013941168785095
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 27,
+   "seconds": 1.1
+  },
+  {
+   "what": "matched",
+   "latents": [
+    903
+   ],
+   "tokens": 4947,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 69.43752376676441,
+   "cos": [
+    0.2819017171859741,
+    0.7457336187362671
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 28,
+   "seconds": 0.7
+  },
+  {
+   "what": "matched",
+   "latents": [
+    914
+   ],
+   "tokens": 19465,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 54.65950179348114,
+   "cos": [
+    0.26360535621643066,
+    0.13342636823654175
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 29,
+   "seconds": 0.9
+  },
+  {
+   "what": "matched",
+   "latents": [
+    930
+   ],
+   "tokens": 4103,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 56.484468942041474,
+   "cos": [
+    0.12451175600290298,
+    0.18796730041503906
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 30,
+   "seconds": 0.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    942
+   ],
+   "tokens": 2826,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 63.74839268724613,
+   "cos": [
+    0.1999780833721161,
+    0.18291057646274567
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 31,
+   "seconds": 0.7
+  },
+  {
+   "what": "matched",
+   "latents": [
+    947
+   ],
+   "tokens": 3903,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 73.7114389942505,
+   "cos": [
+    0.24531599879264832,
+    0.27671515941619873
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 32,
+   "seconds": 0.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    982
+   ],
+   "tokens": 2216,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 24.939815118585102,
+   "cos": [
+    -0.010921915993094444,
+    0.03797558695077896
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 33,
+   "seconds": 0.7
+  },
+  {
+   "what": "matched",
+   "latents": [
+    999
+   ],
+   "tokens": 1376,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 78.98698030372573,
+   "cos": [
+    0.22714972496032715,
+    0.08316612243652344
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 34,
+   "seconds": 0.5
+  },
+  {
+   "what": "matched",
+   "latents": [
+    1022
+   ],
+   "tokens": 864,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 75.38682590747875,
+   "cos": [
+    0.18768210709095,
+    0.5649946928024292
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 35,
+   "seconds": 0.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    1043
+   ],
+   "tokens": 4897,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 76.43199463329215,
+   "cos": [
+    0.13664665818214417,
+    0.07506825029850006
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 36,
+   "seconds": 0.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    1051
+   ],
+   "tokens": 4943,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 74.35146383573179,
+   "cos": [
+    0.31193655729293823,
+    0.0646681934595108
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 37,
+   "seconds": 0.7
+  },
+  {
+   "what": "matched",
+   "latents": [
+    1061
+   ],
+   "tokens": 4861,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 50.426304564472396,
+   "cos": [
+    0.09939661622047424,
+    0.2028130292892456
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 38,
+   "seconds": 0.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    1302
+   ],
+   "tokens": 18887,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 14.544223068593002,
+   "cos": [
+    0.10881465673446655,
+    0.11435844004154205
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "singles",
+   "i": 39,
+   "seconds": 74.4
+  },
+  {
+   "what": "matched",
+   "latents": [
+    1331
+   ],
+   "tokens": 1692,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 72.01636401321593,
+   "cos": [
+    0.130243182182312,
+    0.6358329057693481
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 40,
+   "seconds": 0.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    1363
+   ],
+   "tokens": 4861,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 75.61429324152519,
+   "cos": [
+    0.13628658652305603,
+    0.14127424359321594
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 41,
+   "seconds": 0.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    1391
+   ],
+   "tokens": 2781,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 44.123138351983556,
+   "cos": [
+    0.7366507053375244,
+    0.6896863579750061
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 42,
+   "seconds": 0.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    1429
+   ],
+   "tokens": 18838,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 61.0040830940215,
+   "cos": [
+    0.140022873878479,
+    0.1144881546497345
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 43,
+   "seconds": 0.8
+  },
+  {
+   "what": "matched",
+   "latents": [
+    1481
+   ],
+   "tokens": 5196,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 12.281705535546827,
+   "cos": [
+    0.2226635068655014,
+    0.20944279432296753
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "singles",
+   "i": 44,
+   "seconds": 25.5
+  },
+  {
+   "what": "matched",
+   "latents": [
+    1550
+   ],
+   "tokens": 8749,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 18.35385189008404,
+   "cos": [
+    0.2086486518383026,
+    0.22789281606674194
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 45,
+   "seconds": 0.7
+  },
+  {
+   "what": "matched",
+   "latents": [
+    1595
+   ],
+   "tokens": 27252,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 77.57017338159976,
+   "cos": [
+    0.06638535857200623,
+    0.8910800814628601
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 46,
+   "seconds": 1.0
+  },
+  {
+   "what": "matched",
+   "latents": [
+    1733
+   ],
+   "tokens": 4441,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 76.97031826190377,
+   "cos": [
+    0.19923490285873413,
+    0.20758754014968872
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 47,
+   "seconds": 0.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    1831
+   ],
+   "tokens": 2216,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 25.58348483520675,
+   "cos": [
+    0.2005571573972702,
+    0.19258920848369598
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 48,
+   "seconds": 0.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    1877
+   ],
+   "tokens": 4451,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 65.89356248077844,
+   "cos": [
+    0.15791131556034088,
+    0.2275427281856537
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 49,
+   "seconds": 0.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    1896
+   ],
+   "tokens": 2541,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 78.24401296789145,
+   "cos": [
+    0.18364758789539337,
+    0.34636789560317993
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 50,
+   "seconds": 0.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    1922
+   ],
+   "tokens": 5634,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 46.17572910670485,
+   "cos": [
+    0.2046920657157898,
+    0.20470508933067322
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 51,
+   "seconds": 0.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    1963
+   ],
+   "tokens": 1937,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 77.5272451145957,
+   "cos": [
+    0.3147066533565521,
+    0.2230207324028015
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 52,
+   "seconds": 0.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    2015
+   ],
+   "tokens": 3797,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 78.3279574765395,
+   "cos": [
+    0.1374073326587677,
+    0.318234920501709
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 53,
+   "seconds": 0.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    2179
+   ],
+   "tokens": 16311,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 85.40657489043782,
+   "cos": [
+    0.0017142370343208313,
+    0.9995537996292114
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 54,
+   "seconds": 0.7
+  },
+  {
+   "what": "matched",
+   "latents": [
+    2203
+   ],
+   "tokens": 74814,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 80.32208527979215,
+   "cos": [
+    0.16346395015716553,
+    0.24383427202701569
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 55,
+   "seconds": 1.2
+  },
+  {
+   "what": "matched",
+   "latents": [
+    2231
+   ],
+   "tokens": 2155,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 39.1612745406824,
+   "cos": [
+    0.2950979471206665,
+    0.20640915632247925
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 56,
+   "seconds": 0.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    2239
+   ],
+   "tokens": 4897,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 39.005543842797465,
+   "cos": [
+    0.22881881892681122,
+    0.19514763355255127
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 57,
+   "seconds": 0.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    2318
+   ],
+   "tokens": 3352,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 67.53688810608794,
+   "cos": [
+    0.9097011089324951,
+    0.37109076976776123
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 58,
+   "seconds": 0.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    2405
+   ],
+   "tokens": 1575,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 46.27127970859376,
+   "cos": [
+    0.2397233545780182,
+    0.13489274680614471
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 59,
+   "seconds": 0.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    2414
+   ],
+   "tokens": 6665,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 73.70219534119587,
+   "cos": [
+    0.5829048156738281,
+    0.09393925964832306
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 60,
+   "seconds": 0.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    2444
+   ],
+   "tokens": 25541,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 79.48392978514023,
+   "cos": [
+    0.13954415917396545,
+    0.9892240762710571
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 61,
+   "seconds": 0.9
+  },
+  {
+   "what": "matched",
+   "latents": [
+    2471
+   ],
+   "tokens": 4103,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 78.19336743407415,
+   "cos": [
+    0.9785793423652649,
+    0.16893163323402405
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 62,
+   "seconds": 0.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    2534
+   ],
+   "tokens": 2541,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 82.85148945358864,
+   "cos": [
+    0.8263431787490845,
+    0.06646641343832016
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 63,
+   "seconds": 0.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    2563
+   ],
+   "tokens": 1409,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 78.80731663841036,
+   "cos": [
+    0.14226995408535004,
+    0.7442818880081177
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 64,
+   "seconds": 0.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    2568
+   ],
+   "tokens": 24093,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 45.43714240175109,
+   "cos": [
+    0.0715048611164093,
+    0.10492066293954849
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 65,
+   "seconds": 0.9
+  },
+  {
+   "what": "matched",
+   "latents": [
+    2621
+   ],
+   "tokens": 2826,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 54.55034729159933,
+   "cos": [
+    0.08925548195838928,
+    0.15747733414173126
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 66,
+   "seconds": 0.7
+  },
+  {
+   "what": "matched",
+   "latents": [
+    2678
+   ],
+   "tokens": 28733,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 58.13485783059107,
+   "cos": [
+    0.9999997019767761,
+    0.482067346572876
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 67,
+   "seconds": 0.9
+  },
+  {
+   "what": "matched",
+   "latents": [
+    2736
+   ],
+   "tokens": 2626,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 61.07384484627731,
+   "cos": [
+    0.9330472350120544,
+    0.39222288131713867
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 68,
+   "seconds": 0.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    2807
+   ],
+   "tokens": 11717,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 60.09857581322694,
+   "cos": [
+    0.1288754642009735,
+    0.10582862794399261
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 69,
+   "seconds": 0.8
+  },
+  {
+   "what": "matched",
+   "latents": [
+    2809
+   ],
+   "tokens": 6880,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 26.1623937164645,
+   "cos": [
+    0.09905558824539185,
+    0.09127868711948395
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 70,
+   "seconds": 0.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    2915
+   ],
+   "tokens": 19465,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 39.55934534914482,
+   "cos": [
+    0.07057428359985352,
+    0.08546391874551773
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 71,
+   "seconds": 0.9
+  },
+  {
+   "what": "matched",
+   "latents": [
+    2942
+   ],
+   "tokens": 11717,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 78.79124037609853,
+   "cos": [
+    0.14513209462165833,
+    0.26385611295700073
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 72,
+   "seconds": 0.7
+  },
+  {
+   "what": "matched",
+   "latents": [
+    2954
+   ],
+   "tokens": 4082,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 52.27113286632846,
+   "cos": [
+    0.5551295280456543,
+    0.9642510414123535
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 73,
+   "seconds": 0.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    2980
+   ],
+   "tokens": 3113,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 69.62885301472606,
+   "cos": [
+    0.3431742489337921,
+    0.5519669055938721
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 74,
+   "seconds": 0.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    2996
+   ],
+   "tokens": 2604,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 82.32140334672356,
+   "cos": [
+    0.06068123131990433,
+    0.12165223807096481
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 75,
+   "seconds": 0.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    3036
+   ],
+   "tokens": 5634,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 69.24431840418407,
+   "cos": [
+    0.7877689599990845,
+    0.06505165994167328
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 76,
+   "seconds": 0.7
+  },
+  {
+   "what": "matched",
+   "latents": [
+    3052
+   ],
+   "tokens": 2116,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 74.35958881932979,
+   "cos": [
+    0.14834743738174438,
+    0.09592127799987793
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 77,
+   "seconds": 0.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    3059
+   ],
+   "tokens": 33194,
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 8.657756234142948,
+   "cos": [
+    0.07893190532922745,
+    0.07513689994812012
+   ],
+   "two_groups": true,
+   "both": true,
+   "kind": "singles",
+   "i": 78,
+   "seconds": 124.3
+  },
+  {
+   "what": "matched",
+   "latents": [
+    3165
+   ],
+   "tokens": 9165,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 48.70282989635721,
+   "cos": [
+    0.7547636032104492,
+    0.49728837609291077
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 79,
+   "seconds": 0.7
+  },
+  {
+   "what": "matched",
+   "latents": [
+    3204
+   ],
+   "tokens": 2456,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 49.32129334591826,
+   "cos": [
+    0.10374873131513596,
+    0.7193103432655334
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 80,
+   "seconds": 0.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    3240
+   ],
+   "tokens": 13192,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 45.15780112009696,
+   "cos": [
+    0.5098997354507446,
+    0.5770366191864014
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 81,
+   "seconds": 0.7
+  },
+  {
+   "what": "matched",
+   "latents": [
+    3303
+   ],
+   "tokens": 4822,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 68.15523524123341,
+   "cos": [
+    0.13867168128490448,
+    0.4518704414367676
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 82,
+   "seconds": 0.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    3336
+   ],
+   "tokens": 6880,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 36.85614855209045,
+   "cos": [
+    0.14476598799228668,
+    0.1584136188030243
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 83,
+   "seconds": 0.7
+  },
+  {
+   "what": "matched",
+   "latents": [
+    3401
+   ],
+   "tokens": 12712,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 71.84352353887938,
+   "cos": [
+    0.6102298498153687,
+    0.17980653047561646
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 84,
+   "seconds": 0.7
+  },
+  {
+   "what": "matched",
+   "latents": [
+    3411
+   ],
+   "tokens": 3602,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 53.95345557826714,
+   "cos": [
+    0.17265427112579346,
+    0.1468805968761444
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 85,
+   "seconds": 0.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    3431
+   ],
+   "tokens": 24093,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 19.80671230072835,
+   "cos": [
+    0.6943791508674622,
+    0.6513777375221252
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 86,
+   "seconds": 1.0
+  },
+  {
+   "what": "matched",
+   "latents": [
+    3434
+   ],
+   "tokens": 8897,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 74.77383701498127,
+   "cos": [
+    0.11930051445960999,
+    0.2027779072523117
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 87,
+   "seconds": 0.7
+  },
+  {
+   "what": "matched",
+   "latents": [
+    3588
+   ],
+   "tokens": 4441,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 74.79460128210984,
+   "cos": [
+    0.14176183938980103,
+    0.04105473309755325
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 88,
+   "seconds": 0.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    3609
+   ],
+   "tokens": 2233,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 72.855013633011,
+   "cos": [
+    0.2941403388977051,
+    0.33657363057136536
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 89,
+   "seconds": 0.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    3665
+   ],
+   "tokens": 3797,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 75.18069753097063,
+   "cos": [
+    0.9513736963272095,
+    0.2084890604019165
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 90,
+   "seconds": 0.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    3682
+   ],
+   "tokens": 8749,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 71.45709276197378,
+   "cos": [
+    0.2442050576210022,
+    0.9912641644477844
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 91,
+   "seconds": 0.7
+  },
+  {
+   "what": "matched",
+   "latents": [
+    3776
+   ],
+   "tokens": 33194,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 60.20915549437588,
+   "cos": [
+    0.029812613502144814,
+    0.08814123272895813
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 92,
+   "seconds": 0.9
+  },
+  {
+   "what": "matched",
+   "latents": [
+    3895
+   ],
+   "tokens": 3081,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 76.56370618539616,
+   "cos": [
+    0.21592488884925842,
+    0.16995500028133392
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 93,
+   "seconds": 0.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    3964
+   ],
+   "tokens": 28733,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 26.59036361548839,
+   "cos": [
+    0.6130213737487793,
+    0.6069693565368652
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 94,
+   "seconds": 1.0
+  },
+  {
+   "what": "matched",
+   "latents": [
+    4002
+   ],
+   "tokens": 6665,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 80.48075818201373,
+   "cos": [
+    0.05869578942656517,
+    0.10467210412025452
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 95,
+   "seconds": 0.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    4039
+   ],
+   "tokens": 3602,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 49.63365010283326,
+   "cos": [
+    0.07121896743774414,
+    0.07921472191810608
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 96,
+   "seconds": 0.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    4046
+   ],
+   "tokens": 5049,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 59.375083275700305,
+   "cos": [
+    0.07944437861442566,
+    0.1541966199874878
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 97,
+   "seconds": 0.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    4077
+   ],
+   "tokens": 2466,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 36.060038221026666,
+   "cos": [
+    0.18663841485977173,
+    0.17328274250030518
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 98,
+   "seconds": 0.6
+  },
+  {
+   "what": "matched",
+   "latents": [
+    4080
+   ],
+   "tokens": 2119,
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 50.695920826360535,
+   "cos": [
+    0.1741034835577011,
+    0.20478588342666626
+   ],
+   "both": false,
+   "kind": "singles",
+   "i": 99,
+   "seconds": 0.6
+  }
+ ]
+}

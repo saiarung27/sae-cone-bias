@@ -1,6 +1,6 @@
 # The same 74 flags on five times more text: protocol
 
-**Approved and frozen on December 22, 2026, before the new text was collected.** Run with `experiments/more_text.py`: `collect`, `items` (its list is committed before the next step), `run`.
+**Approved and frozen on December 22, 2026, before the new text was collected.** Run with `experiments/more_text.py`: `collect`, `items` (its list is committed before the next step), `run`. **Result: failed**, see [Results](Results.md).
 
 **Question.** Gate A failed: 26 of 74 flags gave the same two directions on two halves of the text, and 45 were needed. Were most flags wrong, or were the features too rare in 660,400 tokens to measure?
 

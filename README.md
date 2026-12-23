@@ -2,11 +2,11 @@
 
 Sparse autoencoders (SAEs) report feature directions with the wrong angles: similar features come out too far apart, or merged into one. This repo explains why, with Lean proofs, and tests a correction that needs no GPU and no retraining.
 
-**Status: work in progress, private.** The correction works on *planted* features inside real activations of a small language model. Its first test on the model's own features failed.
+**Status: private.** The correction works on *planted* features inside real activations of a small language model. It has not been shown to work on the model's own features: both tests failed, and that question is parked.
 
 **Blind scan (final test, run once):** scanning all 4,096 latents without being told where to look, it found 44 of 48 planted pairs with true similarity 0.5 to 0.9, and flagged none of 100 single features. It found none at 0.95 or above. 74 more flags fall on the model's own features, where the truth is unknown; see the next paragraph.
 
-**On the model's own features: failed.** The scan also raised 74 flags on features the model learned itself. Only 26 (35%) gave the same two directions on two separate halves of the text; the [mark fixed beforehand](docs/Real-flags-protocol.md) was 45. Matched controls managed 4 of 74. A later check showed that the test had too little text: true planted pairs cut to the same token counts replicate only 24 of 74 times. So the flags are unproven, not disproven. Details are in [Results](docs/Results.md).
+**On the model's own features: failed twice, now parked.** The scan also raised 74 flags on features the model learned itself. A flag counts if it gives the same two directions on two separate halves of the text; the mark, fixed beforehand, was 45. The first test found 26, but it had too little text to pass. On five times more text, with planted pairs confirming that the test could work, 41 of 74 (55%) held up, against 20 to 22 of 74 matched controls. That is some signal, but not a reliable scan. Details are in [Results](docs/Results.md).
 
 **Guided result:** with the method frozen in advance, the reported similarity was within 0.1 of the truth for 123 of 128 pairs after correction, against 37 of 128 before (true similarity 0 to 0.9). It fails for near-twins at 0.99, and at 0.95 when they often fire together. Details and open problems: [docs/Results.md](docs/Results.md).
 
