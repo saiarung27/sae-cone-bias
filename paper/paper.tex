@@ -389,7 +389,7 @@ Pairs that often fire together and have true similarity 0.8 or more were solved 
 \item \textbf{Guided comparison.} In the final comparison every method is told which latents to look at. Clustering has no blind version here.
 \item \textbf{Coverage of the released SAE.} The scan abstains on the 84\% of latents with too little text.
 \item \textbf{No true angles for real latents.} We cannot say whether any corrected angle in the released SAE is right.
-\item \textbf{AI judges.} The meanings in Test 4 are not confirmed by a person. One judge, Claude Opus 5.6, is the same model that helped to build the method, used in a separate session without memory of it.
+\item \textbf{AI judges.} The meanings in Test 4 are not confirmed by a person. One of the two judges is not independent of the project (see ``Use of AI tools'').
 \item \textbf{The author rated his own project.} His 20 ratings were blind but few.
 \item \textbf{Short project, no outside review.} The tests were frozen in the project's own repository within two days. Nobody outside the project has reviewed or repeated them. The planted scan and the pilot were reproduced from a fresh clone on the same machine. The other runs were not repeated.
 \end{itemize}
@@ -404,7 +404,7 @@ Code, frozen protocols, all result files, the discarded judge run and the Lean p
 
 \section*{Use of AI tools}
 
-This work was AI-assisted, and heavily so. AI tools proposed much of the method, wrote the code and the Lean proofs, ran the experiments, searched and summarized the literature, commented on protocols, and drafted this paper. The author chose the question, set the constraints, approved or amended the protocols for the tests on real latents and for the final comparison, decided when to stop, and rated the 20 items. The Lean proofs are checked by the Lean kernel. The two AI judges in Test 4 are part of the method and are named there. The description of the published record names the tools, their purpose and the parts they affected.
+This work was AI-assisted, and heavily so. AI tools proposed much of the method, wrote the code and the Lean proofs, ran the experiments, searched the literature and drafted this paper. One of the two judges in Test 4 is a model that also helped to build the method; it judged in a separate session without memory of the project. The author chose the question, set the constraints, approved or amended the main protocols, decided when to stop, and rated the 20 items.
 
 \renewcommand{\bibfont}{\small\raggedright}
 \bibliographystyle{plainnat}

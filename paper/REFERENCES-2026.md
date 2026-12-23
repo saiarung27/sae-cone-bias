@@ -1,6 +1,6 @@
 # The 2026 references, claim by claim
 
-Checked on December 23, 2026 by an AI tool: title, authors and year against the arXiv record, and each claim against the paper's extracted full text. **No person has checked them yet.** Tick a row only after opening the paper yourself.
+Checked on December 23, 2026 by machine: title, authors and year against the arXiv record, and each claim against the paper's extracted full text. **No person has checked them yet.** Tick a row only after opening the paper yourself.
 
 | Checked by a person | Reference | What our paper says it says | Where to look |
 | --- | --- | --- | --- |

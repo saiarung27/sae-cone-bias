@@ -81,4 +81,3 @@ python experiments/summarize.py
 
 **Proofs.** Install [elan](https://github.com/leanprover/elan), then run `lake exe cache get && lake build`. From the fresh clone this took under 2 minutes with the Lean toolchain and Mathlib's prebuilt files already downloaded; a first download takes longer and was not timed.
 
-This work was AI-assisted.
