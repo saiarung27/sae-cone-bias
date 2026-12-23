@@ -8,6 +8,8 @@ Sparse autoencoders (SAEs) report feature directions with the wrong angles: simi
 
 **On the model's own features: failed twice, now parked.** The scan also raised 74 flags on features the model learned itself. A flag counts if it gives the same two directions on two separate halves of the text; the mark, fixed beforehand, was 45. The first test found 26, but it had too little text to pass. On five times more text, with planted pairs confirming that the test could work, 41 of 74 (55%) held up, against 20 to 22 of 74 matched controls. That is some signal, but not a reliable scan. Details are in [Results](docs/Results.md).
 
+**Next, not run:** a [draft protocol](docs/Released-SAE-protocol.md) for testing the scan on a released, well-trained SAE. It is a new claim and does not reopen the 74 flags.
+
 **Guided result:** with the method frozen in advance, the reported similarity was within 0.1 of the truth for 123 of 128 pairs after correction, against 37 of 128 before (true similarity 0 to 0.9). It fails for near-twins at 0.99, and at 0.95 when they often fire together. Details and open problems: [docs/Results.md](docs/Results.md).
 
 ## Why it happens (proved)
