@@ -1,0 +1,2579 @@
+{
+ "text": {
+  "part": "V",
+  "first": 1949,
+  "last": 3979,
+  "documents": 2031,
+  "tokens": 1270000
+ },
+ "pairs": 72,
+ "pairs_flagged": 63,
+ "pairs_replicate": 66,
+ "pairs_both": 66,
+ "pairs_few_tokens": 3,
+ "singles": 48,
+ "singles_flagged": 0,
+ "singles_replicate": 9,
+ "singles_both": 0,
+ "by_similarity": {
+  "0.5": [
+   24,
+   24
+  ],
+  "0.8": [
+   20,
+   21
+  ],
+  "0.9": [
+   19,
+   21
+  ]
+ },
+ "checks": {
+  "pairs_flagged_80": true,
+  "pairs_both_80": true,
+  "singles_flagged_5": true,
+  "singles_both_10": true
+ },
+ "valid": true,
+ "rows": [
+  {
+   "kind": "planted",
+   "i": 0,
+   "latents": [
+    10673
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 4.959462173264195,
+   "cos": [
+    0.5109156966209412,
+    0.5099329352378845
+   ],
+   "two_groups": true,
+   "evidence": 0.6006429469585419,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 16.2,
+   "host": 10673,
+   "similarity": 0.5,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 1,
+   "latents": [
+    29308
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 4.301656569771905,
+   "cos": [
+    0.49267876148223877,
+    0.5005425214767456
+   ],
+   "two_groups": true,
+   "evidence": 0.6838875735152462,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 16.7,
+   "host": 29308,
+   "similarity": 0.5,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 2,
+   "latents": [
+    28940
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 5.356500681594042,
+   "cos": [
+    0.494789183139801,
+    0.4978821873664856
+   ],
+   "two_groups": true,
+   "evidence": 0.45384702365283275,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 16.3,
+   "host": 28940,
+   "similarity": 0.5,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 3,
+   "latents": [
+    19785
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 6.923649380220297,
+   "cos": [
+    0.5343432426452637,
+    0.5325130224227905
+   ],
+   "two_groups": true,
+   "evidence": 0.4628813500404358,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 15.5,
+   "host": 19785,
+   "similarity": 0.5,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 4,
+   "latents": [
+    14402
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 4.794403080575528,
+   "cos": [
+    0.5101834535598755,
+    0.505966305732727
+   ],
+   "two_groups": true,
+   "evidence": 0.637011672726614,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 16.7,
+   "host": 14402,
+   "similarity": 0.5,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 5,
+   "latents": [
+    1841
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 4.2393768105826375,
+   "cos": [
+    0.4910326600074768,
+    0.4994906485080719
+   ],
+   "two_groups": true,
+   "evidence": 0.8798697838716418,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 17.6,
+   "host": 1841,
+   "similarity": 0.5,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 6,
+   "latents": [
+    15395
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 6.028118539231303,
+   "cos": [
+    0.4981626868247986,
+    0.48937708139419556
+   ],
+   "two_groups": true,
+   "evidence": 0.6372820553117859,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 16.9,
+   "host": 15395,
+   "similarity": 0.5,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 7,
+   "latents": [
+    14098
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 6.673501648577202,
+   "cos": [
+    0.5218386650085449,
+    0.5307979583740234
+   ],
+   "two_groups": true,
+   "evidence": 0.4698354006111622,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 15.5,
+   "host": 14098,
+   "similarity": 0.5,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 8,
+   "latents": [
+    6468
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 3.7338667486395227,
+   "cos": [
+    0.500458836555481,
+    0.5064805746078491
+   ],
+   "two_groups": true,
+   "evidence": 0.9014563508152001,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 18.0,
+   "host": 6468,
+   "similarity": 0.5,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 9,
+   "latents": [
+    9371
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 4.767236147262499,
+   "cos": [
+    0.4934265613555908,
+    0.49589860439300537
+   ],
+   "two_groups": true,
+   "evidence": 0.8239393305404856,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 17.0,
+   "host": 9371,
+   "similarity": 0.5,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 10,
+   "latents": [
+    6492
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 5.742453142217342,
+   "cos": [
+    0.47500818967819214,
+    0.4963526427745819
+   ],
+   "two_groups": true,
+   "evidence": 0.4591019971713573,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 16.3,
+   "host": 6492,
+   "similarity": 0.5,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 11,
+   "latents": [
+    3463
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 5.0357503151275145,
+   "cos": [
+    0.5034803152084351,
+    0.5091020464897156
+   ],
+   "two_groups": true,
+   "evidence": 0.6194287611742815,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 15.9,
+   "host": 3463,
+   "similarity": 0.5,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 12,
+   "latents": [
+    32658
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 8.260443481162921,
+   "cos": [
+    0.531873881816864,
+    0.5227329730987549
+   ],
+   "two_groups": true,
+   "evidence": 0.36866572842995327,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 15.0,
+   "host": 32658,
+   "similarity": 0.5,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 13,
+   "latents": [
+    1533
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 5.66641844141183,
+   "cos": [
+    0.511881947517395,
+    0.5169061422348022
+   ],
+   "two_groups": true,
+   "evidence": 0.5967247895101706,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 15.8,
+   "host": 1533,
+   "similarity": 0.5,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 14,
+   "latents": [
+    32352
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 4.220671777956664,
+   "cos": [
+    0.49766239523887634,
+    0.5007414817810059
+   ],
+   "two_groups": true,
+   "evidence": 0.7566209997435411,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 16.7,
+   "host": 32352,
+   "similarity": 0.5,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 15,
+   "latents": [
+    11256
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 4.8578483742015,
+   "cos": [
+    0.5092555284500122,
+    0.5144929885864258
+   ],
+   "two_groups": true,
+   "evidence": 0.6334906564950943,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 16.4,
+   "host": 11256,
+   "similarity": 0.5,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 16,
+   "latents": [
+    2209
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 5.019226985283606,
+   "cos": [
+    0.5121589303016663,
+    0.49937501549720764
+   ],
+   "two_groups": true,
+   "evidence": 0.5239412065034726,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 16.2,
+   "host": 2209,
+   "similarity": 0.5,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 17,
+   "latents": [
+    27426
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 6.01913646448712,
+   "cos": [
+    0.49456843733787537,
+    0.5032911896705627
+   ],
+   "two_groups": true,
+   "evidence": 0.47508863755447467,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 15.3,
+   "host": 27426,
+   "similarity": 0.5,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 18,
+   "latents": [
+    11014
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 5.950615737230152,
+   "cos": [
+    0.5092151165008545,
+    0.4971797466278076
+   ],
+   "two_groups": true,
+   "evidence": 0.5689479282711092,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 15.9,
+   "host": 11014,
+   "similarity": 0.5,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 19,
+   "latents": [
+    12648
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 7.01492514173128,
+   "cos": [
+    0.5158926844596863,
+    0.49016329646110535
+   ],
+   "two_groups": true,
+   "evidence": 0.3768504504922074,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 15.0,
+   "host": 12648,
+   "similarity": 0.5,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 20,
+   "latents": [
+    8983
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 4.7849142054636316,
+   "cos": [
+    0.5133401155471802,
+    0.5068619847297668
+   ],
+   "two_groups": true,
+   "evidence": 0.6636135849943953,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 16.4,
+   "host": 8983,
+   "similarity": 0.5,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 21,
+   "latents": [
+    11505
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 5.238879645199935,
+   "cos": [
+    0.49892616271972656,
+    0.4930565357208252
+   ],
+   "two_groups": true,
+   "evidence": 0.6329474140991559,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 16.8,
+   "host": 11505,
+   "similarity": 0.5,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 22,
+   "latents": [
+    15864
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 5.815879966576907,
+   "cos": [
+    0.5024574995040894,
+    0.4923333525657654
+   ],
+   "two_groups": true,
+   "evidence": 0.721016002917899,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 17.2,
+   "host": 15864,
+   "similarity": 0.5,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 23,
+   "latents": [
+    19474
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 4.81027140015913,
+   "cos": [
+    0.5044375658035278,
+    0.4998382329940796
+   ],
+   "two_groups": true,
+   "evidence": 0.7406442058866455,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 16.6,
+   "host": 19474,
+   "similarity": 0.5,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 24,
+   "latents": [
+    31835
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 11.120894239509182,
+   "cos": [
+    0.8149286508560181,
+    0.7863787412643433
+   ],
+   "two_groups": true,
+   "evidence": 0.019496547495298194,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 14.6,
+   "host": 31835,
+   "similarity": 0.8,
+   "flagged": false
+  },
+  {
+   "kind": "planted",
+   "i": 25,
+   "latents": [
+    24626
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 5.559645726070622,
+   "cos": [
+    0.790662407875061,
+    0.7911458015441895
+   ],
+   "two_groups": true,
+   "evidence": 0.23777747735507573,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 14.8,
+   "host": 24626,
+   "similarity": 0.8,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 26,
+   "latents": [
+    8948
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 7.232533095206174,
+   "cos": [
+    0.8037561774253845,
+    0.8068599104881287
+   ],
+   "two_groups": true,
+   "evidence": 0.16016209117576627,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 14.9,
+   "host": 8948,
+   "similarity": 0.8,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 27,
+   "latents": [
+    27346
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 5.839591723082525,
+   "cos": [
+    0.803436815738678,
+    0.8111867904663086
+   ],
+   "two_groups": true,
+   "evidence": 0.26732407046528284,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 14.8,
+   "host": 27346,
+   "similarity": 0.8,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 28,
+   "latents": [
+    31207
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 5.266037943993883,
+   "cos": [
+    0.8001761436462402,
+    0.7991650104522705
+   ],
+   "two_groups": true,
+   "evidence": 0.5159495648851257,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 15.3,
+   "host": 31207,
+   "similarity": 0.8,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 29,
+   "latents": [
+    13731
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 4.052507638950973,
+   "cos": [
+    0.7961762547492981,
+    0.797948956489563
+   ],
+   "two_groups": true,
+   "evidence": 0.5552913753799408,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 16.0,
+   "host": 13731,
+   "similarity": 0.8,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 30,
+   "latents": [
+    26150
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 5.666971821792196,
+   "cos": [
+    0.7928355932235718,
+    0.7910518646240234
+   ],
+   "two_groups": true,
+   "evidence": 0.2999824630613902,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 14.9,
+   "host": 26150,
+   "similarity": 0.8,
+   "flagged": true
+  },
+  {
+   "replicates": false,
+   "both": false,
+   "few_tokens": true,
+   "host": 26632,
+   "similarity": 0.8,
+   "flagged": false
+  },
+  {
+   "kind": "planted",
+   "i": 32,
+   "latents": [
+    30388
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 6.76967117100695,
+   "cos": [
+    0.7885497808456421,
+    0.7948715686798096
+   ],
+   "two_groups": true,
+   "evidence": 0.20231428095442244,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 14.8,
+   "host": 30388,
+   "similarity": 0.8,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 33,
+   "latents": [
+    31127
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 6.835063843120754,
+   "cos": [
+    0.800620436668396,
+    0.7990211844444275
+   ],
+   "two_groups": true,
+   "evidence": 0.1644202056050611,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 14.7,
+   "host": 31127,
+   "similarity": 0.8,
+   "flagged": true
+  },
+  {
+   "replicates": false,
+   "both": false,
+   "few_tokens": true,
+   "host": 18100,
+   "similarity": 0.8,
+   "flagged": false
+  },
+  {
+   "kind": "planted",
+   "i": 35,
+   "latents": [
+    17935
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 5.5642967960053165,
+   "cos": [
+    0.796630859375,
+    0.7962770462036133
+   ],
+   "two_groups": true,
+   "evidence": 0.30777909998564423,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 14.9,
+   "host": 17935,
+   "similarity": 0.8,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 36,
+   "latents": [
+    25810
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 5.878899525165918,
+   "cos": [
+    0.7915652990341187,
+    0.8004869222640991
+   ],
+   "two_groups": true,
+   "evidence": 0.5939614592722764,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 16.0,
+   "host": 25810,
+   "similarity": 0.8,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 37,
+   "latents": [
+    16425
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 5.077132701215609,
+   "cos": [
+    0.7955580949783325,
+    0.79656583070755
+   ],
+   "two_groups": true,
+   "evidence": 0.2652619491556693,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 14.8,
+   "host": 16425,
+   "similarity": 0.8,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 38,
+   "latents": [
+    15082
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 5.47607616714905,
+   "cos": [
+    0.797270655632019,
+    0.7987229228019714
+   ],
+   "two_groups": true,
+   "evidence": 0.34584321103987586,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 15.0,
+   "host": 15082,
+   "similarity": 0.8,
+   "flagged": true
+  },
+  {
+   "replicates": false,
+   "both": false,
+   "few_tokens": true,
+   "host": 32623,
+   "similarity": 0.8,
+   "flagged": false
+  },
+  {
+   "kind": "planted",
+   "i": 40,
+   "latents": [
+    16970
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 6.658615341158921,
+   "cos": [
+    0.785774290561676,
+    0.795860230922699
+   ],
+   "two_groups": true,
+   "evidence": 0.15859299600719048,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 14.5,
+   "host": 16970,
+   "similarity": 0.8,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 41,
+   "latents": [
+    2035
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 6.770627158374728,
+   "cos": [
+    0.7896642684936523,
+    0.8068836331367493
+   ],
+   "two_groups": true,
+   "evidence": 0.12597386179886197,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 14.6,
+   "host": 2035,
+   "similarity": 0.8,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 42,
+   "latents": [
+    1634
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 5.808831987659475,
+   "cos": [
+    0.7963242530822754,
+    0.801952600479126
+   ],
+   "two_groups": true,
+   "evidence": 0.21435952374611913,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 14.9,
+   "host": 1634,
+   "similarity": 0.8,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 43,
+   "latents": [
+    30684
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 5.341480733750261,
+   "cos": [
+    0.7932147979736328,
+    0.790967583656311
+   ],
+   "two_groups": true,
+   "evidence": 0.29657973905994245,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 14.8,
+   "host": 30684,
+   "similarity": 0.8,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 44,
+   "latents": [
+    11980
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 4.943794183657064,
+   "cos": [
+    0.7942270040512085,
+    0.7980438470840454
+   ],
+   "two_groups": true,
+   "evidence": 0.43066153502612853,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 14.9,
+   "host": 11980,
+   "similarity": 0.8,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 45,
+   "latents": [
+    7914
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 6.676792175555007,
+   "cos": [
+    0.8046635389328003,
+    0.7997339963912964
+   ],
+   "two_groups": true,
+   "evidence": 0.13596689799032174,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 14.6,
+   "host": 7914,
+   "similarity": 0.8,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 46,
+   "latents": [
+    8800
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 6.734379415092431,
+   "cos": [
+    0.7859768867492676,
+    0.793411910533905
+   ],
+   "two_groups": true,
+   "evidence": 0.24669490963662813,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 15.1,
+   "host": 8800,
+   "similarity": 0.8,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 47,
+   "latents": [
+    15354
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 7.743899045859086,
+   "cos": [
+    0.8012584447860718,
+    0.7865616083145142
+   ],
+   "two_groups": true,
+   "evidence": 0.12625296188509244,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 14.8,
+   "host": 15354,
+   "similarity": 0.8,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 48,
+   "latents": [
+    27418
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 7.902564171941003,
+   "cos": [
+    0.8741056323051453,
+    0.8256004452705383
+   ],
+   "two_groups": true,
+   "evidence": 0.042489913292229176,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 14.9,
+   "host": 27418,
+   "similarity": 0.9,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 49,
+   "latents": [
+    32385
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 9.695458973887153,
+   "cos": [
+    0.8497196435928345,
+    0.8801324963569641
+   ],
+   "two_groups": true,
+   "evidence": 0.007001114747555018,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 8,
+   "both": true,
+   "item_seconds": 15.2,
+   "host": 32385,
+   "similarity": 0.9,
+   "flagged": false
+  },
+  {
+   "kind": "planted",
+   "i": 50,
+   "latents": [
+    19635
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 10.333386496014882,
+   "cos": [
+    0.8799501061439514,
+    0.8878459334373474
+   ],
+   "two_groups": true,
+   "evidence": 0.06058108316345502,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 14.7,
+   "host": 19635,
+   "similarity": 0.9,
+   "flagged": false
+  },
+  {
+   "kind": "planted",
+   "i": 51,
+   "latents": [
+    23543
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 6.2406104499314115,
+   "cos": [
+    0.881798267364502,
+    0.878089427947998
+   ],
+   "two_groups": true,
+   "evidence": 0.03209803536089424,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 14.8,
+   "host": 23543,
+   "similarity": 0.9,
+   "flagged": false
+  },
+  {
+   "kind": "planted",
+   "i": 52,
+   "latents": [
+    3769
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 5.155865011454534,
+   "cos": [
+    0.8939117193222046,
+    0.892305850982666
+   ],
+   "two_groups": true,
+   "evidence": 0.18815137869119644,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 14.7,
+   "host": 3769,
+   "similarity": 0.9,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 53,
+   "latents": [
+    10217
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 4.799426228436276,
+   "cos": [
+    0.8977034687995911,
+    0.9016753435134888
+   ],
+   "two_groups": true,
+   "evidence": 0.15101385398628597,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 14.8,
+   "host": 10217,
+   "similarity": 0.9,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 54,
+   "latents": [
+    18496
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 3.5713317502227477,
+   "cos": [
+    0.8974877595901489,
+    0.8964488506317139
+   ],
+   "two_groups": true,
+   "evidence": 0.32113230277280336,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 14.9,
+   "host": 18496,
+   "similarity": 0.9,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 55,
+   "latents": [
+    13951
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 7.247680861549166,
+   "cos": [
+    0.883378267288208,
+    0.8554363250732422
+   ],
+   "two_groups": true,
+   "evidence": 0.014190795003920047,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 14.7,
+   "host": 13951,
+   "similarity": 0.9,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 56,
+   "latents": [
+    18104
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 7.2287344352673975,
+   "cos": [
+    0.8823278546333313,
+    0.8772660493850708
+   ],
+   "two_groups": true,
+   "evidence": 0.03849546616896987,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 14.8,
+   "host": 18104,
+   "similarity": 0.9,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 57,
+   "latents": [
+    8729
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 8.20295935867068,
+   "cos": [
+    0.8796885013580322,
+    0.8963785171508789
+   ],
+   "two_groups": true,
+   "evidence": 0.07016480726579102,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 14.5,
+   "host": 8729,
+   "similarity": 0.9,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 58,
+   "latents": [
+    14170
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 15.101584473621473,
+   "cos": [
+    0.7811810970306396,
+    0.841225802898407
+   ],
+   "both": false,
+   "item_seconds": 0.1,
+   "host": 14170,
+   "similarity": 0.9,
+   "flagged": false
+  },
+  {
+   "kind": "planted",
+   "i": 59,
+   "latents": [
+    29420
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 4.938679510518811,
+   "cos": [
+    0.8968286514282227,
+    0.8982864618301392
+   ],
+   "two_groups": true,
+   "evidence": 0.2879752672245858,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 14.7,
+   "host": 29420,
+   "similarity": 0.9,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 60,
+   "latents": [
+    26951
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 4.753367933861569,
+   "cos": [
+    0.8921611309051514,
+    0.8959447741508484
+   ],
+   "two_groups": true,
+   "evidence": 0.17672254369731108,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 14.6,
+   "host": 26951,
+   "similarity": 0.9,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 61,
+   "latents": [
+    2112
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 4.366100555478795,
+   "cos": [
+    0.8918817043304443,
+    0.8975850343704224
+   ],
+   "two_groups": true,
+   "evidence": 0.3365155095560239,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 14.7,
+   "host": 2112,
+   "similarity": 0.9,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 62,
+   "latents": [
+    1133
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 7.313595487273918,
+   "cos": [
+    0.8831133842468262,
+    0.8943437933921814
+   ],
+   "two_groups": true,
+   "evidence": 0.057921791839723784,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 14.3,
+   "host": 1133,
+   "similarity": 0.9,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 63,
+   "latents": [
+    12151
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 4.669757190097092,
+   "cos": [
+    0.8884826898574829,
+    0.8932086825370789
+   ],
+   "two_groups": true,
+   "evidence": 0.16029240424093044,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 14.8,
+   "host": 12151,
+   "similarity": 0.9,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 64,
+   "latents": [
+    4052
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 29.06163149175739,
+   "cos": [
+    0.6076593399047852,
+    0.8928788900375366
+   ],
+   "both": false,
+   "item_seconds": 0.1,
+   "host": 4052,
+   "similarity": 0.9,
+   "flagged": false
+  },
+  {
+   "kind": "planted",
+   "i": 65,
+   "latents": [
+    29746
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 4.923820967281269,
+   "cos": [
+    0.8932741284370422,
+    0.891904354095459
+   ],
+   "two_groups": true,
+   "evidence": 0.19210502023786144,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 15.0,
+   "host": 29746,
+   "similarity": 0.9,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 66,
+   "latents": [
+    3882
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 4.630158477583374,
+   "cos": [
+    0.8764042854309082,
+    0.8832675814628601
+   ],
+   "two_groups": true,
+   "evidence": 0.16317649968407472,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 14.4,
+   "host": 3882,
+   "similarity": 0.9,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 67,
+   "latents": [
+    5915
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 9.513121370025491,
+   "cos": [
+    0.8890060186386108,
+    0.8530018329620361
+   ],
+   "two_groups": true,
+   "evidence": 0.006495270009582528,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 10,
+   "both": true,
+   "item_seconds": 15.4,
+   "host": 5915,
+   "similarity": 0.9,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 68,
+   "latents": [
+    13714
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 4.932328379442551,
+   "cos": [
+    0.8985069990158081,
+    0.9003162384033203
+   ],
+   "two_groups": true,
+   "evidence": 0.1923465821475616,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 14.8,
+   "host": 13714,
+   "similarity": 0.9,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 69,
+   "latents": [
+    27856
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 5.840699284789276,
+   "cos": [
+    0.8900651335716248,
+    0.8902299404144287
+   ],
+   "two_groups": true,
+   "evidence": 0.11952104751228251,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 14.6,
+   "host": 27856,
+   "similarity": 0.9,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 70,
+   "latents": [
+    18995
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 18.70978040520315,
+   "cos": [
+    0.8459914326667786,
+    0.6891942024230957
+   ],
+   "both": false,
+   "item_seconds": 0.1,
+   "host": 18995,
+   "similarity": 0.9,
+   "flagged": true
+  },
+  {
+   "kind": "planted",
+   "i": 71,
+   "latents": [
+    29144
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 4.668624455115293,
+   "cos": [
+    0.8901451230049133,
+    0.899972677230835
+   ],
+   "two_groups": true,
+   "evidence": 0.19784130683696424,
+   "clouds_beaten": 190,
+   "clouds_not_beaten": 0,
+   "both": true,
+   "item_seconds": 14.6,
+   "host": 29144,
+   "similarity": 0.9,
+   "flagged": true
+  },
+  {
+   "kind": "single",
+   "i": 72,
+   "latents": [
+    31294
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 32.01969615609769,
+   "cos": [
+    0.7101846933364868,
+    0.7343491911888123
+   ],
+   "both": false,
+   "item_seconds": 0.1,
+   "host": 31294,
+   "similarity": null,
+   "flagged": false
+  },
+  {
+   "kind": "single",
+   "i": 73,
+   "latents": [
+    4383
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 39.484112145290794,
+   "cos": [
+    0.7484999895095825,
+    0.6689468622207642
+   ],
+   "both": false,
+   "item_seconds": 0.1,
+   "host": 4383,
+   "similarity": null,
+   "flagged": false
+  },
+  {
+   "kind": "single",
+   "i": 74,
+   "latents": [
+    15588
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 6.4580718777509425,
+   "cos": [
+    0.9376384019851685,
+    0.9525201916694641
+   ],
+   "two_groups": false,
+   "evidence": 0.0003112268711226313,
+   "clouds_beaten": 10,
+   "clouds_not_beaten": 11,
+   "both": false,
+   "item_seconds": 2.0,
+   "host": 15588,
+   "similarity": null,
+   "flagged": false
+  },
+  {
+   "kind": "single",
+   "i": 75,
+   "latents": [
+    29199
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 58.55696342519922,
+   "cos": [
+    0.8668299317359924,
+    0.49331429600715637
+   ],
+   "both": false,
+   "item_seconds": 0.1,
+   "host": 29199,
+   "similarity": null,
+   "flagged": false
+  },
+  {
+   "kind": "single",
+   "i": 76,
+   "latents": [
+    22542
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 75.75526482416976,
+   "cos": [
+    0.26368242502212524,
+    0.9999996423721313
+   ],
+   "both": false,
+   "item_seconds": 0.1,
+   "host": 22542,
+   "similarity": null,
+   "flagged": false
+  },
+  {
+   "kind": "single",
+   "i": 77,
+   "latents": [
+    11364
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 7.739944254687553,
+   "cos": [
+    0.9721882939338684,
+    0.9997246265411377
+   ],
+   "two_groups": false,
+   "evidence": -7.00485784677715e-05,
+   "clouds_beaten": 0,
+   "clouds_not_beaten": 11,
+   "both": false,
+   "item_seconds": 1.3,
+   "host": 11364,
+   "similarity": null,
+   "flagged": false
+  },
+  {
+   "kind": "single",
+   "i": 78,
+   "latents": [
+    27285
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 40.94286137673362,
+   "cos": [
+    0.5094696283340454,
+    0.9382983446121216
+   ],
+   "both": false,
+   "item_seconds": 0.1,
+   "host": 27285,
+   "similarity": null,
+   "flagged": false
+  },
+  {
+   "kind": "single",
+   "i": 79,
+   "latents": [
+    21816
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 7.118798531856766,
+   "cos": [
+    0.9850107431411743,
+    0.9641546607017517
+   ],
+   "two_groups": false,
+   "evidence": 0.00017454627401033906,
+   "clouds_beaten": 4,
+   "clouds_not_beaten": 11,
+   "both": false,
+   "item_seconds": 1.6,
+   "host": 21816,
+   "similarity": null,
+   "flagged": false
+  },
+  {
+   "kind": "single",
+   "i": 80,
+   "latents": [
+    5184
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 74.47455777060662,
+   "cos": [
+    0.22603051364421844,
+    0.3454432189464569
+   ],
+   "both": false,
+   "item_seconds": 0.1,
+   "host": 5184,
+   "similarity": null,
+   "flagged": false
+  },
+  {
+   "kind": "single",
+   "i": 81,
+   "latents": [
+    6274
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 51.90761219142141,
+   "cos": [
+    0.9726547002792358,
+    0.5354875326156616
+   ],
+   "both": false,
+   "item_seconds": 0.1,
+   "host": 6274,
+   "similarity": null,
+   "flagged": false
+  },
+  {
+   "kind": "single",
+   "i": 82,
+   "latents": [
+    27091
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 47.18175902273116,
+   "cos": [
+    0.6498134136199951,
+    0.7743368148803711
+   ],
+   "both": false,
+   "item_seconds": 0.1,
+   "host": 27091,
+   "similarity": null,
+   "flagged": false
+  },
+  {
+   "kind": "single",
+   "i": 83,
+   "latents": [
+    2113
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 44.42194811315739,
+   "cos": [
+    0.43573248386383057,
+    0.4092283248901367
+   ],
+   "both": false,
+   "item_seconds": 0.1,
+   "host": 2113,
+   "similarity": null,
+   "flagged": false
+  },
+  {
+   "kind": "single",
+   "i": 84,
+   "latents": [
+    14336
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 22.677022590662006,
+   "cos": [
+    0.4869837462902069,
+    0.7012059092521667
+   ],
+   "both": false,
+   "item_seconds": 0.1,
+   "host": 14336,
+   "similarity": null,
+   "flagged": false
+  },
+  {
+   "kind": "single",
+   "i": 85,
+   "latents": [
+    14385
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 82.80952881061238,
+   "cos": [
+    0.013809893280267715,
+    0.9999999403953552
+   ],
+   "both": false,
+   "item_seconds": 0.1,
+   "host": 14385,
+   "similarity": null,
+   "flagged": false
+  },
+  {
+   "kind": "single",
+   "i": 86,
+   "latents": [
+    13739
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 23.610365983233024,
+   "cos": [
+    0.24899518489837646,
+    0.4013199508190155
+   ],
+   "both": false,
+   "item_seconds": 0.1,
+   "host": 13739,
+   "similarity": null,
+   "flagged": false
+  },
+  {
+   "kind": "single",
+   "i": 87,
+   "latents": [
+    20465
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 52.68485343019953,
+   "cos": [
+    0.4921112060546875,
+    0.9397455453872681
+   ],
+   "both": false,
+   "item_seconds": 0.1,
+   "host": 20465,
+   "similarity": null,
+   "flagged": false
+  },
+  {
+   "kind": "single",
+   "i": 88,
+   "latents": [
+    9580
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 51.960155127154934,
+   "cos": [
+    0.570563554763794,
+    0.9703635573387146
+   ],
+   "both": false,
+   "item_seconds": 0.1,
+   "host": 9580,
+   "similarity": null,
+   "flagged": false
+  },
+  {
+   "kind": "single",
+   "i": 89,
+   "latents": [
+    18798
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 26.06738266387438,
+   "cos": [
+    0.5683116912841797,
+    0.7880072593688965
+   ],
+   "both": false,
+   "item_seconds": 0.1,
+   "host": 18798,
+   "similarity": null,
+   "flagged": false
+  },
+  {
+   "kind": "single",
+   "i": 90,
+   "latents": [
+    7874
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 7.440914930640799,
+   "cos": [
+    0.9545772671699524,
+    0.9558850526809692
+   ],
+   "two_groups": false,
+   "evidence": 0.0013078700768283935,
+   "clouds_beaten": 18,
+   "clouds_not_beaten": 11,
+   "both": false,
+   "item_seconds": 2.7,
+   "host": 7874,
+   "similarity": null,
+   "flagged": false
+  },
+  {
+   "kind": "single",
+   "i": 91,
+   "latents": [
+    2036
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 15.35131143990106,
+   "cos": [
+    0.9489618539810181,
+    0.9989520311355591
+   ],
+   "both": false,
+   "item_seconds": 0.1,
+   "host": 2036,
+   "similarity": null,
+   "flagged": false
+  },
+  {
+   "kind": "single",
+   "i": 92,
+   "latents": [
+    32366
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 5.112895824812664,
+   "cos": [
+    0.9456477165222168,
+    0.9547653198242188
+   ],
+   "two_groups": false,
+   "evidence": 0.00030608322894965585,
+   "clouds_beaten": 3,
+   "clouds_not_beaten": 11,
+   "both": false,
+   "item_seconds": 1.5,
+   "host": 32366,
+   "similarity": null,
+   "flagged": false
+  },
+  {
+   "kind": "single",
+   "i": 93,
+   "latents": [
+    10721
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 20.604183219830954,
+   "cos": [
+    0.8555299043655396,
+    0.9399482607841492
+   ],
+   "both": false,
+   "item_seconds": 0.1,
+   "host": 10721,
+   "similarity": null,
+   "flagged": false
+  },
+  {
+   "kind": "single",
+   "i": 94,
+   "latents": [
+    28233
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 37.30218886300502,
+   "cos": [
+    0.6096138954162598,
+    0.48346543312072754
+   ],
+   "both": false,
+   "item_seconds": 0.1,
+   "host": 28233,
+   "similarity": null,
+   "flagged": false
+  },
+  {
+   "kind": "single",
+   "i": 95,
+   "latents": [
+    10832
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 66.08340040238912,
+   "cos": [
+    0.3579044044017792,
+    0.6489709615707397
+   ],
+   "both": false,
+   "item_seconds": 0.1,
+   "host": 10832,
+   "similarity": null,
+   "flagged": false
+  },
+  {
+   "kind": "single",
+   "i": 96,
+   "latents": [
+    13666
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 45.65170021758479,
+   "cos": [
+    0.9571713209152222,
+    0.5253785848617554
+   ],
+   "both": false,
+   "item_seconds": 0.1,
+   "host": 13666,
+   "similarity": null,
+   "flagged": false
+  },
+  {
+   "kind": "single",
+   "i": 97,
+   "latents": [
+    749
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 39.68638898124486,
+   "cos": [
+    0.5979552268981934,
+    0.5686391592025757
+   ],
+   "both": false,
+   "item_seconds": 0.1,
+   "host": 749,
+   "similarity": null,
+   "flagged": false
+  },
+  {
+   "kind": "single",
+   "i": 98,
+   "latents": [
+    15928
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 57.84249702920606,
+   "cos": [
+    0.4401489794254303,
+    0.9693514108657837
+   ],
+   "both": false,
+   "item_seconds": 0.1,
+   "host": 15928,
+   "similarity": null,
+   "flagged": false
+  },
+  {
+   "kind": "single",
+   "i": 99,
+   "latents": [
+    24645
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 26.911559992855725,
+   "cos": [
+    0.8579552173614502,
+    0.999139666557312
+   ],
+   "both": false,
+   "item_seconds": 0.1,
+   "host": 24645,
+   "similarity": null,
+   "flagged": false
+  },
+  {
+   "kind": "single",
+   "i": 100,
+   "latents": [
+    24837
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 12.865000876293625,
+   "cos": [
+    0.29645028710365295,
+    0.24119648337364197
+   ],
+   "two_groups": false,
+   "evidence": -1.209200163927425e-06,
+   "clouds_beaten": 0,
+   "clouds_not_beaten": 11,
+   "both": false,
+   "item_seconds": 1.3,
+   "host": 24837,
+   "similarity": null,
+   "flagged": false
+  },
+  {
+   "kind": "single",
+   "i": 101,
+   "latents": [
+    21010
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 15.294668903396508,
+   "cos": [
+    0.8619091510772705,
+    0.813115656375885
+   ],
+   "both": false,
+   "item_seconds": 0.2,
+   "host": 21010,
+   "similarity": null,
+   "flagged": false
+  },
+  {
+   "kind": "single",
+   "i": 102,
+   "latents": [
+    19491
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 20.271781672075285,
+   "cos": [
+    0.759689450263977,
+    0.725139856338501
+   ],
+   "both": false,
+   "item_seconds": 0.1,
+   "host": 19491,
+   "similarity": null,
+   "flagged": false
+  },
+  {
+   "kind": "single",
+   "i": 103,
+   "latents": [
+    10357
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 4.574959226345315,
+   "cos": [
+    0.9999250173568726,
+    0.9999571442604065
+   ],
+   "two_groups": false,
+   "evidence": -4.127472763260206e-05,
+   "clouds_beaten": 0,
+   "clouds_not_beaten": 11,
+   "both": false,
+   "item_seconds": 1.3,
+   "host": 10357,
+   "similarity": null,
+   "flagged": false
+  },
+  {
+   "kind": "single",
+   "i": 104,
+   "latents": [
+    15734
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 39.925449857030316,
+   "cos": [
+    0.3987278640270233,
+    0.3875599503517151
+   ],
+   "both": false,
+   "item_seconds": 0.1,
+   "host": 15734,
+   "similarity": null,
+   "flagged": false
+  },
+  {
+   "kind": "single",
+   "i": 105,
+   "latents": [
+    13665
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 47.20356296124393,
+   "cos": [
+    0.4107688069343567,
+    0.7742105722427368
+   ],
+   "both": false,
+   "item_seconds": 0.1,
+   "host": 13665,
+   "similarity": null,
+   "flagged": false
+  },
+  {
+   "replicates": false,
+   "both": false,
+   "few_tokens": true,
+   "host": 1211,
+   "similarity": null,
+   "flagged": false
+  },
+  {
+   "kind": "single",
+   "i": 107,
+   "latents": [
+    6002
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 16.60811274355164,
+   "cos": [
+    0.5098196268081665,
+    0.5113840103149414
+   ],
+   "both": false,
+   "item_seconds": 0.1,
+   "host": 6002,
+   "similarity": null,
+   "flagged": false
+  },
+  {
+   "kind": "single",
+   "i": 108,
+   "latents": [
+    10873
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 70.75955735449317,
+   "cos": [
+    0.2991907000541687,
+    0.9683569669723511
+   ],
+   "both": false,
+   "item_seconds": 0.1,
+   "host": 10873,
+   "similarity": null,
+   "flagged": false
+  },
+  {
+   "kind": "single",
+   "i": 109,
+   "latents": [
+    15715
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 60.56219432634599,
+   "cos": [
+    0.3756435811519623,
+    0.6639754772186279
+   ],
+   "both": false,
+   "item_seconds": 0.1,
+   "host": 15715,
+   "similarity": null,
+   "flagged": false
+  },
+  {
+   "kind": "single",
+   "i": 110,
+   "latents": [
+    6371
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 16.079722183916648,
+   "cos": [
+    0.43042972683906555,
+    0.3627251982688904
+   ],
+   "both": false,
+   "item_seconds": 0.1,
+   "host": 6371,
+   "similarity": null,
+   "flagged": false
+  },
+  {
+   "kind": "single",
+   "i": 111,
+   "latents": [
+    8883
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 22.10834025994552,
+   "cos": [
+    0.39014339447021484,
+    0.3338879942893982
+   ],
+   "both": false,
+   "item_seconds": 0.1,
+   "host": 8883,
+   "similarity": null,
+   "flagged": false
+  },
+  {
+   "kind": "single",
+   "i": 112,
+   "latents": [
+    26884
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 15.468791377085225,
+   "cos": [
+    0.8623775243759155,
+    0.8481448888778687
+   ],
+   "both": false,
+   "item_seconds": 0.1,
+   "host": 26884,
+   "similarity": null,
+   "flagged": false
+  },
+  {
+   "kind": "single",
+   "i": 113,
+   "latents": [
+    25620
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 45.15185734354147,
+   "cos": [
+    0.6198468208312988,
+    0.9762146472930908
+   ],
+   "both": false,
+   "item_seconds": 0.1,
+   "host": 25620,
+   "similarity": null,
+   "flagged": false
+  },
+  {
+   "kind": "single",
+   "i": 114,
+   "latents": [
+    30629
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 6.78957433841554,
+   "cos": [
+    0.9735119938850403,
+    0.9341822862625122
+   ],
+   "two_groups": false,
+   "evidence": 0.00011696513691279203,
+   "clouds_beaten": 10,
+   "clouds_not_beaten": 11,
+   "both": false,
+   "item_seconds": 2.0,
+   "host": 30629,
+   "similarity": null,
+   "flagged": false
+  },
+  {
+   "kind": "single",
+   "i": 115,
+   "latents": [
+    31246
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 35.846462703613774,
+   "cos": [
+    0.6133413910865784,
+    0.5879285931587219
+   ],
+   "both": false,
+   "item_seconds": 0.1,
+   "host": 31246,
+   "similarity": null,
+   "flagged": false
+  },
+  {
+   "kind": "single",
+   "i": 116,
+   "latents": [
+    1140
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 23.03145995990084,
+   "cos": [
+    0.2698402404785156,
+    0.25687021017074585
+   ],
+   "both": false,
+   "item_seconds": 0.1,
+   "host": 1140,
+   "similarity": null,
+   "flagged": false
+  },
+  {
+   "kind": "single",
+   "i": 117,
+   "latents": [
+    15115
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 45.57289174956261,
+   "cos": [
+    0.7198997735977173,
+    0.6798626184463501
+   ],
+   "both": false,
+   "item_seconds": 0.1,
+   "host": 15115,
+   "similarity": null,
+   "flagged": false
+  },
+  {
+   "kind": "single",
+   "i": 118,
+   "latents": [
+    28837
+   ],
+   "replicates": false,
+   "few_tokens": false,
+   "degrees": 40.41099395174743,
+   "cos": [
+    0.8560366630554199,
+    0.44101423025131226
+   ],
+   "both": false,
+   "item_seconds": 0.1,
+   "host": 28837,
+   "similarity": null,
+   "flagged": false
+  },
+  {
+   "kind": "single",
+   "i": 119,
+   "latents": [
+    21321
+   ],
+   "replicates": true,
+   "few_tokens": false,
+   "degrees": 9.655917531174824,
+   "cos": [
+    0.9555876851081848,
+    0.9502127170562744
+   ],
+   "two_groups": false,
+   "evidence": 0.0016697055171780903,
+   "clouds_beaten": 17,
+   "clouds_not_beaten": 11,
+   "both": false,
+   "item_seconds": 2.5,
+   "host": 21321,
+   "similarity": null,
+   "flagged": false
+  }
+ ],
+ "seconds": 1679,
+ "peak_gb": 3.3
+}
