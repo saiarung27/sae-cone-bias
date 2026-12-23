@@ -63,20 +63,20 @@ def build():
 
 
 def answers(path):
-    yes = lambda s: {"yes": True, "no": False}[s.strip().lower()]; return {int(r["item"]): {k: yes(r[k]) for k in FIELDS[3:]} for r in csv.DictReader(open(path))}
+    yes = lambda s: {"yes": True, "no": False}[s.strip().lower()]; return {int(r["item"]): {k: yes(r[k]) for k in FIELDS[3:]} for p in path for r in csv.DictReader(open(p))}
 
 
 def kappa(a, b): n = len(a); same = sum(p == q for p, q in zip(a, b)) / n; pa, pb = sum(a) / n, sum(b) / n; e = pa * pb + (1 - pa) * (1 - pb); return (same - e) / (1 - e) if e < 1 else float("nan")
 
 
-def score(muse, claude, sai):
-    items, hand, _ = key(); J = [answers(muse), answers(claude)]; assert all(set(j) == {q["item"] for q in items} for j in J), "every judge must answer all items"; two = lambda r: r["coherent1"] and r["coherent2"] and r["different"]
+def score(openai, claude, sai):
+    items, hand, _ = key(); J = [answers(openai), answers(claude)]; assert all(set(j) == {q["item"] for q in items} for j in J), "every judge must answer all items"; two = lambda r: r["coherent1"] and r["coherent2"] and r["different"]
     n = {k: [q["item"] for q in items if q["kind"] == k] for k in ("flag", "control", "halves")}; both = {k: sum(all(two(j[i]) for j in J) for i in v) for k, v in n.items()}; each = [{k: sum(two(j[i]) for i in v) for k, v in n.items()} for j in J]; f, c = both["flag"] / len(n["flag"]), both["control"] / len(n["control"])
-    r = dict(both_judges=both, muse=each[0], claude=each[1], void=any(e["halves"] > .2 * HALVES for e in each), checks=dict(flags_50=f >= .5, gap_30=round(100 * (f - c), 6) >= 30), kappa=kappa(*[[two(j[q["item"]]) for q in items] for j in J])); r["passed"] = not r["void"] and all(r["checks"].values())
-    if sai: s = answers(sai); assert set(s) == set(hand); r["sai_agrees"] = {k: sum(two(s[i]) == two(j[i]) for i in hand) for k, j in zip(("muse", "claude"), J)}
+    r = dict(both_judges=both, openai=each[0], claude=each[1], void=any(e["halves"] > .2 * HALVES for e in each), checks=dict(flags_50=f >= .5, gap_30=round(100 * (f - c), 6) >= 30), kappa=kappa(*[[two(j[q["item"]]) for q in items] for j in J])); r["passed"] = not r["void"] and all(r["checks"].values())
+    if sai: s = answers(sai); assert set(s) == set(hand); r["sai_agrees"] = {k: sum(two(s[i]) == two(j[i]) for i in hand) for k, j in zip(("openai", "claude"), J)}
     json.dump(r, open(os.path.join(OUT, "released_gate_b.json"), "w"), indent=1); return r
 
 
 if __name__ == "__main__":
-    a = argparse.ArgumentParser(); a.add_argument("step", choices=["build", "score"]); a.add_argument("--muse"); a.add_argument("--claude"); a.add_argument("--sai"); a = a.parse_args(); torch.set_grad_enabled(False); torch.set_num_threads(2)
-    print(json.dumps(build() if a.step == "build" else score(a.muse, a.claude, a.sai), indent=1))
+    a = argparse.ArgumentParser(); a.add_argument("step", choices=["build", "score"]); a.add_argument("--openai", nargs="+"); a.add_argument("--claude", nargs="+"); a.add_argument("--sai", nargs="+"); a = a.parse_args(); torch.set_grad_enabled(False); torch.set_num_threads(2)
+    print(json.dumps(build() if a.step == "build" else score(a.openai, a.claude, a.sai), indent=1))
