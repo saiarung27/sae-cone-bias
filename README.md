@@ -2,13 +2,13 @@
 
 Sparse autoencoders (SAEs) report feature directions with the wrong angles: similar features come out too far apart, or merged into one. This repo checks the reason with Lean proofs of a two-feature case and tests a correction that needs no GPU and no retraining. Most of the theory is known; see [Prior art](docs/Prior-art.md). No published post-hoc correction of decoder angles was found.
 
-**Status: private.** The correction works on *planted* features inside real activations of a small language model. It has not been shown to work on the model's own features: both tests failed, and that question is parked.
+**Status: private.** The correction works on *planted* features inside real activations of a small language model. On the model's own features it failed twice in our own small SAE, which is parked. In a released SAE the splits it reports are stable, but nobody has yet checked what they mean.
 
-**Blind scan (final test, run once):** scanning all 4,096 latents without being told where to look, it found 44 of 48 planted pairs with true similarity 0.5 to 0.9, and flagged none of 100 single features. It found none at 0.95 or above. 74 more flags fall on the model's own features, where the truth is unknown; see the next paragraph.
+**Blind scan on planted pairs (final test, run once):** scanning all 4,096 latents without being told where to look, it found 44 of 48 planted pairs with true similarity 0.5 to 0.9, and flagged none of 100 single features. It found none at 0.95 or above. 74 more flags fall on the model's own features, where the truth is unknown; see the next paragraph.
 
 **On the model's own features: failed twice, now parked.** The scan also raised 74 flags on features the model learned itself. A flag counts if it gives the same two directions on two separate halves of the text; the mark, fixed beforehand, was 45. The first test found 26, but it had too little text to pass. On five times more text, with planted pairs confirming that the test could work, 41 of 74 (55%) held up, against 20 to 22 of 74 matched controls. That is some signal, but not a reliable scan. Details are in [Results](docs/Results.md).
 
-**Next, not run:** a [draft protocol](docs/Released-SAE-protocol.md) for testing the scan on a released, well-trained SAE. It is a new claim and does not reopen the 74 flags.
+**On a released, well-trained SAE: Gate A passed, meaning not yet tested.** This is a separate claim under a [protocol](docs/Released-SAE-protocol.md) frozen beforehand, and it does not reopen the 74 flags. The scan flagged 220 splits in EleutherAI's Pythia-70m SAE, among the 5,379 of 32,768 latents with enough text. Of 150 tested on new text, 116 (77%) held up, against 72 of 150 controls (48%). So the flagged directions are more stable than those of matched controls, but many latents the scan rejected also split stably. Whether the two sides *mean* two things is the job of [Gate B](docs/Gate-B.md), which has not been run.
 
 **Guided result:** with the method frozen in advance, the reported similarity was within 0.1 of the truth for 123 of 128 pairs after correction, against 37 of 128 before (true similarity 0 to 0.9). It fails for near-twins at 0.99, and at 0.95 when they often fire together. Details and open problems: [docs/Results.md](docs/Results.md).
 
@@ -25,7 +25,7 @@ Two features `u`, `v` are unit vectors with similarity `c = ⟪u,v⟫ ≥ 0` and
 | `composite_cheaper` | With a spare atom, "both on" is cheaper as one composite atom, so a sparsity penalty alone is not a cure. |
 | `tight_cone_recovers` | If the reported cone is no wider than the data, the atoms *are* the true features. This is what the correction aims for. |
 
-The geometry of nested cones is classical (Donoho and Stodden, 2003, on nonnegative matrix factorization). The use for SAE angles is what is new here, as far as our search found.
+The geometry of nested cones is classical (Donoho and Stodden, 2003, on nonnegative matrix factorization). What is known and what our search did not find is set out in [Prior art](docs/Prior-art.md).
 
 ## The correction
 

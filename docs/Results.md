@@ -182,3 +182,62 @@ Counts are items that pass both tests.
 **Cost:** 11 minutes to collect the text, 4 for the item list, 90 for the run, on 2 CPU cores. Peak RAM 5.2 GB, above the 4.1 GB measured in the sample.
 
 Files: `results/more_text_validity.json`, `results/more_text.json`, `results/more_text_items.json`, from `experiments/more_text.py`.
+
+## A released SAE: power check and Gate A passed
+
+SAE: `EleutherAI/sae-pythia-70m-32k`, `layers.3` (32,768 latents). A new claim under the [protocol](Released-SAE-protocol.md) frozen in `6f572fe`. The flags were committed in `e069ef6`, before any test text was collected. Each step ran once, on December 22 and 23, 2026, on text used for nothing else.
+
+**Power check, planted features: passed.**
+
+| | Result | Needed |
+| --- | ---: | ---: |
+| Pairs flagged | 63 of 72 | at least 58 |
+| Pairs that replicate and pass the two-group test | 66 of 72 | at least 58 |
+| Single features flagged | 0 of 48 | at most 2 |
+| Single features that replicate and pass | 0 of 48 | at most 4 |
+
+**Scan:** 5,379 latents had 3,000 tokens. It raised 220 flags, 133 on one latent and 87 on two linked latents. 150 were drawn at random for the test.
+
+**Gate A: passed, all four marks.**
+
+| | Flags | Controls | Needed | Result |
+| --- | ---: | ---: | --- | --- |
+| Replicate on new text | 116 of 150 (77.3%) | 76 of 150 (50.7%) | at least 60% | pass |
+| Replicate and pass the two-group test | 116 of 150 (77.3%) | 72 of 150 (48.0%) | at least 60% | pass |
+| Gap, replication | 26.7 points | | 20 points | pass |
+| Gap, both tests | 29.3 points | | 20 points | pass |
+
+Reported without a mark, both tests:
+
+| Group | Pass |
+| --- | ---: |
+| Flags on one latent | 81 of 97 (84%) |
+| Flags on two linked latents | 35 of 53 (66%) |
+| Near misses (`lam / lam2` of 1.3 or more, not flagged) | 34 of 50 (68%) |
+| Flags with reported similarity under 0.7 | 74 of 96 |
+| 0.7 to 0.85 | 38 of 47 |
+| over 0.85 | 4 of 7 |
+
+Six flags, three controls and one near miss had too few tokens on the new text and count as failures.
+
+**What this supports.** Directions reported by the blind scan hold up on new text more often than those of rejected latents. The gap has a 95% interval of 19 to 40 points.
+
+**What it does not support.**
+
+- **That a flag is two merged features.** Nearly half of the controls pass the same tests, while no planted single feature did. So passing shows a stable direction of spread inside a latent, which many latents have. Planted single features are too simple a stand-in for real ones.
+- **That the flagging rule adds much beyond a dominant direction.** Flags beat near misses by 9 points, with a 95% interval of -5 to 24.
+- **That the two-group test helps.** It rejected none of the 116 flags that replicated and 4 of the 76 controls.
+- **That the corrected angles are right.** No true angle is known for real features.
+- **Anything about the 84% of latents with too little text.**
+
+These comparisons and intervals were worked out after the result; only the four marks were fixed beforehand.
+
+| Step | Time | Peak RAM |
+| --- | ---: | ---: |
+| Power check | 28 min | 3.3 GB |
+| Collect side A and scan | 61 min | 3.4 GB |
+| Collect side B and Gate A | 102 min | 3.4 GB |
+
+On 2 CPU cores, at no cost. Files: `results/released_validity.json`, `results/released_flags.json`, `results/released_gate_a.json`, from `experiments/released.py`.
+
+**Next:** [Gate B](Gate-B.md), blind judging of what the two sides mean.
