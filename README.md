@@ -1,3 +1,5 @@
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25584315.svg)](https://doi.org/10.5281/zenodo.25584315)
+
 # SAE cone bias
 
 > **Status: closed, December 23, 2026.** The project set itself two final tests and failed both. The scan was not shown to find merged features in a real model, and the correction did not beat simple clustering clearly enough. What still stands is listed at the end of [Results](docs/Results.md).
