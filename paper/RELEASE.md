@@ -1,6 +1,6 @@
 # Release record
 
-Second draft, December 23, 2026. The repository was made public the same day. The paper has no DOI and is not on Zenodo.
+Second draft, December 23, 2026. The repository was made public the same day, and version 1.0.0 of the paper was published on Zenodo: [DOI 10.5281/zenodo.25584315](https://doi.org/10.5281/zenodo.25584315). It has not been peer reviewed.
 
 | Item | State |
 | --- | --- |
@@ -14,11 +14,10 @@ Second draft, December 23, 2026. The repository was made public the same day. Th
 | Changes after review | Proposition 1 no longer carries a claim about gradients; the released SAE is cited to its model card, whose statement on MLP outputs is now addressed with a measurement; the description of Ge et al. is more exact; five sentences on 2026 papers reworded. No result changed. |
 | Talk test | **Open.** The author explains the result to someone without AI help. |
 | Repository | Public, so the commits in Table 1 can be checked. No secrets or personal e-mail addresses found in tracked files; all commits use the GitHub no-reply address. |
-| License | Code: MIT. Paper: CC BY 4.0 proposed, not decided. |
-| Destination | Proposed: Zenodo, preprint, version 1.0.0. |
-| Approval | **Open.** Needs the author's yes to this PDF. |
+| License | Code: MIT (see `LICENSE` at the repository root, which does not cover the paper). Paper: as stated on the Zenodo record for DOI 10.5281/zenodo.25584315; no paper license is stated in this repository. |
+| Destination | Zenodo, preprint, version 1.0.0, [DOI 10.5281/zenodo.25584315](https://doi.org/10.5281/zenodo.25584315). |
 
-## Zenodo description (proposed)
+## Zenodo description
 
 This preprint reports a negative result. We tried to correct the angles between the decoder directions of trained sparse autoencoders (SAEs), using only the tokens on which each latent fires, and to use the same idea to find latents that merge two features. On 128 pairs of known directions planted in Pythia-70m activations, the trained SAE gets the similarity right for 44, decoder fine-tuning for 45, standard whitened clustering for 95 and our correction for 115. The lead over clustering missed the margin fixed beforehand. On a released SAE, the splits we flagged were stable on new text more often than controls (116 of 150 against 72 of 150), but two AI judges saw two meanings nearly as often in the controls (34 of 60) as in the flagged latents (40 of 60). The paper lists every test, the changes to the protocols, and advice for others who want to try this. It has not been peer reviewed.
 
